@@ -80945,16 +80945,20 @@ var require_templateEngine = __commonJS({
     ; __append("\\" style=\\"font-weight: bold; color: var(--link-blue); font-size: 14.5px;\\">\\n                ")
     ; __append(escapeFn( post.title ))
     ; __append("\\n              </a>\\n              ")
+    ;  if (categorySlug !== 'syllabus') { 
+    ; __append("\\n                ")
     ;  if (post.department) { 
-    ; __append("\\n                <span style=\\"color: #666; font-size: 12.5px;\\"> (")
+    ; __append("\\n                  <span style=\\"color: #666; font-size: 12.5px;\\"> (")
     ; __append(escapeFn( post.department ))
-    ; __append(")</span>\\n              ")
+    ; __append(")</span>\\n                ")
+    ;  } 
+    ; __append("\\n                ")
+    ;  if (post.last_date) { 
+    ; __append("\\n                  <span class=\\"tag-badge tag-green\\" style=\\"margin-left: 6px;\\">Last Date: ")
+    ; __append(escapeFn( post.last_date ))
+    ; __append("</span>\\n                ")
     ;  } 
     ; __append("\\n              ")
-    ;  if (post.last_date) { 
-    ; __append("\\n                <span class=\\"tag-badge tag-green\\" style=\\"margin-left: 6px;\\">Last Date: ")
-    ; __append(escapeFn( post.last_date ))
-    ; __append("</span>\\n              ")
     ;  } 
     ; __append("\\n            </div>\\n          </li>\\n        ")
     ;  }) 
@@ -81035,16 +81039,20 @@ var require_templateEngine = __commonJS({
     ; __append("\\" style=\\"font-weight: bold; color: var(--link-blue); font-size: 14.5px;\\">\\n                ")
     ; __append(escapeFn( post.title ))
     ; __append("\\n              </a>\\n              ")
+    ;  if (categorySlug !== 'syllabus') { 
+    ; __append("\\n                ")
     ;  if (post.department) { 
-    ; __append("\\n                <span style=\\"color: #666; font-size: 12.5px;\\"> (")
+    ; __append("\\n                  <span style=\\"color: #666; font-size: 12.5px;\\"> (")
     ; __append(escapeFn( post.department ))
-    ; __append(")</span>\\n              ")
+    ; __append(")</span>\\n                ")
+    ;  } 
+    ; __append("\\n                ")
+    ;  if (post.last_date) { 
+    ; __append("\\n                  <span class=\\"tag-badge tag-green\\" style=\\"margin-left: 6px;\\">Last Date: ")
+    ; __append(escapeFn( post.last_date ))
+    ; __append("</span>\\n                ")
     ;  } 
     ; __append("\\n              ")
-    ;  if (post.last_date) { 
-    ; __append("\\n                <span class=\\"tag-badge tag-green\\" style=\\"margin-left: 6px;\\">Last Date: ")
-    ; __append(escapeFn( post.last_date ))
-    ; __append("</span>\\n              ")
     ;  } 
     ; __append("\\n            </div>\\n          </li>\\n        ")
     ;  }) 
