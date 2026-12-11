@@ -213,9 +213,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// ../../root/workspace/node_modules/ms/index.js
+// node_modules/ms/index.js
 var require_ms = __commonJS({
-  "../../root/workspace/node_modules/ms/index.js"(exports, module) {
+  "node_modules/ms/index.js"(exports, module) {
     var s = 1e3;
     var m = s * 60;
     var h = m * 60;
@@ -329,9 +329,9 @@ var require_ms = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/debug/src/common.js
+// node_modules/debug/src/common.js
 var require_common = __commonJS({
-  "../../root/workspace/node_modules/debug/src/common.js"(exports, module) {
+  "node_modules/debug/src/common.js"(exports, module) {
     function setup(env2) {
       createDebug.debug = createDebug;
       createDebug.default = createDebug;
@@ -506,9 +506,9 @@ var require_common = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/debug/src/browser.js
+// node_modules/debug/src/browser.js
 var require_browser = __commonJS({
-  "../../root/workspace/node_modules/debug/src/browser.js"(exports, module) {
+  "node_modules/debug/src/browser.js"(exports, module) {
     exports.formatArgs = formatArgs;
     exports.save = save;
     exports.load = load;
@@ -699,9 +699,9 @@ var require_supports_color = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/debug/src/node.js
+// node_modules/debug/src/node.js
 var require_node = __commonJS({
-  "../../root/workspace/node_modules/debug/src/node.js"(exports, module) {
+  "node_modules/debug/src/node.js"(exports, module) {
     var tty = require_tty();
     var util = __require("node:util");
     exports.init = init;
@@ -873,9 +873,9 @@ var require_node = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/debug/src/index.js
+// node_modules/debug/src/index.js
 var require_src = __commonJS({
-  "../../root/workspace/node_modules/debug/src/index.js"(exports, module) {
+  "node_modules/debug/src/index.js"(exports, module) {
     if (typeof process === "undefined" || process.type === "renderer" || process.browser === true || process.__nwjs) {
       module.exports = require_browser();
     } else {
@@ -884,9 +884,9 @@ var require_src = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/depd/index.js
+// node_modules/depd/index.js
 var require_depd = __commonJS({
-  "../../root/workspace/node_modules/depd/index.js"(exports, module) {
+  "node_modules/depd/index.js"(exports, module) {
     var relative = __require("node:path").relative;
     module.exports = depd;
     var basePath = process.cwd();
@@ -1190,9 +1190,9 @@ var require_depd = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/setprototypeof/index.js
+// node_modules/setprototypeof/index.js
 var require_setprototypeof = __commonJS({
-  "../../root/workspace/node_modules/setprototypeof/index.js"(exports, module) {
+  "node_modules/setprototypeof/index.js"(exports, module) {
     "use strict";
     module.exports = Object.setPrototypeOf || ({ __proto__: [] } instanceof Array ? setProtoOf : mixinProperties);
     function setProtoOf(obj, proto) {
@@ -1210,9 +1210,9 @@ var require_setprototypeof = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/statuses/codes.json
+// node_modules/statuses/codes.json
 var require_codes = __commonJS({
-  "../../root/workspace/node_modules/statuses/codes.json"(exports, module) {
+  "node_modules/statuses/codes.json"(exports, module) {
     module.exports = {
       "100": "Continue",
       "101": "Switching Protocols",
@@ -1281,9 +1281,9 @@ var require_codes = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/statuses/index.js
+// node_modules/statuses/index.js
 var require_statuses = __commonJS({
-  "../../root/workspace/node_modules/statuses/index.js"(exports, module) {
+  "node_modules/statuses/index.js"(exports, module) {
     "use strict";
     var codes = require_codes();
     module.exports = status;
@@ -1352,9 +1352,9 @@ var require_statuses = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/inherits/inherits_browser.js
+// node_modules/inherits/inherits_browser.js
 var require_inherits_browser = __commonJS({
-  "../../root/workspace/node_modules/inherits/inherits_browser.js"(exports, module) {
+  "node_modules/inherits/inherits_browser.js"(exports, module) {
     if (typeof Object.create === "function") {
       module.exports = function inherits(ctor, superCtor) {
         if (superCtor) {
@@ -1384,9 +1384,9 @@ var require_inherits_browser = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/inherits/inherits.js
+// node_modules/inherits/inherits.js
 var require_inherits = __commonJS({
-  "../../root/workspace/node_modules/inherits/inherits.js"(exports, module) {
+  "node_modules/inherits/inherits.js"(exports, module) {
     try {
       util = __require("node:util");
       if (typeof util.inherits !== "function") throw "";
@@ -1398,9 +1398,9 @@ var require_inherits = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/toidentifier/index.js
+// node_modules/toidentifier/index.js
 var require_toidentifier = __commonJS({
-  "../../root/workspace/node_modules/toidentifier/index.js"(exports, module) {
+  "node_modules/toidentifier/index.js"(exports, module) {
     "use strict";
     module.exports = toIdentifier;
     function toIdentifier(str) {
@@ -1411,9 +1411,9 @@ var require_toidentifier = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/http-errors/index.js
+// node_modules/http-errors/index.js
 var require_http_errors = __commonJS({
-  "../../root/workspace/node_modules/http-errors/index.js"(exports, module) {
+  "node_modules/http-errors/index.js"(exports, module) {
     "use strict";
     var deprecate = require_depd()("http-errors");
     var setPrototypeOf = require_setprototypeof();
@@ -1575,9 +1575,9 @@ var require_http_errors = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/bytes/index.js
+// node_modules/bytes/index.js
 var require_bytes = __commonJS({
-  "../../root/workspace/node_modules/bytes/index.js"(exports, module) {
+  "node_modules/bytes/index.js"(exports, module) {
     "use strict";
     module.exports = bytes;
     module.exports.format = format;
@@ -1664,9 +1664,9 @@ var require_bytes = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/safer-buffer/safer.js
+// node_modules/safer-buffer/safer.js
 var require_safer = __commonJS({
-  "../../root/workspace/node_modules/safer-buffer/safer.js"(exports, module) {
+  "node_modules/safer-buffer/safer.js"(exports, module) {
     "use strict";
     var buffer = __require("node:buffer");
     var Buffer2 = buffer.Buffer;
@@ -1732,9 +1732,9 @@ var require_safer = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/iconv-lite/lib/bom-handling.js
+// node_modules/iconv-lite/lib/bom-handling.js
 var require_bom_handling = __commonJS({
-  "../../root/workspace/node_modules/iconv-lite/lib/bom-handling.js"(exports) {
+  "node_modules/iconv-lite/lib/bom-handling.js"(exports) {
     "use strict";
     var BOMChar = "\uFEFF";
     exports.PrependBOM = PrependBOMWrapper;
@@ -1778,9 +1778,9 @@ var require_bom_handling = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/iconv-lite/lib/helpers/merge-exports.js
+// node_modules/iconv-lite/lib/helpers/merge-exports.js
 var require_merge_exports = __commonJS({
-  "../../root/workspace/node_modules/iconv-lite/lib/helpers/merge-exports.js"(exports, module) {
+  "node_modules/iconv-lite/lib/helpers/merge-exports.js"(exports, module) {
     "use strict";
     var hasOwn = typeof Object.hasOwn === "undefined" ? Function.call.bind(Object.prototype.hasOwnProperty) : Object.hasOwn;
     function mergeModules(target, module2) {
@@ -1794,9 +1794,9 @@ var require_merge_exports = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/iconv-lite/encodings/internal.js
+// node_modules/iconv-lite/encodings/internal.js
 var require_internal = __commonJS({
-  "../../root/workspace/node_modules/iconv-lite/encodings/internal.js"(exports, module) {
+  "node_modules/iconv-lite/encodings/internal.js"(exports, module) {
     "use strict";
     var Buffer2 = require_safer().Buffer;
     module.exports = {
@@ -1975,9 +1975,9 @@ var require_internal = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/iconv-lite/encodings/utf32.js
+// node_modules/iconv-lite/encodings/utf32.js
 var require_utf32 = __commonJS({
-  "../../root/workspace/node_modules/iconv-lite/encodings/utf32.js"(exports) {
+  "node_modules/iconv-lite/encodings/utf32.js"(exports) {
     "use strict";
     var Buffer2 = require_safer().Buffer;
     exports._utf32 = Utf32Codec;
@@ -2210,9 +2210,9 @@ var require_utf32 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/iconv-lite/encodings/utf16.js
+// node_modules/iconv-lite/encodings/utf16.js
 var require_utf16 = __commonJS({
-  "../../root/workspace/node_modules/iconv-lite/encodings/utf16.js"(exports) {
+  "node_modules/iconv-lite/encodings/utf16.js"(exports) {
     "use strict";
     var Buffer2 = require_safer().Buffer;
     exports.utf16be = Utf16BECodec;
@@ -2353,9 +2353,9 @@ var require_utf16 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/iconv-lite/encodings/utf7.js
+// node_modules/iconv-lite/encodings/utf7.js
 var require_utf7 = __commonJS({
-  "../../root/workspace/node_modules/iconv-lite/encodings/utf7.js"(exports) {
+  "node_modules/iconv-lite/encodings/utf7.js"(exports) {
     "use strict";
     var Buffer2 = require_safer().Buffer;
     exports.utf7 = Utf7Codec;
@@ -2571,9 +2571,9 @@ var require_utf7 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/iconv-lite/encodings/sbcs-codec.js
+// node_modules/iconv-lite/encodings/sbcs-codec.js
 var require_sbcs_codec = __commonJS({
-  "../../root/workspace/node_modules/iconv-lite/encodings/sbcs-codec.js"(exports) {
+  "node_modules/iconv-lite/encodings/sbcs-codec.js"(exports) {
     "use strict";
     var Buffer2 = require_safer().Buffer;
     exports._sbcs = SBCSCodec;
@@ -2633,9 +2633,9 @@ var require_sbcs_codec = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/iconv-lite/encodings/sbcs-data.js
+// node_modules/iconv-lite/encodings/sbcs-data.js
 var require_sbcs_data = __commonJS({
-  "../../root/workspace/node_modules/iconv-lite/encodings/sbcs-data.js"(exports, module) {
+  "node_modules/iconv-lite/encodings/sbcs-data.js"(exports, module) {
     "use strict";
     module.exports = {
       // Not supported by iconv, not sure why.
@@ -2788,9 +2788,9 @@ var require_sbcs_data = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/iconv-lite/encodings/sbcs-data-generated.js
+// node_modules/iconv-lite/encodings/sbcs-data-generated.js
 var require_sbcs_data_generated = __commonJS({
-  "../../root/workspace/node_modules/iconv-lite/encodings/sbcs-data-generated.js"(exports, module) {
+  "node_modules/iconv-lite/encodings/sbcs-data-generated.js"(exports, module) {
     "use strict";
     module.exports = {
       "437": "cp437",
@@ -3243,9 +3243,9 @@ var require_sbcs_data_generated = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/iconv-lite/encodings/dbcs-codec.js
+// node_modules/iconv-lite/encodings/dbcs-codec.js
 var require_dbcs_codec = __commonJS({
-  "../../root/workspace/node_modules/iconv-lite/encodings/dbcs-codec.js"(exports) {
+  "node_modules/iconv-lite/encodings/dbcs-codec.js"(exports) {
     "use strict";
     var Buffer2 = require_safer().Buffer;
     exports._dbcs = DBCSCodec;
@@ -3703,9 +3703,9 @@ var require_dbcs_codec = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/iconv-lite/encodings/tables/shiftjis.json
+// node_modules/iconv-lite/encodings/tables/shiftjis.json
 var require_shiftjis = __commonJS({
-  "../../root/workspace/node_modules/iconv-lite/encodings/tables/shiftjis.json"(exports, module) {
+  "node_modules/iconv-lite/encodings/tables/shiftjis.json"(exports, module) {
     module.exports = [
       ["0", "\0", 128],
       ["a1", "\uFF61", 62],
@@ -3834,9 +3834,9 @@ var require_shiftjis = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/iconv-lite/encodings/tables/eucjp.json
+// node_modules/iconv-lite/encodings/tables/eucjp.json
 var require_eucjp = __commonJS({
-  "../../root/workspace/node_modules/iconv-lite/encodings/tables/eucjp.json"(exports, module) {
+  "node_modules/iconv-lite/encodings/tables/eucjp.json"(exports, module) {
     module.exports = [
       ["0", "\0", 127],
       ["8ea1", "\uFF61", 62],
@@ -4022,9 +4022,9 @@ var require_eucjp = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/iconv-lite/encodings/tables/cp936.json
+// node_modules/iconv-lite/encodings/tables/cp936.json
 var require_cp936 = __commonJS({
-  "../../root/workspace/node_modules/iconv-lite/encodings/tables/cp936.json"(exports, module) {
+  "node_modules/iconv-lite/encodings/tables/cp936.json"(exports, module) {
     module.exports = [
       ["0", "\0", 127, "\u20AC"],
       ["8140", "\u4E02\u4E04\u4E05\u4E06\u4E0F\u4E12\u4E17\u4E1F\u4E20\u4E21\u4E23\u4E26\u4E29\u4E2E\u4E2F\u4E31\u4E33\u4E35\u4E37\u4E3C\u4E40\u4E41\u4E42\u4E44\u4E46\u4E4A\u4E51\u4E55\u4E57\u4E5A\u4E5B\u4E62\u4E63\u4E64\u4E65\u4E67\u4E68\u4E6A", 5, "\u4E72\u4E74", 9, "\u4E7F", 6, "\u4E87\u4E8A"],
@@ -4292,9 +4292,9 @@ var require_cp936 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/iconv-lite/encodings/tables/gbk-added.json
+// node_modules/iconv-lite/encodings/tables/gbk-added.json
 var require_gbk_added = __commonJS({
-  "../../root/workspace/node_modules/iconv-lite/encodings/tables/gbk-added.json"(exports, module) {
+  "node_modules/iconv-lite/encodings/tables/gbk-added.json"(exports, module) {
     module.exports = [
       ["a140", "\uE4C6", 62],
       ["a180", "\uE505", 32],
@@ -4354,16 +4354,16 @@ var require_gbk_added = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/iconv-lite/encodings/tables/gb18030-ranges.json
+// node_modules/iconv-lite/encodings/tables/gb18030-ranges.json
 var require_gb18030_ranges = __commonJS({
-  "../../root/workspace/node_modules/iconv-lite/encodings/tables/gb18030-ranges.json"(exports, module) {
+  "node_modules/iconv-lite/encodings/tables/gb18030-ranges.json"(exports, module) {
     module.exports = { uChars: [128, 165, 169, 178, 184, 216, 226, 235, 238, 244, 248, 251, 253, 258, 276, 284, 300, 325, 329, 334, 364, 463, 465, 467, 469, 471, 473, 475, 477, 506, 594, 610, 712, 716, 730, 930, 938, 962, 970, 1026, 1104, 1106, 8209, 8215, 8218, 8222, 8231, 8241, 8244, 8246, 8252, 8365, 8452, 8454, 8458, 8471, 8482, 8556, 8570, 8596, 8602, 8713, 8720, 8722, 8726, 8731, 8737, 8740, 8742, 8748, 8751, 8760, 8766, 8777, 8781, 8787, 8802, 8808, 8816, 8854, 8858, 8870, 8896, 8979, 9322, 9372, 9548, 9588, 9616, 9622, 9634, 9652, 9662, 9672, 9676, 9680, 9702, 9735, 9738, 9793, 9795, 11906, 11909, 11913, 11917, 11928, 11944, 11947, 11951, 11956, 11960, 11964, 11979, 12284, 12292, 12312, 12319, 12330, 12351, 12436, 12447, 12535, 12543, 12586, 12842, 12850, 12964, 13200, 13215, 13218, 13253, 13263, 13267, 13270, 13384, 13428, 13727, 13839, 13851, 14617, 14703, 14801, 14816, 14964, 15183, 15471, 15585, 16471, 16736, 17208, 17325, 17330, 17374, 17623, 17997, 18018, 18212, 18218, 18301, 18318, 18760, 18811, 18814, 18820, 18823, 18844, 18848, 18872, 19576, 19620, 19738, 19887, 40870, 59244, 59336, 59367, 59413, 59417, 59423, 59431, 59437, 59443, 59452, 59460, 59478, 59493, 63789, 63866, 63894, 63976, 63986, 64016, 64018, 64021, 64025, 64034, 64037, 64042, 65074, 65093, 65107, 65112, 65127, 65132, 65375, 65510, 65536], gbChars: [0, 36, 38, 45, 50, 81, 89, 95, 96, 100, 103, 104, 105, 109, 126, 133, 148, 172, 175, 179, 208, 306, 307, 308, 309, 310, 311, 312, 313, 341, 428, 443, 544, 545, 558, 741, 742, 749, 750, 805, 819, 820, 7922, 7924, 7925, 7927, 7934, 7943, 7944, 7945, 7950, 8062, 8148, 8149, 8152, 8164, 8174, 8236, 8240, 8262, 8264, 8374, 8380, 8381, 8384, 8388, 8390, 8392, 8393, 8394, 8396, 8401, 8406, 8416, 8419, 8424, 8437, 8439, 8445, 8482, 8485, 8496, 8521, 8603, 8936, 8946, 9046, 9050, 9063, 9066, 9076, 9092, 9100, 9108, 9111, 9113, 9131, 9162, 9164, 9218, 9219, 11329, 11331, 11334, 11336, 11346, 11361, 11363, 11366, 11370, 11372, 11375, 11389, 11682, 11686, 11687, 11692, 11694, 11714, 11716, 11723, 11725, 11730, 11736, 11982, 11989, 12102, 12336, 12348, 12350, 12384, 12393, 12395, 12397, 12510, 12553, 12851, 12962, 12973, 13738, 13823, 13919, 13933, 14080, 14298, 14585, 14698, 15583, 15847, 16318, 16434, 16438, 16481, 16729, 17102, 17122, 17315, 17320, 17402, 17418, 17859, 17909, 17911, 17915, 17916, 17936, 17939, 17961, 18664, 18703, 18814, 18962, 19043, 33469, 33470, 33471, 33484, 33485, 33490, 33497, 33501, 33505, 33513, 33520, 33536, 33550, 37845, 37921, 37948, 38029, 38038, 38064, 38065, 38066, 38069, 38075, 38076, 38078, 39108, 39109, 39113, 39114, 39115, 39116, 39265, 39394, 189e3] };
   }
 });
 
-// ../../root/workspace/node_modules/iconv-lite/encodings/tables/cp949.json
+// node_modules/iconv-lite/encodings/tables/cp949.json
 var require_cp949 = __commonJS({
-  "../../root/workspace/node_modules/iconv-lite/encodings/tables/cp949.json"(exports, module) {
+  "node_modules/iconv-lite/encodings/tables/cp949.json"(exports, module) {
     module.exports = [
       ["0", "\0", 127],
       ["8141", "\uAC02\uAC03\uAC05\uAC06\uAC0B", 4, "\uAC18\uAC1E\uAC1F\uAC21\uAC22\uAC23\uAC25", 6, "\uAC2E\uAC32\uAC33\uAC34"],
@@ -4640,9 +4640,9 @@ var require_cp949 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/iconv-lite/encodings/tables/cp950.json
+// node_modules/iconv-lite/encodings/tables/cp950.json
 var require_cp950 = __commonJS({
-  "../../root/workspace/node_modules/iconv-lite/encodings/tables/cp950.json"(exports, module) {
+  "node_modules/iconv-lite/encodings/tables/cp950.json"(exports, module) {
     module.exports = [
       ["0", "\0", 127],
       ["a140", "\u3000\uFF0C\u3001\u3002\uFF0E\u2027\uFF1B\uFF1A\uFF1F\uFF01\uFE30\u2026\u2025\uFE50\uFE51\uFE52\xB7\uFE54\uFE55\uFE56\uFE57\uFF5C\u2013\uFE31\u2014\uFE33\u2574\uFE34\uFE4F\uFF08\uFF09\uFE35\uFE36\uFF5B\uFF5D\uFE37\uFE38\u3014\u3015\uFE39\uFE3A\u3010\u3011\uFE3B\uFE3C\u300A\u300B\uFE3D\uFE3E\u3008\u3009\uFE3F\uFE40\u300C\u300D\uFE41\uFE42\u300E\u300F\uFE43\uFE44\uFE59\uFE5A"],
@@ -4823,9 +4823,9 @@ var require_cp950 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/iconv-lite/encodings/tables/big5-added.json
+// node_modules/iconv-lite/encodings/tables/big5-added.json
 var require_big5_added = __commonJS({
-  "../../root/workspace/node_modules/iconv-lite/encodings/tables/big5-added.json"(exports, module) {
+  "node_modules/iconv-lite/encodings/tables/big5-added.json"(exports, module) {
     module.exports = [
       ["8740", "\u43F0\u4C32\u4603\u45A6\u4578\u{27267}\u4D77\u45B3\u{27CB1}\u4CE2\u{27CC5}\u3B95\u4736\u4744\u4C47\u4C40\u{242BF}\u{23617}\u{27352}\u{26E8B}\u{270D2}\u4C57\u{2A351}\u474F\u45DA\u4C85\u{27C6C}\u4D07\u4AA4\u46A1\u{26B23}\u7225\u{25A54}\u{21A63}\u{23E06}\u{23F61}\u664D\u56FB"],
       ["8767", "\u7D95\u591D\u{28BB9}\u3DF4\u9734\u{27BEF}\u5BDB\u{21D5E}\u5AA4\u3625\u{29EB0}\u5AD1\u5BB7\u5CFC\u676E\u8593\u{29945}\u7461\u749D\u3875\u{21D53}\u{2369E}\u{26021}\u3EEC"],
@@ -4951,9 +4951,9 @@ var require_big5_added = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/iconv-lite/encodings/dbcs-data.js
+// node_modules/iconv-lite/encodings/dbcs-data.js
 var require_dbcs_data = __commonJS({
-  "../../root/workspace/node_modules/iconv-lite/encodings/dbcs-data.js"(exports, module) {
+  "node_modules/iconv-lite/encodings/dbcs-data.js"(exports, module) {
     "use strict";
     module.exports = {
       // == Japanese/ShiftJIS ====================================================
@@ -5198,9 +5198,9 @@ var require_dbcs_data = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/iconv-lite/encodings/index.js
+// node_modules/iconv-lite/encodings/index.js
 var require_encodings = __commonJS({
-  "../../root/workspace/node_modules/iconv-lite/encodings/index.js"(exports, module) {
+  "node_modules/iconv-lite/encodings/index.js"(exports, module) {
     "use strict";
     var mergeModules = require_merge_exports();
     var modules = [
@@ -5223,9 +5223,9 @@ var require_encodings = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/iconv-lite/lib/streams.js
+// node_modules/iconv-lite/lib/streams.js
 var require_streams = __commonJS({
-  "../../root/workspace/node_modules/iconv-lite/lib/streams.js"(exports, module) {
+  "node_modules/iconv-lite/lib/streams.js"(exports, module) {
     "use strict";
     var Buffer2 = require_safer().Buffer;
     module.exports = function(streamModule) {
@@ -5320,9 +5320,9 @@ var require_streams = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/iconv-lite/lib/index.js
+// node_modules/iconv-lite/lib/index.js
 var require_lib = __commonJS({
-  "../../root/workspace/node_modules/iconv-lite/lib/index.js"(exports, module) {
+  "node_modules/iconv-lite/lib/index.js"(exports, module) {
     "use strict";
     var Buffer2 = require_safer().Buffer;
     var bomHandling = require_bom_handling();
@@ -5452,9 +5452,9 @@ var require_lib = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/unpipe/index.js
+// node_modules/unpipe/index.js
 var require_unpipe = __commonJS({
-  "../../root/workspace/node_modules/unpipe/index.js"(exports, module) {
+  "node_modules/unpipe/index.js"(exports, module) {
     "use strict";
     module.exports = unpipe;
     function hasPipeDataListeners(stream) {
@@ -5490,9 +5490,9 @@ var require_unpipe = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/raw-body/index.js
+// node_modules/raw-body/index.js
 var require_raw_body = __commonJS({
-  "../../root/workspace/node_modules/raw-body/index.js"(exports, module) {
+  "node_modules/raw-body/index.js"(exports, module) {
     "use strict";
     var asyncHooks = tryRequireAsyncHooks();
     var bytes = require_bytes();
@@ -5679,9 +5679,9 @@ var require_raw_body = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/ee-first/index.js
+// node_modules/ee-first/index.js
 var require_ee_first = __commonJS({
-  "../../root/workspace/node_modules/ee-first/index.js"(exports, module) {
+  "node_modules/ee-first/index.js"(exports, module) {
     "use strict";
     module.exports = first;
     function first(stuff, done) {
@@ -5735,9 +5735,9 @@ var require_ee_first = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/on-finished/index.js
+// node_modules/on-finished/index.js
 var require_on_finished = __commonJS({
-  "../../root/workspace/node_modules/on-finished/index.js"(exports, module) {
+  "node_modules/on-finished/index.js"(exports, module) {
     "use strict";
     module.exports = onFinished;
     module.exports.isFinished = isFinished;
@@ -5839,9 +5839,9 @@ var require_on_finished = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/type-is/node_modules/content-type/dist/index.js
+// node_modules/type-is/node_modules/content-type/dist/index.js
 var require_dist = __commonJS({
-  "../../root/workspace/node_modules/type-is/node_modules/content-type/dist/index.js"(exports) {
+  "node_modules/type-is/node_modules/content-type/dist/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.format = format;
@@ -5978,9 +5978,9 @@ var require_dist = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/mime-db/db.json
+// node_modules/mime-db/db.json
 var require_db = __commonJS({
-  "../../root/workspace/node_modules/mime-db/db.json"(exports, module) {
+  "node_modules/mime-db/db.json"(exports, module) {
     module.exports = {
       "application/1d-interleaved-parityfec": {
         source: "iana"
@@ -15326,16 +15326,16 @@ var require_db = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/mime-db/index.js
+// node_modules/mime-db/index.js
 var require_mime_db = __commonJS({
-  "../../root/workspace/node_modules/mime-db/index.js"(exports, module) {
+  "node_modules/mime-db/index.js"(exports, module) {
     module.exports = require_db();
   }
 });
 
-// ../../root/workspace/node_modules/mime-types/mimeScore.js
+// node_modules/mime-types/mimeScore.js
 var require_mimeScore = __commonJS({
-  "../../root/workspace/node_modules/mime-types/mimeScore.js"(exports, module) {
+  "node_modules/mime-types/mimeScore.js"(exports, module) {
     var FACET_SCORES = {
       "prs.": 100,
       "x-": 200,
@@ -15377,9 +15377,9 @@ var require_mimeScore = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/mime-types/index.js
+// node_modules/mime-types/index.js
 var require_mime_types = __commonJS({
-  "../../root/workspace/node_modules/mime-types/index.js"(exports) {
+  "node_modules/mime-types/index.js"(exports) {
     "use strict";
     var db = require_mime_db();
     var extname = __require("node:path").extname;
@@ -15483,9 +15483,9 @@ var require_mime_types = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/media-typer/index.js
+// node_modules/media-typer/index.js
 var require_media_typer = __commonJS({
-  "../../root/workspace/node_modules/media-typer/index.js"(exports) {
+  "node_modules/media-typer/index.js"(exports) {
     "use strict";
     var SUBTYPE_NAME_REGEXP = /^[A-Za-z0-9][A-Za-z0-9!#$&^_.-]{0,126}$/;
     var TYPE_NAME_REGEXP = /^[A-Za-z0-9][A-Za-z0-9!#$&^_-]{0,126}$/;
@@ -15547,9 +15547,9 @@ var require_media_typer = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/type-is/index.js
+// node_modules/type-is/index.js
 var require_type_is = __commonJS({
-  "../../root/workspace/node_modules/type-is/index.js"(exports, module) {
+  "node_modules/type-is/index.js"(exports, module) {
     "use strict";
     var contentType = require_dist();
     var mime = require_mime_types();
@@ -15638,9 +15638,9 @@ var require_type_is = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/body-parser/node_modules/content-type/dist/index.js
+// node_modules/body-parser/node_modules/content-type/dist/index.js
 var require_dist2 = __commonJS({
-  "../../root/workspace/node_modules/body-parser/node_modules/content-type/dist/index.js"(exports) {
+  "node_modules/body-parser/node_modules/content-type/dist/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.format = format;
@@ -15777,9 +15777,9 @@ var require_dist2 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/body-parser/lib/utils.js
+// node_modules/body-parser/lib/utils.js
 var require_utils = __commonJS({
-  "../../root/workspace/node_modules/body-parser/lib/utils.js"(exports, module) {
+  "node_modules/body-parser/lib/utils.js"(exports, module) {
     "use strict";
     var bytes = require_bytes();
     var contentType = require_dist2();
@@ -15829,9 +15829,9 @@ var require_utils = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/body-parser/lib/read.js
+// node_modules/body-parser/lib/read.js
 var require_read = __commonJS({
-  "../../root/workspace/node_modules/body-parser/lib/read.js"(exports, module) {
+  "node_modules/body-parser/lib/read.js"(exports, module) {
     "use strict";
     var createError = require_http_errors();
     var getBody = require_raw_body();
@@ -15987,9 +15987,9 @@ var require_read = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/body-parser/lib/types/json.js
+// node_modules/body-parser/lib/types/json.js
 var require_json = __commonJS({
-  "../../root/workspace/node_modules/body-parser/lib/types/json.js"(exports, module) {
+  "node_modules/body-parser/lib/types/json.js"(exports, module) {
     "use strict";
     var debug = require_src()("body-parser:json");
     var read = require_read();
@@ -16086,9 +16086,9 @@ var require_json = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/body-parser/lib/types/raw.js
+// node_modules/body-parser/lib/types/raw.js
 var require_raw = __commonJS({
-  "../../root/workspace/node_modules/body-parser/lib/types/raw.js"(exports, module) {
+  "node_modules/body-parser/lib/types/raw.js"(exports, module) {
     "use strict";
     var debug = require_src()("body-parser:raw");
     var read = require_read();
@@ -16108,9 +16108,9 @@ var require_raw = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/body-parser/lib/types/text.js
+// node_modules/body-parser/lib/types/text.js
 var require_text = __commonJS({
-  "../../root/workspace/node_modules/body-parser/lib/types/text.js"(exports, module) {
+  "node_modules/body-parser/lib/types/text.js"(exports, module) {
     "use strict";
     var debug = require_src()("body-parser:text");
     var read = require_read();
@@ -16125,24 +16125,24 @@ var require_text = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/es-errors/type.js
+// node_modules/es-errors/type.js
 var require_type = __commonJS({
-  "../../root/workspace/node_modules/es-errors/type.js"(exports, module) {
+  "node_modules/es-errors/type.js"(exports, module) {
     "use strict";
     module.exports = TypeError;
   }
 });
 
-// ../../root/workspace/node_modules/object-inspect/util.inspect.js
+// node_modules/object-inspect/util.inspect.js
 var require_util_inspect = __commonJS({
-  "../../root/workspace/node_modules/object-inspect/util.inspect.js"(exports, module) {
+  "node_modules/object-inspect/util.inspect.js"(exports, module) {
     module.exports = __require("node:util").inspect;
   }
 });
 
-// ../../root/workspace/node_modules/object-inspect/index.js
+// node_modules/object-inspect/index.js
 var require_object_inspect = __commonJS({
-  "../../root/workspace/node_modules/object-inspect/index.js"(exports, module) {
+  "node_modules/object-inspect/index.js"(exports, module) {
     var hasMap = typeof Map === "function" && Map.prototype;
     var mapSizeDescriptor = Object.getOwnPropertyDescriptor && hasMap ? Object.getOwnPropertyDescriptor(Map.prototype, "size") : null;
     var mapSize = hasMap && mapSizeDescriptor && typeof mapSizeDescriptor.get === "function" ? mapSizeDescriptor.get : null;
@@ -16671,9 +16671,9 @@ var require_object_inspect = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/side-channel-list/index.js
+// node_modules/side-channel-list/index.js
 var require_side_channel_list = __commonJS({
-  "../../root/workspace/node_modules/side-channel-list/index.js"(exports, module) {
+  "node_modules/side-channel-list/index.js"(exports, module) {
     "use strict";
     var inspect = require_object_inspect();
     var $TypeError = require_type();
@@ -16764,113 +16764,113 @@ var require_side_channel_list = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/es-object-atoms/index.js
+// node_modules/es-object-atoms/index.js
 var require_es_object_atoms = __commonJS({
-  "../../root/workspace/node_modules/es-object-atoms/index.js"(exports, module) {
+  "node_modules/es-object-atoms/index.js"(exports, module) {
     "use strict";
     module.exports = Object;
   }
 });
 
-// ../../root/workspace/node_modules/es-errors/index.js
+// node_modules/es-errors/index.js
 var require_es_errors = __commonJS({
-  "../../root/workspace/node_modules/es-errors/index.js"(exports, module) {
+  "node_modules/es-errors/index.js"(exports, module) {
     "use strict";
     module.exports = Error;
   }
 });
 
-// ../../root/workspace/node_modules/es-errors/eval.js
+// node_modules/es-errors/eval.js
 var require_eval = __commonJS({
-  "../../root/workspace/node_modules/es-errors/eval.js"(exports, module) {
+  "node_modules/es-errors/eval.js"(exports, module) {
     "use strict";
     module.exports = EvalError;
   }
 });
 
-// ../../root/workspace/node_modules/es-errors/range.js
+// node_modules/es-errors/range.js
 var require_range = __commonJS({
-  "../../root/workspace/node_modules/es-errors/range.js"(exports, module) {
+  "node_modules/es-errors/range.js"(exports, module) {
     "use strict";
     module.exports = RangeError;
   }
 });
 
-// ../../root/workspace/node_modules/es-errors/ref.js
+// node_modules/es-errors/ref.js
 var require_ref = __commonJS({
-  "../../root/workspace/node_modules/es-errors/ref.js"(exports, module) {
+  "node_modules/es-errors/ref.js"(exports, module) {
     "use strict";
     module.exports = ReferenceError;
   }
 });
 
-// ../../root/workspace/node_modules/es-errors/syntax.js
+// node_modules/es-errors/syntax.js
 var require_syntax = __commonJS({
-  "../../root/workspace/node_modules/es-errors/syntax.js"(exports, module) {
+  "node_modules/es-errors/syntax.js"(exports, module) {
     "use strict";
     module.exports = SyntaxError;
   }
 });
 
-// ../../root/workspace/node_modules/es-errors/uri.js
+// node_modules/es-errors/uri.js
 var require_uri = __commonJS({
-  "../../root/workspace/node_modules/es-errors/uri.js"(exports, module) {
+  "node_modules/es-errors/uri.js"(exports, module) {
     "use strict";
     module.exports = URIError;
   }
 });
 
-// ../../root/workspace/node_modules/math-intrinsics/abs.js
+// node_modules/math-intrinsics/abs.js
 var require_abs = __commonJS({
-  "../../root/workspace/node_modules/math-intrinsics/abs.js"(exports, module) {
+  "node_modules/math-intrinsics/abs.js"(exports, module) {
     "use strict";
     module.exports = Math.abs;
   }
 });
 
-// ../../root/workspace/node_modules/math-intrinsics/floor.js
+// node_modules/math-intrinsics/floor.js
 var require_floor = __commonJS({
-  "../../root/workspace/node_modules/math-intrinsics/floor.js"(exports, module) {
+  "node_modules/math-intrinsics/floor.js"(exports, module) {
     "use strict";
     module.exports = Math.floor;
   }
 });
 
-// ../../root/workspace/node_modules/math-intrinsics/max.js
+// node_modules/math-intrinsics/max.js
 var require_max = __commonJS({
-  "../../root/workspace/node_modules/math-intrinsics/max.js"(exports, module) {
+  "node_modules/math-intrinsics/max.js"(exports, module) {
     "use strict";
     module.exports = Math.max;
   }
 });
 
-// ../../root/workspace/node_modules/math-intrinsics/min.js
+// node_modules/math-intrinsics/min.js
 var require_min = __commonJS({
-  "../../root/workspace/node_modules/math-intrinsics/min.js"(exports, module) {
+  "node_modules/math-intrinsics/min.js"(exports, module) {
     "use strict";
     module.exports = Math.min;
   }
 });
 
-// ../../root/workspace/node_modules/math-intrinsics/pow.js
+// node_modules/math-intrinsics/pow.js
 var require_pow = __commonJS({
-  "../../root/workspace/node_modules/math-intrinsics/pow.js"(exports, module) {
+  "node_modules/math-intrinsics/pow.js"(exports, module) {
     "use strict";
     module.exports = Math.pow;
   }
 });
 
-// ../../root/workspace/node_modules/math-intrinsics/round.js
+// node_modules/math-intrinsics/round.js
 var require_round = __commonJS({
-  "../../root/workspace/node_modules/math-intrinsics/round.js"(exports, module) {
+  "node_modules/math-intrinsics/round.js"(exports, module) {
     "use strict";
     module.exports = Math.round;
   }
 });
 
-// ../../root/workspace/node_modules/math-intrinsics/isNaN.js
+// node_modules/math-intrinsics/isNaN.js
 var require_isNaN = __commonJS({
-  "../../root/workspace/node_modules/math-intrinsics/isNaN.js"(exports, module) {
+  "node_modules/math-intrinsics/isNaN.js"(exports, module) {
     "use strict";
     module.exports = Number.isNaN || function isNaN2(a) {
       return a !== a;
@@ -16878,9 +16878,9 @@ var require_isNaN = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/math-intrinsics/sign.js
+// node_modules/math-intrinsics/sign.js
 var require_sign = __commonJS({
-  "../../root/workspace/node_modules/math-intrinsics/sign.js"(exports, module) {
+  "node_modules/math-intrinsics/sign.js"(exports, module) {
     "use strict";
     var $isNaN = require_isNaN();
     module.exports = function sign(number) {
@@ -16892,17 +16892,17 @@ var require_sign = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/gopd/gOPD.js
+// node_modules/gopd/gOPD.js
 var require_gOPD = __commonJS({
-  "../../root/workspace/node_modules/gopd/gOPD.js"(exports, module) {
+  "node_modules/gopd/gOPD.js"(exports, module) {
     "use strict";
     module.exports = Object.getOwnPropertyDescriptor;
   }
 });
 
-// ../../root/workspace/node_modules/gopd/index.js
+// node_modules/gopd/index.js
 var require_gopd = __commonJS({
-  "../../root/workspace/node_modules/gopd/index.js"(exports, module) {
+  "node_modules/gopd/index.js"(exports, module) {
     "use strict";
     var $gOPD = require_gOPD();
     if ($gOPD) {
@@ -16916,9 +16916,9 @@ var require_gopd = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/es-define-property/index.js
+// node_modules/es-define-property/index.js
 var require_es_define_property = __commonJS({
-  "../../root/workspace/node_modules/es-define-property/index.js"(exports, module) {
+  "node_modules/es-define-property/index.js"(exports, module) {
     "use strict";
     var $defineProperty = Object.defineProperty || false;
     if ($defineProperty) {
@@ -16932,9 +16932,9 @@ var require_es_define_property = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/has-symbols/shams.js
+// node_modules/has-symbols/shams.js
 var require_shams = __commonJS({
-  "../../root/workspace/node_modules/has-symbols/shams.js"(exports, module) {
+  "node_modules/has-symbols/shams.js"(exports, module) {
     "use strict";
     module.exports = function hasSymbols() {
       if (typeof Symbol !== "function" || typeof Object.getOwnPropertySymbols !== "function") {
@@ -16987,9 +16987,9 @@ var require_shams = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/has-symbols/index.js
+// node_modules/has-symbols/index.js
 var require_has_symbols = __commonJS({
-  "../../root/workspace/node_modules/has-symbols/index.js"(exports, module) {
+  "node_modules/has-symbols/index.js"(exports, module) {
     "use strict";
     var origSymbol = typeof Symbol !== "undefined" && Symbol;
     var hasSymbolSham = require_shams();
@@ -17011,26 +17011,26 @@ var require_has_symbols = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/get-proto/Reflect.getPrototypeOf.js
+// node_modules/get-proto/Reflect.getPrototypeOf.js
 var require_Reflect_getPrototypeOf = __commonJS({
-  "../../root/workspace/node_modules/get-proto/Reflect.getPrototypeOf.js"(exports, module) {
+  "node_modules/get-proto/Reflect.getPrototypeOf.js"(exports, module) {
     "use strict";
     module.exports = typeof Reflect !== "undefined" && Reflect.getPrototypeOf || null;
   }
 });
 
-// ../../root/workspace/node_modules/get-proto/Object.getPrototypeOf.js
+// node_modules/get-proto/Object.getPrototypeOf.js
 var require_Object_getPrototypeOf = __commonJS({
-  "../../root/workspace/node_modules/get-proto/Object.getPrototypeOf.js"(exports, module) {
+  "node_modules/get-proto/Object.getPrototypeOf.js"(exports, module) {
     "use strict";
     var $Object = require_es_object_atoms();
     module.exports = $Object.getPrototypeOf || null;
   }
 });
 
-// ../../root/workspace/node_modules/function-bind/implementation.js
+// node_modules/function-bind/implementation.js
 var require_implementation = __commonJS({
-  "../../root/workspace/node_modules/function-bind/implementation.js"(exports, module) {
+  "node_modules/function-bind/implementation.js"(exports, module) {
     "use strict";
     var ERROR_MESSAGE = "Function.prototype.bind called on incompatible ";
     var toStr = Object.prototype.toString;
@@ -17104,42 +17104,42 @@ var require_implementation = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/function-bind/index.js
+// node_modules/function-bind/index.js
 var require_function_bind = __commonJS({
-  "../../root/workspace/node_modules/function-bind/index.js"(exports, module) {
+  "node_modules/function-bind/index.js"(exports, module) {
     "use strict";
     var implementation = require_implementation();
     module.exports = Function.prototype.bind || implementation;
   }
 });
 
-// ../../root/workspace/node_modules/call-bind-apply-helpers/functionCall.js
+// node_modules/call-bind-apply-helpers/functionCall.js
 var require_functionCall = __commonJS({
-  "../../root/workspace/node_modules/call-bind-apply-helpers/functionCall.js"(exports, module) {
+  "node_modules/call-bind-apply-helpers/functionCall.js"(exports, module) {
     "use strict";
     module.exports = Function.prototype.call;
   }
 });
 
-// ../../root/workspace/node_modules/call-bind-apply-helpers/functionApply.js
+// node_modules/call-bind-apply-helpers/functionApply.js
 var require_functionApply = __commonJS({
-  "../../root/workspace/node_modules/call-bind-apply-helpers/functionApply.js"(exports, module) {
+  "node_modules/call-bind-apply-helpers/functionApply.js"(exports, module) {
     "use strict";
     module.exports = Function.prototype.apply;
   }
 });
 
-// ../../root/workspace/node_modules/call-bind-apply-helpers/reflectApply.js
+// node_modules/call-bind-apply-helpers/reflectApply.js
 var require_reflectApply = __commonJS({
-  "../../root/workspace/node_modules/call-bind-apply-helpers/reflectApply.js"(exports, module) {
+  "node_modules/call-bind-apply-helpers/reflectApply.js"(exports, module) {
     "use strict";
     module.exports = typeof Reflect !== "undefined" && Reflect && Reflect.apply;
   }
 });
 
-// ../../root/workspace/node_modules/call-bind-apply-helpers/actualApply.js
+// node_modules/call-bind-apply-helpers/actualApply.js
 var require_actualApply = __commonJS({
-  "../../root/workspace/node_modules/call-bind-apply-helpers/actualApply.js"(exports, module) {
+  "node_modules/call-bind-apply-helpers/actualApply.js"(exports, module) {
     "use strict";
     var bind = require_function_bind();
     var $apply = require_functionApply();
@@ -17149,9 +17149,9 @@ var require_actualApply = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/call-bind-apply-helpers/index.js
+// node_modules/call-bind-apply-helpers/index.js
 var require_call_bind_apply_helpers = __commonJS({
-  "../../root/workspace/node_modules/call-bind-apply-helpers/index.js"(exports, module) {
+  "node_modules/call-bind-apply-helpers/index.js"(exports, module) {
     "use strict";
     var bind = require_function_bind();
     var $TypeError = require_type();
@@ -17166,9 +17166,9 @@ var require_call_bind_apply_helpers = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/dunder-proto/get.js
+// node_modules/dunder-proto/get.js
 var require_get = __commonJS({
-  "../../root/workspace/node_modules/dunder-proto/get.js"(exports, module) {
+  "node_modules/dunder-proto/get.js"(exports, module) {
     "use strict";
     var callBind = require_call_bind_apply_helpers();
     var gOPD = require_gopd();
@@ -17197,9 +17197,9 @@ var require_get = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/get-proto/index.js
+// node_modules/get-proto/index.js
 var require_get_proto = __commonJS({
-  "../../root/workspace/node_modules/get-proto/index.js"(exports, module) {
+  "node_modules/get-proto/index.js"(exports, module) {
     "use strict";
     var reflectGetProto = require_Reflect_getPrototypeOf();
     var originalGetProto = require_Object_getPrototypeOf();
@@ -17217,9 +17217,9 @@ var require_get_proto = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/hasown/index.js
+// node_modules/hasown/index.js
 var require_hasown = __commonJS({
-  "../../root/workspace/node_modules/hasown/index.js"(exports, module) {
+  "node_modules/hasown/index.js"(exports, module) {
     "use strict";
     var call = Function.prototype.call;
     var $hasOwn = Object.prototype.hasOwnProperty;
@@ -17228,9 +17228,9 @@ var require_hasown = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/get-intrinsic/index.js
+// node_modules/get-intrinsic/index.js
 var require_get_intrinsic = __commonJS({
-  "../../root/workspace/node_modules/get-intrinsic/index.js"(exports, module) {
+  "node_modules/get-intrinsic/index.js"(exports, module) {
     "use strict";
     var undefined2;
     var $Object = require_es_object_atoms();
@@ -17559,9 +17559,9 @@ var require_get_intrinsic = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/call-bound/index.js
+// node_modules/call-bound/index.js
 var require_call_bound = __commonJS({
-  "../../root/workspace/node_modules/call-bound/index.js"(exports, module) {
+  "node_modules/call-bound/index.js"(exports, module) {
     "use strict";
     var GetIntrinsic = require_get_intrinsic();
     var callBindBasic = require_call_bind_apply_helpers();
@@ -17582,9 +17582,9 @@ var require_call_bound = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/side-channel-map/index.js
+// node_modules/side-channel-map/index.js
 var require_side_channel_map = __commonJS({
-  "../../root/workspace/node_modules/side-channel-map/index.js"(exports, module) {
+  "node_modules/side-channel-map/index.js"(exports, module) {
     "use strict";
     var GetIntrinsic = require_get_intrinsic();
     var callBound = require_call_bound();
@@ -17638,9 +17638,9 @@ var require_side_channel_map = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/side-channel-weakmap/index.js
+// node_modules/side-channel-weakmap/index.js
 var require_side_channel_weakmap = __commonJS({
-  "../../root/workspace/node_modules/side-channel-weakmap/index.js"(exports, module) {
+  "node_modules/side-channel-weakmap/index.js"(exports, module) {
     "use strict";
     var GetIntrinsic = require_get_intrinsic();
     var callBound = require_call_bound();
@@ -17711,9 +17711,9 @@ var require_side_channel_weakmap = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/side-channel/index.js
+// node_modules/side-channel/index.js
 var require_side_channel = __commonJS({
-  "../../root/workspace/node_modules/side-channel/index.js"(exports, module) {
+  "node_modules/side-channel/index.js"(exports, module) {
     "use strict";
     var $TypeError = require_type();
     var inspect = require_object_inspect();
@@ -17751,9 +17751,9 @@ var require_side_channel = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/qs/lib/formats.js
+// node_modules/qs/lib/formats.js
 var require_formats = __commonJS({
-  "../../root/workspace/node_modules/qs/lib/formats.js"(exports, module) {
+  "node_modules/qs/lib/formats.js"(exports, module) {
     "use strict";
     var replace = String.prototype.replace;
     var percentTwenties = /%20/g;
@@ -17777,9 +17777,9 @@ var require_formats = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/qs/lib/utils.js
+// node_modules/qs/lib/utils.js
 var require_utils2 = __commonJS({
-  "../../root/workspace/node_modules/qs/lib/utils.js"(exports, module) {
+  "node_modules/qs/lib/utils.js"(exports, module) {
     "use strict";
     var formats = require_formats();
     var getSideChannel = require_side_channel();
@@ -18083,9 +18083,9 @@ var require_utils2 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/qs/lib/stringify.js
+// node_modules/qs/lib/stringify.js
 var require_stringify = __commonJS({
-  "../../root/workspace/node_modules/qs/lib/stringify.js"(exports, module) {
+  "node_modules/qs/lib/stringify.js"(exports, module) {
     "use strict";
     var getSideChannel = require_side_channel();
     var utils = require_utils2();
@@ -18380,9 +18380,9 @@ var require_stringify = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/qs/lib/parse.js
+// node_modules/qs/lib/parse.js
 var require_parse = __commonJS({
-  "../../root/workspace/node_modules/qs/lib/parse.js"(exports, module) {
+  "node_modules/qs/lib/parse.js"(exports, module) {
     "use strict";
     var utils = require_utils2();
     var has = Object.prototype.hasOwnProperty;
@@ -18708,9 +18708,9 @@ var require_parse = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/qs/lib/index.js
+// node_modules/qs/lib/index.js
 var require_lib2 = __commonJS({
-  "../../root/workspace/node_modules/qs/lib/index.js"(exports, module) {
+  "node_modules/qs/lib/index.js"(exports, module) {
     "use strict";
     var stringify2 = require_stringify();
     var parse2 = require_parse();
@@ -18723,9 +18723,9 @@ var require_lib2 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/body-parser/lib/types/urlencoded.js
+// node_modules/body-parser/lib/types/urlencoded.js
 var require_urlencoded = __commonJS({
-  "../../root/workspace/node_modules/body-parser/lib/types/urlencoded.js"(exports, module) {
+  "node_modules/body-parser/lib/types/urlencoded.js"(exports, module) {
     "use strict";
     var createError = require_http_errors();
     var debug = require_src()("body-parser:urlencoded");
@@ -18809,9 +18809,9 @@ var require_urlencoded = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/body-parser/index.js
+// node_modules/body-parser/index.js
 var require_body_parser = __commonJS({
-  "../../root/workspace/node_modules/body-parser/index.js"(exports, module) {
+  "node_modules/body-parser/index.js"(exports, module) {
     "use strict";
     exports = module.exports = bodyParser;
     exports.json = require_json();
@@ -18824,9 +18824,9 @@ var require_body_parser = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/merge-descriptors/index.js
+// node_modules/merge-descriptors/index.js
 var require_merge_descriptors = __commonJS({
-  "../../root/workspace/node_modules/merge-descriptors/index.js"(exports, module) {
+  "node_modules/merge-descriptors/index.js"(exports, module) {
     "use strict";
     function mergeDescriptors(destination, source, overwrite = true) {
       if (!destination) {
@@ -18848,9 +18848,9 @@ var require_merge_descriptors = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/encodeurl/index.js
+// node_modules/encodeurl/index.js
 var require_encodeurl = __commonJS({
-  "../../root/workspace/node_modules/encodeurl/index.js"(exports, module) {
+  "node_modules/encodeurl/index.js"(exports, module) {
     "use strict";
     module.exports = encodeUrl;
     var ENCODE_CHARS_REGEXP = /(?:[^\x21\x23-\x3B\x3D\x3F-\x5F\x61-\x7A\x7C\x7E]|%(?:[^0-9A-Fa-f]|[0-9A-Fa-f][^0-9A-Fa-f]|$))+/g;
@@ -18862,9 +18862,9 @@ var require_encodeurl = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/escape-html/index.js
+// node_modules/escape-html/index.js
 var require_escape_html = __commonJS({
-  "../../root/workspace/node_modules/escape-html/index.js"(exports, module) {
+  "node_modules/escape-html/index.js"(exports, module) {
     "use strict";
     var matchHtmlRegExp = /["'&<>]/;
     module.exports = escapeHtml;
@@ -18909,9 +18909,9 @@ var require_escape_html = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/parseurl/index.js
+// node_modules/parseurl/index.js
 var require_parseurl = __commonJS({
-  "../../root/workspace/node_modules/parseurl/index.js"(exports, module) {
+  "node_modules/parseurl/index.js"(exports, module) {
     "use strict";
     var url = __require("node:url");
     var parse2 = url.parse;
@@ -18993,9 +18993,9 @@ var require_parseurl = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/finalhandler/index.js
+// node_modules/finalhandler/index.js
 var require_finalhandler = __commonJS({
-  "../../root/workspace/node_modules/finalhandler/index.js"(exports, module) {
+  "node_modules/finalhandler/index.js"(exports, module) {
     "use strict";
     var debug = require_src()("finalhandler");
     var encodeUrl = require_encodeurl();
@@ -19120,9 +19120,9 @@ var require_finalhandler = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/express/lib/view.js
+// node_modules/express/lib/view.js
 var require_view = __commonJS({
-  "../../root/workspace/node_modules/express/lib/view.js"(exports, module) {
+  "node_modules/express/lib/view.js"(exports, module) {
     "use strict";
     var debug = require_src()("express:view");
     var path = __require("node:path");
@@ -19214,9 +19214,9 @@ var require_view = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/content-type/index.js
+// node_modules/content-type/index.js
 var require_content_type = __commonJS({
-  "../../root/workspace/node_modules/content-type/index.js"(exports) {
+  "node_modules/content-type/index.js"(exports) {
     "use strict";
     var PARAM_REGEXP = /; *([!#$%&'*+.^_`|~0-9A-Za-z-]+) *= *("(?:[\u000b\u0020\u0021\u0023-\u005b\u005d-\u007e\u0080-\u00ff]|\\[\u000b\u0020-\u00ff])*"|[!#$%&'*+.^_`|~0-9A-Za-z-]+) */g;
     var TEXT_REGEXP = /^[\u000b\u0020-\u007e\u0080-\u00ff]+$/;
@@ -19318,9 +19318,9 @@ var require_content_type = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/etag/index.js
+// node_modules/etag/index.js
 var require_etag = __commonJS({
-  "../../root/workspace/node_modules/etag/index.js"(exports, module) {
+  "node_modules/etag/index.js"(exports, module) {
     "use strict";
     module.exports = etag;
     var crypto6 = __require("node:crypto");
@@ -19360,9 +19360,9 @@ var require_etag = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/forwarded/index.js
+// node_modules/forwarded/index.js
 var require_forwarded = __commonJS({
-  "../../root/workspace/node_modules/forwarded/index.js"(exports, module) {
+  "node_modules/forwarded/index.js"(exports, module) {
     "use strict";
     module.exports = forwarded;
     function forwarded(req) {
@@ -19407,9 +19407,9 @@ var require_forwarded = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/ipaddr.js/lib/ipaddr.js
+// node_modules/ipaddr.js/lib/ipaddr.js
 var require_ipaddr = __commonJS({
-  "../../root/workspace/node_modules/ipaddr.js/lib/ipaddr.js"(exports, module) {
+  "node_modules/ipaddr.js/lib/ipaddr.js"(exports, module) {
     (function() {
       var expandIPv6, ipaddr, ipv4Part, ipv4Regexes, ipv6Part, ipv6Regexes, matchCIDR, root, zoneIndex;
       ipaddr = {};
@@ -20029,9 +20029,9 @@ var require_ipaddr = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/proxy-addr/index.js
+// node_modules/proxy-addr/index.js
 var require_proxy_addr = __commonJS({
-  "../../root/workspace/node_modules/proxy-addr/index.js"(exports, module) {
+  "node_modules/proxy-addr/index.js"(exports, module) {
     "use strict";
     module.exports = proxyaddr;
     module.exports.all = alladdrs;
@@ -20204,9 +20204,9 @@ var require_proxy_addr = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/express/lib/utils.js
+// node_modules/express/lib/utils.js
 var require_utils3 = __commonJS({
-  "../../root/workspace/node_modules/express/lib/utils.js"(exports) {
+  "node_modules/express/lib/utils.js"(exports) {
     "use strict";
     var { METHODS } = __require("node:http");
     var contentType = require_content_type();
@@ -20331,9 +20331,9 @@ var require_utils3 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/wrappy/wrappy.js
+// node_modules/wrappy/wrappy.js
 var require_wrappy = __commonJS({
-  "../../root/workspace/node_modules/wrappy/wrappy.js"(exports, module) {
+  "node_modules/wrappy/wrappy.js"(exports, module) {
     module.exports = wrappy;
     function wrappy(fn, cb) {
       if (fn && cb) return wrappy(fn)(cb);
@@ -20361,9 +20361,9 @@ var require_wrappy = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/once/once.js
+// node_modules/once/once.js
 var require_once = __commonJS({
-  "../../root/workspace/node_modules/once/once.js"(exports, module) {
+  "node_modules/once/once.js"(exports, module) {
     var wrappy = require_wrappy();
     module.exports = wrappy(once);
     module.exports.strict = wrappy(onceStrict);
@@ -20405,9 +20405,9 @@ var require_once = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/is-promise/index.js
+// node_modules/is-promise/index.js
 var require_is_promise = __commonJS({
-  "../../root/workspace/node_modules/is-promise/index.js"(exports, module) {
+  "node_modules/is-promise/index.js"(exports, module) {
     module.exports = isPromise;
     module.exports.default = isPromise;
     function isPromise(obj) {
@@ -20416,9 +20416,9 @@ var require_is_promise = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/path-to-regexp/dist/index.js
+// node_modules/path-to-regexp/dist/index.js
 var require_dist3 = __commonJS({
-  "../../root/workspace/node_modules/path-to-regexp/dist/index.js"(exports) {
+  "node_modules/path-to-regexp/dist/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.PathError = exports.TokenData = void 0;
@@ -20785,9 +20785,9 @@ var require_dist3 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/router/lib/layer.js
+// node_modules/router/lib/layer.js
 var require_layer = __commonJS({
-  "../../root/workspace/node_modules/router/lib/layer.js"(exports, module) {
+  "node_modules/router/lib/layer.js"(exports, module) {
     "use strict";
     var isPromise = require_is_promise();
     var pathRegexp = require_dist3();
@@ -20935,9 +20935,9 @@ var require_layer = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/router/lib/route.js
+// node_modules/router/lib/route.js
 var require_route = __commonJS({
-  "../../root/workspace/node_modules/router/lib/route.js"(exports, module) {
+  "node_modules/router/lib/route.js"(exports, module) {
     "use strict";
     var debug = require_src()("router:route");
     var Layer = require_layer();
@@ -21055,9 +21055,9 @@ var require_route = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/router/index.js
+// node_modules/router/index.js
 var require_router = __commonJS({
-  "../../root/workspace/node_modules/router/index.js"(exports, module) {
+  "node_modules/router/index.js"(exports, module) {
     "use strict";
     var isPromise = require_is_promise();
     var Layer = require_layer();
@@ -21453,9 +21453,9 @@ var require_router = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/express/lib/application.js
+// node_modules/express/lib/application.js
 var require_application = __commonJS({
-  "../../root/workspace/node_modules/express/lib/application.js"(exports, module) {
+  "node_modules/express/lib/application.js"(exports, module) {
     "use strict";
     var finalhandler = require_finalhandler();
     var debug = require_src()("express:application");
@@ -21714,9 +21714,9 @@ var require_application = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/negotiator/node_modules/content-type/dist/index.js
+// node_modules/negotiator/node_modules/content-type/dist/index.js
 var require_dist4 = __commonJS({
-  "../../root/workspace/node_modules/negotiator/node_modules/content-type/dist/index.js"(exports) {
+  "node_modules/negotiator/node_modules/content-type/dist/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.format = format;
@@ -21853,9 +21853,9 @@ var require_dist4 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/negotiator/lib/accept.js
+// node_modules/negotiator/lib/accept.js
 var require_accept = __commonJS({
-  "../../root/workspace/node_modules/negotiator/lib/accept.js"(exports, module) {
+  "node_modules/negotiator/lib/accept.js"(exports, module) {
     "use strict";
     var contentType = require_dist4();
     module.exports = parseAccept;
@@ -21881,9 +21881,9 @@ var require_accept = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/negotiator/lib/charset.js
+// node_modules/negotiator/lib/charset.js
 var require_charset = __commonJS({
-  "../../root/workspace/node_modules/negotiator/lib/charset.js"(exports, module) {
+  "node_modules/negotiator/lib/charset.js"(exports, module) {
     "use strict";
     var parseAccept = require_accept();
     module.exports = preferredCharsets;
@@ -21953,9 +21953,9 @@ var require_charset = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/negotiator/lib/encoding.js
+// node_modules/negotiator/lib/encoding.js
 var require_encoding = __commonJS({
-  "../../root/workspace/node_modules/negotiator/lib/encoding.js"(exports, module) {
+  "node_modules/negotiator/lib/encoding.js"(exports, module) {
     "use strict";
     var parseAccept = require_accept();
     module.exports = preferredEncodings;
@@ -22053,9 +22053,9 @@ var require_encoding = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/negotiator/lib/language.js
+// node_modules/negotiator/lib/language.js
 var require_language = __commonJS({
-  "../../root/workspace/node_modules/negotiator/lib/language.js"(exports, module) {
+  "node_modules/negotiator/lib/language.js"(exports, module) {
     "use strict";
     var contentType = require_dist4();
     var parseAccept = require_accept();
@@ -22137,9 +22137,9 @@ var require_language = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/negotiator/lib/mediaType.js
+// node_modules/negotiator/lib/mediaType.js
 var require_mediaType = __commonJS({
-  "../../root/workspace/node_modules/negotiator/lib/mediaType.js"(exports, module) {
+  "node_modules/negotiator/lib/mediaType.js"(exports, module) {
     "use strict";
     var contentType = require_dist4();
     var parseAcceptHeader = require_accept();
@@ -22234,9 +22234,9 @@ var require_mediaType = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/negotiator/index.js
+// node_modules/negotiator/index.js
 var require_negotiator = __commonJS({
-  "../../root/workspace/node_modules/negotiator/index.js"(exports, module) {
+  "node_modules/negotiator/index.js"(exports, module) {
     "use strict";
     var preferredCharsets = require_charset();
     var preferredEncodings = require_encoding();
@@ -22290,9 +22290,9 @@ var require_negotiator = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/accepts/index.js
+// node_modules/accepts/index.js
 var require_accepts = __commonJS({
-  "../../root/workspace/node_modules/accepts/index.js"(exports, module) {
+  "node_modules/accepts/index.js"(exports, module) {
     "use strict";
     var Negotiator = require_negotiator();
     var mime = require_mime_types();
@@ -22371,9 +22371,9 @@ var require_accepts = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/fresh/index.js
+// node_modules/fresh/index.js
 var require_fresh = __commonJS({
-  "../../root/workspace/node_modules/fresh/index.js"(exports, module) {
+  "node_modules/fresh/index.js"(exports, module) {
     "use strict";
     var CACHE_CONTROL_NO_CACHE_REGEXP = /(?:^|,)\s*?no-cache\s*?(?:,|$)/;
     module.exports = fresh;
@@ -22443,9 +22443,9 @@ var require_fresh = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/range-parser/index.js
+// node_modules/range-parser/index.js
 var require_range_parser = __commonJS({
-  "../../root/workspace/node_modules/range-parser/index.js"(exports, module) {
+  "node_modules/range-parser/index.js"(exports, module) {
     "use strict";
     module.exports = rangeParser;
     function rangeParser(size, str, options) {
@@ -22536,9 +22536,9 @@ var require_range_parser = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/express/lib/request.js
+// node_modules/express/lib/request.js
 var require_request = __commonJS({
-  "../../root/workspace/node_modules/express/lib/request.js"(exports, module) {
+  "node_modules/express/lib/request.js"(exports, module) {
     "use strict";
     var accepts = require_accepts();
     var isIP = __require("node:net").isIP;
@@ -22684,9 +22684,9 @@ var require_request = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/content-disposition/index.js
+// node_modules/content-disposition/index.js
 var require_content_disposition = __commonJS({
-  "../../root/workspace/node_modules/content-disposition/index.js"(exports, module) {
+  "node_modules/content-disposition/index.js"(exports, module) {
     "use strict";
     module.exports = contentDisposition;
     module.exports.parse = parse2;
@@ -22893,9 +22893,9 @@ var require_content_disposition = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/express/node_modules/cookie-signature/index.js
+// node_modules/express/node_modules/cookie-signature/index.js
 var require_cookie_signature = __commonJS({
-  "../../root/workspace/node_modules/express/node_modules/cookie-signature/index.js"(exports) {
+  "node_modules/express/node_modules/cookie-signature/index.js"(exports) {
     var crypto6 = __require("node:crypto");
     exports.sign = function(val2, secret) {
       if ("string" != typeof val2) throw new TypeError("Cookie value must be provided as a string.");
@@ -22911,9 +22911,9 @@ var require_cookie_signature = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/cookie/index.js
+// node_modules/cookie/index.js
 var require_cookie = __commonJS({
-  "../../root/workspace/node_modules/cookie/index.js"(exports) {
+  "node_modules/cookie/index.js"(exports) {
     "use strict";
     exports.parse = parse2;
     exports.serialize = serialize;
@@ -23077,9 +23077,9 @@ var require_cookie = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/send/index.js
+// node_modules/send/index.js
 var require_send = __commonJS({
-  "../../root/workspace/node_modules/send/index.js"(exports, module) {
+  "node_modules/send/index.js"(exports, module) {
     "use strict";
     var createError = require_http_errors();
     var debug = require_src()("send");
@@ -23560,9 +23560,9 @@ var require_send = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/vary/index.js
+// node_modules/vary/index.js
 var require_vary = __commonJS({
-  "../../root/workspace/node_modules/vary/index.js"(exports, module) {
+  "node_modules/vary/index.js"(exports, module) {
     "use strict";
     module.exports = vary;
     module.exports.append = append;
@@ -23633,9 +23633,9 @@ var require_vary = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/express/lib/response.js
+// node_modules/express/lib/response.js
 var require_response = __commonJS({
-  "../../root/workspace/node_modules/express/lib/response.js"(exports, module) {
+  "node_modules/express/lib/response.js"(exports, module) {
     "use strict";
     var contentDisposition = require_content_disposition();
     var createError = require_http_errors();
@@ -24103,9 +24103,9 @@ var require_response = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/serve-static/index.js
+// node_modules/serve-static/index.js
 var require_serve_static = __commonJS({
-  "../../root/workspace/node_modules/serve-static/index.js"(exports, module) {
+  "node_modules/serve-static/index.js"(exports, module) {
     "use strict";
     var encodeUrl = require_encodeurl();
     var escapeHtml = require_escape_html();
@@ -24207,9 +24207,9 @@ var require_serve_static = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/express/lib/express.js
+// node_modules/express/lib/express.js
 var require_express = __commonJS({
-  "../../root/workspace/node_modules/express/lib/express.js"(exports, module) {
+  "node_modules/express/lib/express.js"(exports, module) {
     "use strict";
     var bodyParser = require_body_parser();
     var EventEmitter2 = __require("node:events").EventEmitter;
@@ -24247,17 +24247,17 @@ var require_express = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/express/index.js
+// node_modules/express/index.js
 var require_express2 = __commonJS({
-  "../../root/workspace/node_modules/express/index.js"(exports, module) {
+  "node_modules/express/index.js"(exports, module) {
     "use strict";
     module.exports = require_express();
   }
 });
 
-// ../../root/workspace/node_modules/cookie-signature/index.js
+// node_modules/cookie-signature/index.js
 var require_cookie_signature2 = __commonJS({
-  "../../root/workspace/node_modules/cookie-signature/index.js"(exports) {
+  "node_modules/cookie-signature/index.js"(exports) {
     var crypto6 = __require("node:crypto");
     exports.sign = function(val2, secret) {
       if ("string" != typeof val2) throw new TypeError("Cookie value must be provided as a string.");
@@ -24276,9 +24276,9 @@ var require_cookie_signature2 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/cookie-parser/index.js
+// node_modules/cookie-parser/index.js
 var require_cookie_parser = __commonJS({
-  "../../root/workspace/node_modules/cookie-parser/index.js"(exports, module) {
+  "node_modules/cookie-parser/index.js"(exports, module) {
     "use strict";
     var cookie = require_cookie();
     var signature = require_cookie_signature2();
@@ -24368,9 +24368,9 @@ var require_cookie_parser = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/object-assign/index.js
+// node_modules/object-assign/index.js
 var require_object_assign = __commonJS({
-  "../../root/workspace/node_modules/object-assign/index.js"(exports, module) {
+  "node_modules/object-assign/index.js"(exports, module) {
     "use strict";
     var getOwnPropertySymbols = Object.getOwnPropertySymbols;
     var hasOwnProperty = Object.prototype.hasOwnProperty;
@@ -24438,9 +24438,9 @@ var require_object_assign = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/cors/lib/index.js
+// node_modules/cors/lib/index.js
 var require_lib3 = __commonJS({
-  "../../root/workspace/node_modules/cors/lib/index.js"(exports, module) {
+  "node_modules/cors/lib/index.js"(exports, module) {
     (function() {
       "use strict";
       var assign = require_object_assign();
@@ -24646,9 +24646,9 @@ var require_lib3 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/dotenv/dist/index.cjs
+// node_modules/dotenv/dist/index.cjs
 var require_dist5 = __commonJS({
-  "../../root/workspace/node_modules/dotenv/dist/index.cjs"(exports, module) {
+  "node_modules/dotenv/dist/index.cjs"(exports, module) {
     var I = (e, o) => () => {
       try {
         return o || e((o = { exports: {} }).exports, o), o.exports;
@@ -25039,40 +25039,95 @@ var require_dist5 = __commonJS({
 // src/config/env.js
 var require_env = __commonJS({
   "src/config/env.js"(exports, module) {
+    var crypto6 = __require("node:crypto");
     var dotenv = require_dist5();
-    var path = __require("node:path");
     try {
       dotenv.config();
     } catch (e) {
     }
-    var cfEnv = globalThis.__CF_ENV__ || {};
+    var EPHEMERAL_SESSION_SECRET = crypto6.randomBytes(32).toString("hex");
+    function getEnv(key, fallback = "") {
+      const cfEnv = globalThis.__CF_ENV__ || {};
+      for (const source of [cfEnv, process.env]) {
+        const val2 = source?.[key];
+        if (val2 !== void 0 && val2 !== null) {
+          const str = String(val2).trim();
+          if (str) return str;
+        }
+      }
+      return fallback;
+    }
     var config = {
       server: {
-        port: parseInt(process.env.PORT || cfEnv.PORT || "3000", 10),
-        nodeEnv: process.env.NODE_ENV || cfEnv.NODE_ENV || "development",
-        sessionSecret: process.env.SESSION_SECRET || cfEnv.SESSION_SECRET || "odishaaspirants_secret_key_cloudflare_d1_r2"
+        get port() {
+          return parseInt(getEnv("PORT", "3000"), 10);
+        },
+        get nodeEnv() {
+          return getEnv("NODE_ENV", "development");
+        },
+        get sessionSecret() {
+          const explicit = getEnv("SESSION_SECRET", "");
+          if (explicit) return explicit;
+          const adminPass = getEnv("ADMIN_PASSWORD", "");
+          if (adminPass) {
+            const adminId = (getEnv("ADMIN_USERNAME", "") || getEnv("ADMIN_EMAIL", "")).toLowerCase();
+            const siteUrl = getEnv("PUBLIC_SITE_URL", "https://odishaaspirants.com").replace(/\/+$/, "");
+            return crypto6.createHmac("sha256", adminPass).update(`oa-session:${adminId}:${siteUrl}`).digest("hex");
+          }
+          return EPHEMERAL_SESSION_SECRET;
+        },
+        get hasSessionSecret() {
+          return Boolean(getEnv("SESSION_SECRET", "") || getEnv("ADMIN_PASSWORD", ""));
+        }
       },
       admin: {
-        username: process.env.ADMIN_USERNAME || cfEnv.ADMIN_USERNAME || "admin",
-        password: process.env.ADMIN_PASSWORD || cfEnv.ADMIN_PASSWORD || "odishaaspirants@2026",
-        subdomain: (process.env.ADMIN_SUBDOMAIN || cfEnv.ADMIN_SUBDOMAIN || "setup.odishaaspirants.com").trim().toLowerCase(),
-        publicSiteUrl: (process.env.PUBLIC_SITE_URL || cfEnv.PUBLIC_SITE_URL || "https://odishaaspirants.com").trim().replace(/\/+$/, "")
+        get username() {
+          return getEnv("ADMIN_USERNAME", "") || getEnv("ADMIN_EMAIL", "");
+        },
+        get email() {
+          return getEnv("ADMIN_EMAIL", "");
+        },
+        get password() {
+          return getEnv("ADMIN_PASSWORD", "");
+        },
+        get subdomain() {
+          return getEnv("ADMIN_SUBDOMAIN", "setup.odishaaspirants.com").toLowerCase();
+        },
+        get publicSiteUrl() {
+          return getEnv("PUBLIC_SITE_URL", "https://odishaaspirants.com").replace(/\/+$/, "");
+        }
       },
       cloudflare: {
         d1: {
-          accountId: process.env.CF_ACCOUNT_ID || "",
-          databaseId: process.env.CF_D1_DATABASE_ID || "",
-          apiToken: process.env.CF_API_TOKEN || "",
+          get accountId() {
+            return getEnv("CF_ACCOUNT_ID", "");
+          },
+          get databaseId() {
+            return getEnv("CF_D1_DATABASE_ID", "");
+          },
+          get apiToken() {
+            return getEnv("CF_API_TOKEN", "");
+          },
           get isConfigured() {
             return Boolean(this.accountId && this.databaseId && this.apiToken);
           }
         },
         r2: {
-          accountId: process.env.R2_ACCOUNT_ID || "",
-          accessKeyId: process.env.R2_ACCESS_KEY_ID || "",
-          secretAccessKey: process.env.R2_SECRET_ACCESS_KEY || "",
-          bucketName: process.env.R2_BUCKET_NAME || "odishaaspirants",
-          publicUrl: (process.env.R2_PUBLIC_URL || "").replace(/\/+$/, ""),
+          get accountId() {
+            return getEnv("R2_ACCOUNT_ID", "");
+          },
+          get accessKeyId() {
+            return getEnv("R2_ACCESS_KEY_ID", "");
+          },
+          get secretAccessKey() {
+            return getEnv("R2_SECRET_ACCESS_KEY", "");
+          },
+          get bucketName() {
+            return getEnv("R2_BUCKET_NAME", "odishaaspirants");
+          },
+          get publicUrl() {
+            return getEnv("R2_PUBLIC_URL", "").replace(/\/+$/, "");
+          },
           get isConfigured() {
             return Boolean(this.accountId && this.accessKeyId && this.secretAccessKey && this.bucketName);
           }
@@ -25083,9 +25138,9 @@ var require_env = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/sql.js/dist/sql-wasm.js
+// node_modules/sql.js/dist/sql-wasm.js
 var require_sql_wasm = __commonJS({
-  "../../root/workspace/node_modules/sql.js/dist/sql-wasm.js"(exports, module) {
+  "node_modules/sql.js/dist/sql-wasm.js"(exports, module) {
     var initSqlJsPromise = void 0;
     var initSqlJs = function(moduleConfig) {
       if (initSqlJsPromise) {
@@ -27241,7 +27296,7 @@ var require_authorAuth = __commonJS({
       return hashPassword(inputPassword) === storedHash;
     }
     function generateAuthorToken(author) {
-      const secret = config.server.sessionSecret || "odishaaspirants_secret_key_cloudflare_d1_r2";
+      const secret = config.server.sessionSecret;
       const data = `${author.id}:${author.slug}`;
       const sig = crypto6.createHmac("sha256", secret).update(data).digest("hex");
       return `${author.id}.${sig}`;
@@ -27254,7 +27309,7 @@ var require_authorAuth = __commonJS({
       try {
         const author = await d1.prepare("SELECT * FROM authors WHERE id = ? AND is_active = 1").bind(authorId).first();
         if (!author) return null;
-        const secret = config.server.sessionSecret || "odishaaspirants_secret_key_cloudflare_d1_r2";
+        const secret = config.server.sessionSecret;
         const expectedSig = crypto6.createHmac("sha256", secret).update(`${author.id}:${author.slug}`).digest("hex");
         if (sig === expectedSig) {
           return author;
@@ -27367,8 +27422,12 @@ var require_seed = __commonJS({
             }
           ];
           for (const a of initialAuthors) {
+            const crypto6 = __require("node:crypto");
             const { hashPassword } = require_authorAuth();
-            const defaultPassword = a.slug === "mangal" || a.slug === "editorial-team" ? "editor@2026" : "author@2026";
+            const cfEnv = globalThis.__CF_ENV__ || {};
+            const isEditor = a.slug === "mangal" || a.slug === "editorial-team";
+            const envPass = isEditor ? process.env.EDITOR_DEFAULT_PASSWORD || cfEnv.EDITOR_DEFAULT_PASSWORD || "" : process.env.AUTHOR_DEFAULT_PASSWORD || cfEnv.AUTHOR_DEFAULT_PASSWORD || "";
+            const defaultPassword = envPass.trim() || crypto6.randomBytes(16).toString("hex");
             const passwordHash = hashPassword(defaultPassword);
             await d1.prepare(`
           INSERT INTO authors (name, slug, role, email, password_hash, bio, qualification, experience, avatar_url, telegram_url, is_active)
@@ -27378,15 +27437,19 @@ var require_seed = __commonJS({
           console.log("\u2705 Authors seeded successfully.");
         }
         try {
+          const crypto6 = __require("node:crypto");
           const { hashPassword } = require_authorAuth();
+          const cfEnv = globalThis.__CF_ENV__ || {};
           const authorsWithoutPass = await d1.prepare("SELECT id, slug, email FROM authors WHERE password_hash IS NULL OR password_hash = ''").all();
           if (authorsWithoutPass && authorsWithoutPass.length > 0) {
             for (const a of authorsWithoutPass) {
-              const defPass = a.slug === "mangal" || a.slug === "editorial-team" || a.email === "editor@odishaaspirants.com" ? "editor@2026" : "author@2026";
+              const isEditor = a.slug === "mangal" || a.slug === "editorial-team" || a.email === "editor@odishaaspirants.com";
+              const envPass = isEditor ? process.env.EDITOR_DEFAULT_PASSWORD || cfEnv.EDITOR_DEFAULT_PASSWORD || "" : process.env.AUTHOR_DEFAULT_PASSWORD || cfEnv.AUTHOR_DEFAULT_PASSWORD || "";
+              const defPass = envPass.trim() || crypto6.randomBytes(16).toString("hex");
               const pHash = hashPassword(defPass);
               await d1.prepare("UPDATE authors SET password_hash = ? WHERE id = ?").bind(pHash, a.id).run();
             }
-            console.log("\u2705 Set default passwords for authors.");
+            console.log("\u2705 Initialized password hashes for authors.");
           }
         } catch (passErr) {
           console.warn("Password backfill note:", passErr.message);
@@ -28905,27 +28968,35 @@ var require_auth = __commonJS({
     var crypto6 = __require("node:crypto");
     var config = require_env();
     var { getAdminUrl, isHttpsRequest } = require_adminHost();
-    function getAllValidTokens() {
-      const secret = config.server.sessionSecret;
-      const validUsers = [
-        (config.admin.username || "admin").toLowerCase(),
-        "admin",
-        "odishaaspirants",
-        "odishaaspirantsadmin",
-        "odishaaspirantsofficial",
-        "admin@odishaaspirants.com"
-      ];
-      return validUsers.map((u) => crypto6.createHmac("sha256", secret).update(u).digest("hex"));
+    function getConfiguredAdminCredentials() {
+      const username = (config.admin.username || "").trim().toLowerCase();
+      const password = config.admin.password || "";
+      return { username, password };
     }
     function getExpectedToken() {
+      const { username, password } = getConfiguredAdminCredentials();
+      if (!username || !password) return "";
       const secret = config.server.sessionSecret;
-      const username = (config.admin.username || "admin").toLowerCase();
-      return crypto6.createHmac("sha256", secret).update(username).digest("hex");
+      const passDigest = crypto6.createHash("sha256").update(password).digest("hex");
+      return crypto6.createHmac("sha256", secret).update(`${username}:${passDigest}`).digest("hex");
+    }
+    function isValidAdminToken(token) {
+      if (!token || typeof token !== "string") return false;
+      const expected = getExpectedToken();
+      if (!expected || token.length !== expected.length) return false;
+      try {
+        return crypto6.timingSafeEqual(Buffer.from(token), Buffer.from(expected));
+      } catch (e) {
+        return false;
+      }
+    }
+    function getAllValidTokens() {
+      const token = getExpectedToken();
+      return token ? [token] : [];
     }
     function requireAuth(req, res, next) {
       const token = req.cookies?.sr_admin_token;
-      const validTokens = getAllValidTokens();
-      if (token && validTokens.includes(token)) {
+      if (isValidAdminToken(token)) {
         req.isAdmin = true;
         res.locals.isAdmin = true;
         return next();
@@ -28937,6 +29008,7 @@ var require_auth = __commonJS({
     }
     function setAuthCookie(res, req) {
       const token = getExpectedToken();
+      if (!token) return;
       res.cookie("sr_admin_token", token, {
         httpOnly: true,
         secure: isHttpsRequest(req),
@@ -28956,6 +29028,7 @@ var require_auth = __commonJS({
     }
     module.exports = {
       getAllValidTokens,
+      isValidAdminToken,
       requireAuth,
       setAuthCookie,
       clearAuthCookie
@@ -29191,7 +29264,7 @@ var require_previewToken = __commonJS({
     } = require_postCategoryManager();
     function signPreviewToken(post) {
       if (!post || !post.id || !post.slug) return "";
-      const secret = config.server.sessionSecret || "odishaaspirants_secret_key_cloudflare_d1_r2";
+      const secret = config.server.sessionSecret;
       return crypto6.createHmac("sha256", secret).update(`draft-preview:${post.id}:${post.slug}`).digest("hex").slice(0, 24);
     }
     function verifyPreviewToken(post, token) {
@@ -29804,9 +29877,9 @@ Sitemap: ${host}/sitemap.xml
   }
 });
 
-// ../../root/workspace/node_modules/multer/node_modules/media-typer/index.js
+// node_modules/multer/node_modules/media-typer/index.js
 var require_media_typer2 = __commonJS({
-  "../../root/workspace/node_modules/multer/node_modules/media-typer/index.js"(exports) {
+  "node_modules/multer/node_modules/media-typer/index.js"(exports) {
     var paramRegExp = /; *([!#$%&'\*\+\-\.0-9A-Z\^_`a-z\|~]+) *= *("(?:[ !\u0023-\u005b\u005d-\u007e\u0080-\u00ff]|\\[\u0020-\u007e])*"|[!#$%&'\*\+\-\.0-9A-Z\^_`a-z\|~]+) */g;
     var textRegExp = /^[\u0020-\u007e\u0080-\u00ff]+$/;
     var tokenRegExp = /^[!#$%&'\*\+\-\.0-9A-Z\^_`a-z\|~]+$/;
@@ -29928,9 +30001,9 @@ var require_media_typer2 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/multer/node_modules/mime-db/db.json
+// node_modules/multer/node_modules/mime-db/db.json
 var require_db2 = __commonJS({
-  "../../root/workspace/node_modules/multer/node_modules/mime-db/db.json"(exports, module) {
+  "node_modules/multer/node_modules/mime-db/db.json"(exports, module) {
     module.exports = {
       "application/1d-interleaved-parityfec": {
         source: "iana"
@@ -38453,16 +38526,16 @@ var require_db2 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/multer/node_modules/mime-db/index.js
+// node_modules/multer/node_modules/mime-db/index.js
 var require_mime_db2 = __commonJS({
-  "../../root/workspace/node_modules/multer/node_modules/mime-db/index.js"(exports, module) {
+  "node_modules/multer/node_modules/mime-db/index.js"(exports, module) {
     module.exports = require_db2();
   }
 });
 
-// ../../root/workspace/node_modules/multer/node_modules/mime-types/index.js
+// node_modules/multer/node_modules/mime-types/index.js
 var require_mime_types2 = __commonJS({
-  "../../root/workspace/node_modules/multer/node_modules/mime-types/index.js"(exports) {
+  "node_modules/multer/node_modules/mime-types/index.js"(exports) {
     "use strict";
     var db = require_mime_db2();
     var extname = __require("node:path").extname;
@@ -38550,9 +38623,9 @@ var require_mime_types2 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/multer/node_modules/type-is/index.js
+// node_modules/multer/node_modules/type-is/index.js
 var require_type_is2 = __commonJS({
-  "../../root/workspace/node_modules/multer/node_modules/type-is/index.js"(exports, module) {
+  "node_modules/multer/node_modules/type-is/index.js"(exports, module) {
     "use strict";
     var typer = require_media_typer2();
     var mime = require_mime_types2();
@@ -38655,9 +38728,9 @@ var require_type_is2 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/busboy/lib/utils.js
+// node_modules/busboy/lib/utils.js
 var require_utils4 = __commonJS({
-  "../../root/workspace/node_modules/busboy/lib/utils.js"(exports, module) {
+  "node_modules/busboy/lib/utils.js"(exports, module) {
     "use strict";
     function parseContentType(str) {
       if (str.length === 0)
@@ -40342,9 +40415,9 @@ var require_utils4 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/streamsearch/lib/sbmh.js
+// node_modules/streamsearch/lib/sbmh.js
 var require_sbmh = __commonJS({
-  "../../root/workspace/node_modules/streamsearch/lib/sbmh.js"(exports, module) {
+  "node_modules/streamsearch/lib/sbmh.js"(exports, module) {
     "use strict";
     function memcmp(buf1, pos1, buf2, pos2, num) {
       for (let i = 0; i < num; ++i) {
@@ -40739,9 +40812,9 @@ var require_sbmh = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/busboy/lib/types/multipart.js
+// node_modules/busboy/lib/types/multipart.js
 var require_multipart = __commonJS({
-  "../../root/workspace/node_modules/busboy/lib/types/multipart.js"(exports, module) {
+  "node_modules/busboy/lib/types/multipart.js"(exports, module) {
     "use strict";
     var { Readable: Readable2, Writable } = __require("node:stream");
     var StreamSearch = require_sbmh();
@@ -41786,9 +41859,9 @@ var require_multipart = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/busboy/lib/types/urlencoded.js
+// node_modules/busboy/lib/types/urlencoded.js
 var require_urlencoded2 = __commonJS({
-  "../../root/workspace/node_modules/busboy/lib/types/urlencoded.js"(exports, module) {
+  "node_modules/busboy/lib/types/urlencoded.js"(exports, module) {
     "use strict";
     var { Writable } = __require("node:stream");
     var { getDecoder } = require_utils4();
@@ -42333,9 +42406,9 @@ var require_urlencoded2 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/busboy/lib/index.js
+// node_modules/busboy/lib/index.js
 var require_lib4 = __commonJS({
-  "../../root/workspace/node_modules/busboy/lib/index.js"(exports, module) {
+  "node_modules/busboy/lib/index.js"(exports, module) {
     "use strict";
     var { parseContentType } = require_utils4();
     function getInstance(cfg) {
@@ -42385,9 +42458,9 @@ var require_lib4 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/append-field/lib/parse-path.js
+// node_modules/append-field/lib/parse-path.js
 var require_parse_path = __commonJS({
-  "../../root/workspace/node_modules/append-field/lib/parse-path.js"(exports, module) {
+  "node_modules/append-field/lib/parse-path.js"(exports, module) {
     var reFirstKey = /^[^\[]*/;
     var reDigitPath = /^\[(\d+)\]/;
     var reNormalPath = /^\[([^\]]+)\]/;
@@ -42434,9 +42507,9 @@ var require_parse_path = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/append-field/lib/set-value.js
+// node_modules/append-field/lib/set-value.js
 var require_set_value = __commonJS({
-  "../../root/workspace/node_modules/append-field/lib/set-value.js"(exports, module) {
+  "node_modules/append-field/lib/set-value.js"(exports, module) {
     function valueType(value) {
       if (value === void 0) return "undefined";
       if (Array.isArray(value)) return "array";
@@ -42497,9 +42570,9 @@ var require_set_value = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/append-field/index.js
+// node_modules/append-field/index.js
 var require_append_field = __commonJS({
-  "../../root/workspace/node_modules/append-field/index.js"(exports, module) {
+  "node_modules/append-field/index.js"(exports, module) {
     var parsePath = require_parse_path();
     var setValue = require_set_value();
     function appendField(store, key, value) {
@@ -42512,9 +42585,9 @@ var require_append_field = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/multer/lib/counter.js
+// node_modules/multer/lib/counter.js
 var require_counter = __commonJS({
-  "../../root/workspace/node_modules/multer/lib/counter.js"(exports, module) {
+  "node_modules/multer/lib/counter.js"(exports, module) {
     var EventEmitter2 = __require("node:events").EventEmitter;
     function Counter() {
       EventEmitter2.call(this);
@@ -42538,9 +42611,9 @@ var require_counter = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/multer/lib/multer-error.js
+// node_modules/multer/lib/multer-error.js
 var require_multer_error = __commonJS({
-  "../../root/workspace/node_modules/multer/lib/multer-error.js"(exports, module) {
+  "node_modules/multer/lib/multer-error.js"(exports, module) {
     var util = __require("node:util");
     var errorMessages = {
       LIMIT_PART_COUNT: "Too many parts",
@@ -42569,9 +42642,9 @@ var require_multer_error = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/multer/lib/file-appender.js
+// node_modules/multer/lib/file-appender.js
 var require_file_appender = __commonJS({
-  "../../root/workspace/node_modules/multer/lib/file-appender.js"(exports, module) {
+  "node_modules/multer/lib/file-appender.js"(exports, module) {
     function arrayRemove(arr, item) {
       var idx = arr.indexOf(item);
       if (~idx) arr.splice(idx, 1);
@@ -42646,9 +42719,9 @@ var require_file_appender = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/multer/lib/remove-uploaded-files.js
+// node_modules/multer/lib/remove-uploaded-files.js
 var require_remove_uploaded_files = __commonJS({
-  "../../root/workspace/node_modules/multer/lib/remove-uploaded-files.js"(exports, module) {
+  "node_modules/multer/lib/remove-uploaded-files.js"(exports, module) {
     function removeUploadedFiles(uploadedFiles, remove, cb) {
       var length = uploadedFiles.length;
       var errors = [];
@@ -42676,9 +42749,9 @@ var require_remove_uploaded_files = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/multer/lib/validate-limits.js
+// node_modules/multer/lib/validate-limits.js
 var require_validate_limits = __commonJS({
-  "../../root/workspace/node_modules/multer/lib/validate-limits.js"(exports, module) {
+  "node_modules/multer/lib/validate-limits.js"(exports, module) {
     function validateLimits(limits) {
       Object.keys(limits).forEach(function(key) {
         var value = limits[key];
@@ -42691,9 +42764,9 @@ var require_validate_limits = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/multer/lib/make-middleware.js
+// node_modules/multer/lib/make-middleware.js
 var require_make_middleware = __commonJS({
-  "../../root/workspace/node_modules/multer/lib/make-middleware.js"(exports, module) {
+  "node_modules/multer/lib/make-middleware.js"(exports, module) {
     var is = require_type_is2();
     var AsyncResource = __require("node:async_hooks").AsyncResource;
     var Busboy = require_lib4();
@@ -43016,9 +43089,9 @@ var require_make_middleware = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/multer/storage/disk.js
+// node_modules/multer/storage/disk.js
 var require_disk = __commonJS({
-  "../../root/workspace/node_modules/multer/storage/disk.js"(exports, module) {
+  "node_modules/multer/storage/disk.js"(exports, module) {
     var fs = __require("node:fs");
     var os = __require("node:os");
     var path = __require("node:path");
@@ -43130,9 +43203,9 @@ var require_disk = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/multer/storage/memory.js
+// node_modules/multer/storage/memory.js
 var require_memory = __commonJS({
-  "../../root/workspace/node_modules/multer/storage/memory.js"(exports, module) {
+  "node_modules/multer/storage/memory.js"(exports, module) {
     function MemoryStorage(opts) {
     }
     MemoryStorage.prototype._handleFile = function _handleFile(req, file, cb) {
@@ -43158,9 +43231,9 @@ var require_memory = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/multer/index.js
+// node_modules/multer/index.js
 var require_multer = __commonJS({
-  "../../root/workspace/node_modules/multer/index.js"(exports, module) {
+  "node_modules/multer/index.js"(exports, module) {
     var makeMiddleware = require_make_middleware();
     var diskStorage = require_disk();
     var memoryStorage = require_memory();
@@ -43275,9 +43348,9 @@ var require_multer = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/types/dist-cjs/index.js
+// node_modules/@smithy/types/dist-cjs/index.js
 var require_dist_cjs = __commonJS({
-  "../../root/workspace/node_modules/@smithy/types/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/types/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -43395,9 +43468,9 @@ var require_dist_cjs = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/protocol-http/dist-cjs/index.js
+// node_modules/@smithy/protocol-http/dist-cjs/index.js
 var require_dist_cjs2 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/protocol-http/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/protocol-http/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -43633,9 +43706,9 @@ var require_dist_cjs2 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/middleware-expect-continue/dist-cjs/index.js
+// node_modules/@aws-sdk/middleware-expect-continue/dist-cjs/index.js
 var require_dist_cjs3 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/middleware-expect-continue/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/middleware-expect-continue/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -43696,9 +43769,9 @@ var require_dist_cjs3 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/middleware-host-header/dist-cjs/index.js
+// node_modules/@aws-sdk/middleware-host-header/dist-cjs/index.js
 var require_dist_cjs4 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/middleware-host-header/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/middleware-host-header/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -43762,9 +43835,9 @@ var require_dist_cjs4 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js
+// node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js
 var require_dist_cjs5 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/middleware-logger/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -43836,9 +43909,9 @@ var require_dist_cjs5 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/middleware-recursion-detection/dist-cjs/index.js
+// node_modules/@aws-sdk/middleware-recursion-detection/dist-cjs/index.js
 var require_dist_cjs6 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/middleware-recursion-detection/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/middleware-recursion-detection/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -43900,9 +43973,9 @@ var require_dist_cjs6 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/middleware-stack/dist-cjs/index.js
+// node_modules/@smithy/middleware-stack/dist-cjs/index.js
 var require_dist_cjs7 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/middleware-stack/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/middleware-stack/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -44217,9 +44290,9 @@ var require_dist_cjs7 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/is-array-buffer/dist-cjs/index.js
+// node_modules/@smithy/is-array-buffer/dist-cjs/index.js
 var require_dist_cjs8 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/is-array-buffer/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/is-array-buffer/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -44247,9 +44320,9 @@ var require_dist_cjs8 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-buffer-from/dist-cjs/index.js
+// node_modules/@smithy/util-buffer-from/dist-cjs/index.js
 var require_dist_cjs9 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-buffer-from/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/util-buffer-from/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -44291,9 +44364,9 @@ var require_dist_cjs9 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-base64/dist-cjs/fromBase64.js
+// node_modules/@smithy/util-base64/dist-cjs/fromBase64.js
 var require_fromBase64 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-base64/dist-cjs/fromBase64.js"(exports) {
+  "node_modules/@smithy/util-base64/dist-cjs/fromBase64.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.fromBase64 = void 0;
@@ -44313,9 +44386,9 @@ var require_fromBase64 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-utf8/dist-cjs/index.js
+// node_modules/@smithy/util-utf8/dist-cjs/index.js
 var require_dist_cjs10 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-utf8/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/util-utf8/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -44367,9 +44440,9 @@ var require_dist_cjs10 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-base64/dist-cjs/toBase64.js
+// node_modules/@smithy/util-base64/dist-cjs/toBase64.js
 var require_toBase64 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-base64/dist-cjs/toBase64.js"(exports) {
+  "node_modules/@smithy/util-base64/dist-cjs/toBase64.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.toBase64 = void 0;
@@ -44391,9 +44464,9 @@ var require_toBase64 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-base64/dist-cjs/index.js
+// node_modules/@smithy/util-base64/dist-cjs/index.js
 var require_dist_cjs11 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-base64/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/util-base64/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -44415,9 +44488,9 @@ var require_dist_cjs11 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/getAwsChunkedEncodingStream.js
+// node_modules/@smithy/util-stream/dist-cjs/getAwsChunkedEncodingStream.js
 var require_getAwsChunkedEncodingStream = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/getAwsChunkedEncodingStream.js"(exports) {
+  "node_modules/@smithy/util-stream/dist-cjs/getAwsChunkedEncodingStream.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getAwsChunkedEncodingStream = void 0;
@@ -44453,9 +44526,9 @@ var require_getAwsChunkedEncodingStream = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-uri-escape/dist-cjs/index.js
+// node_modules/@smithy/util-uri-escape/dist-cjs/index.js
 var require_dist_cjs12 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-uri-escape/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/util-uri-escape/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -44489,9 +44562,9 @@ var require_dist_cjs12 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/querystring-builder/dist-cjs/index.js
+// node_modules/@smithy/querystring-builder/dist-cjs/index.js
 var require_dist_cjs13 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/querystring-builder/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/querystring-builder/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -44539,9 +44612,9 @@ var require_dist_cjs13 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/node-http-handler/dist-cjs/index.js
+// node_modules/@smithy/node-http-handler/dist-cjs/index.js
 var require_dist_cjs14 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/node-http-handler/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/node-http-handler/dist-cjs/index.js"(exports, module) {
     var __create2 = Object.create;
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -45302,9 +45375,9 @@ or increase socketAcquisitionWarningTimeout=(millis) in the NodeHttpHandler conf
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-stream/node_modules/@smithy/fetch-http-handler/dist-cjs/index.js
+// node_modules/@smithy/util-stream/node_modules/@smithy/fetch-http-handler/dist-cjs/index.js
 var require_dist_cjs15 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-stream/node_modules/@smithy/fetch-http-handler/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/util-stream/node_modules/@smithy/fetch-http-handler/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -45553,9 +45626,9 @@ var require_dist_cjs15 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-hex-encoding/dist-cjs/index.js
+// node_modules/@smithy/util-hex-encoding/dist-cjs/index.js
 var require_dist_cjs16 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-hex-encoding/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/util-hex-encoding/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -45617,9 +45690,9 @@ var require_dist_cjs16 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/stream-type-check.js
+// node_modules/@smithy/util-stream/dist-cjs/stream-type-check.js
 var require_stream_type_check = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/stream-type-check.js"(exports) {
+  "node_modules/@smithy/util-stream/dist-cjs/stream-type-check.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.isBlob = exports.isReadableStream = void 0;
@@ -45636,9 +45709,9 @@ var require_stream_type_check = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/sdk-stream-mixin.browser.js
+// node_modules/@smithy/util-stream/dist-cjs/sdk-stream-mixin.browser.js
 var require_sdk_stream_mixin_browser = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/sdk-stream-mixin.browser.js"(exports) {
+  "node_modules/@smithy/util-stream/dist-cjs/sdk-stream-mixin.browser.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.sdkStreamMixin = void 0;
@@ -45704,9 +45777,9 @@ var require_sdk_stream_mixin_browser = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/sdk-stream-mixin.js
+// node_modules/@smithy/util-stream/dist-cjs/sdk-stream-mixin.js
 var require_sdk_stream_mixin = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/sdk-stream-mixin.js"(exports) {
+  "node_modules/@smithy/util-stream/dist-cjs/sdk-stream-mixin.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.sdkStreamMixin = void 0;
@@ -45763,9 +45836,9 @@ var require_sdk_stream_mixin = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/splitStream.browser.js
+// node_modules/@smithy/util-stream/dist-cjs/splitStream.browser.js
 var require_splitStream_browser = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/splitStream.browser.js"(exports) {
+  "node_modules/@smithy/util-stream/dist-cjs/splitStream.browser.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.splitStream = void 0;
@@ -45780,9 +45853,9 @@ var require_splitStream_browser = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/splitStream.js
+// node_modules/@smithy/util-stream/dist-cjs/splitStream.js
 var require_splitStream = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/splitStream.js"(exports) {
+  "node_modules/@smithy/util-stream/dist-cjs/splitStream.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.splitStream = void 0;
@@ -45803,9 +45876,9 @@ var require_splitStream = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/headStream.browser.js
+// node_modules/@smithy/util-stream/dist-cjs/headStream.browser.js
 var require_headStream_browser = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/headStream.browser.js"(exports) {
+  "node_modules/@smithy/util-stream/dist-cjs/headStream.browser.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.headStream = void 0;
@@ -45844,9 +45917,9 @@ var require_headStream_browser = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/headStream.js
+// node_modules/@smithy/util-stream/dist-cjs/headStream.js
 var require_headStream = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/headStream.js"(exports) {
+  "node_modules/@smithy/util-stream/dist-cjs/headStream.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.headStream = void 0;
@@ -45896,9 +45969,9 @@ var require_headStream = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/checksum/ChecksumStream.js
+// node_modules/@smithy/util-stream/dist-cjs/checksum/ChecksumStream.js
 var require_ChecksumStream = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/checksum/ChecksumStream.js"(exports) {
+  "node_modules/@smithy/util-stream/dist-cjs/checksum/ChecksumStream.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.ChecksumStream = void 0;
@@ -45948,9 +46021,9 @@ var require_ChecksumStream = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/checksum/ChecksumStream.browser.js
+// node_modules/@smithy/util-stream/dist-cjs/checksum/ChecksumStream.browser.js
 var require_ChecksumStream_browser = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/checksum/ChecksumStream.browser.js"(exports) {
+  "node_modules/@smithy/util-stream/dist-cjs/checksum/ChecksumStream.browser.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.ChecksumStream = void 0;
@@ -45962,9 +46035,9 @@ var require_ChecksumStream_browser = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/checksum/createChecksumStream.browser.js
+// node_modules/@smithy/util-stream/dist-cjs/checksum/createChecksumStream.browser.js
 var require_createChecksumStream_browser = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/checksum/createChecksumStream.browser.js"(exports) {
+  "node_modules/@smithy/util-stream/dist-cjs/checksum/createChecksumStream.browser.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.createChecksumStream = void 0;
@@ -46007,9 +46080,9 @@ var require_createChecksumStream_browser = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/checksum/createChecksumStream.js
+// node_modules/@smithy/util-stream/dist-cjs/checksum/createChecksumStream.js
 var require_createChecksumStream = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/checksum/createChecksumStream.js"(exports) {
+  "node_modules/@smithy/util-stream/dist-cjs/checksum/createChecksumStream.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.createChecksumStream = void 0;
@@ -46026,9 +46099,9 @@ var require_createChecksumStream = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/index.js
+// node_modules/@smithy/util-stream/dist-cjs/index.js
 var require_dist_cjs17 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-stream/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/util-stream/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -46110,10 +46183,10 @@ var require_dist_cjs17 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/submodules/protocols/collect-stream-body.js
+// node_modules/@smithy/core/dist-es/submodules/protocols/collect-stream-body.js
 var import_util_stream, collectBody2;
 var init_collect_stream_body = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/submodules/protocols/collect-stream-body.js"() {
+  "node_modules/@smithy/core/dist-es/submodules/protocols/collect-stream-body.js"() {
     import_util_stream = __toESM(require_dist_cjs17());
     collectBody2 = async (streamBody = new Uint8Array(), context) => {
       if (streamBody instanceof Uint8Array) {
@@ -46128,21 +46201,21 @@ var init_collect_stream_body = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/submodules/protocols/extended-encode-uri-component.js
+// node_modules/@smithy/core/dist-es/submodules/protocols/extended-encode-uri-component.js
 function extendedEncodeURIComponent2(str) {
   return encodeURIComponent(str).replace(/[!'()*]/g, function(c) {
     return "%" + c.charCodeAt(0).toString(16).toUpperCase();
   });
 }
 var init_extended_encode_uri_component = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/submodules/protocols/extended-encode-uri-component.js"() {
+  "node_modules/@smithy/core/dist-es/submodules/protocols/extended-encode-uri-component.js"() {
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/submodules/protocols/resolve-path.js
+// node_modules/@smithy/core/dist-es/submodules/protocols/resolve-path.js
 var resolvedPath2;
 var init_resolve_path = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/submodules/protocols/resolve-path.js"() {
+  "node_modules/@smithy/core/dist-es/submodules/protocols/resolve-path.js"() {
     init_extended_encode_uri_component();
     resolvedPath2 = (resolvedPath3, input, memberName, labelValueProvider, uriLabel, isGreedyLabel) => {
       if (input != null && input[memberName] !== void 0) {
@@ -46159,13 +46232,13 @@ var init_resolve_path = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/submodules/protocols/requestBuilder.js
+// node_modules/@smithy/core/dist-es/submodules/protocols/requestBuilder.js
 function requestBuilder(input, context) {
   return new RequestBuilder(input, context);
 }
 var import_protocol_http, RequestBuilder;
 var init_requestBuilder = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/submodules/protocols/requestBuilder.js"() {
+  "node_modules/@smithy/core/dist-es/submodules/protocols/requestBuilder.js"() {
     import_protocol_http = __toESM(require_dist_cjs2());
     init_resolve_path();
     RequestBuilder = class {
@@ -46233,7 +46306,7 @@ var init_requestBuilder = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/submodules/protocols/index.js
+// node_modules/@smithy/core/dist-es/submodules/protocols/index.js
 var protocols_exports = {};
 __export(protocols_exports, {
   RequestBuilder: () => RequestBuilder,
@@ -46243,7 +46316,7 @@ __export(protocols_exports, {
   resolvedPath: () => resolvedPath2
 });
 var init_protocols = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/submodules/protocols/index.js"() {
+  "node_modules/@smithy/core/dist-es/submodules/protocols/index.js"() {
     init_collect_stream_body();
     init_extended_encode_uri_component();
     init_requestBuilder();
@@ -46251,9 +46324,9 @@ var init_protocols = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/smithy-client/dist-cjs/index.js
+// node_modules/@smithy/smithy-client/dist-cjs/index.js
 var require_dist_cjs18 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/smithy-client/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/smithy-client/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -47428,9 +47501,9 @@ var require_dist_cjs18 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-middleware/dist-cjs/index.js
+// node_modules/@smithy/util-middleware/dist-cjs/index.js
 var require_dist_cjs19 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-middleware/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/util-middleware/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -47466,9 +47539,9 @@ var require_dist_cjs19 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/signature-v4/dist-cjs/index.js
+// node_modules/@smithy/signature-v4/dist-cjs/index.js
 var require_dist_cjs20 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/signature-v4/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/signature-v4/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -48022,9 +48095,9 @@ ${(0, import_util_hex_encoding.toHex)(hashedRequest)}`;
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-config-provider/dist-cjs/index.js
+// node_modules/@smithy/util-config-provider/dist-cjs/index.js
 var require_dist_cjs21 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-config-provider/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/util-config-provider/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -48076,16 +48149,16 @@ var require_dist_cjs21 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/getSmithyContext.js
+// node_modules/@smithy/core/dist-es/getSmithyContext.js
 var import_types, getSmithyContext;
 var init_getSmithyContext = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/getSmithyContext.js"() {
+  "node_modules/@smithy/core/dist-es/getSmithyContext.js"() {
     import_types = __toESM(require_dist_cjs());
     getSmithyContext = (context) => context[import_types.SMITHY_CONTEXT_KEY] || (context[import_types.SMITHY_CONTEXT_KEY] = {});
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/middleware-http-auth-scheme/httpAuthSchemeMiddleware.js
+// node_modules/@smithy/core/dist-es/middleware-http-auth-scheme/httpAuthSchemeMiddleware.js
 function convertHttpAuthSchemesToMap(httpAuthSchemes) {
   const map = /* @__PURE__ */ new Map();
   for (const scheme of httpAuthSchemes) {
@@ -48095,7 +48168,7 @@ function convertHttpAuthSchemesToMap(httpAuthSchemes) {
 }
 var import_types2, import_util_middleware, httpAuthSchemeMiddleware;
 var init_httpAuthSchemeMiddleware = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/middleware-http-auth-scheme/httpAuthSchemeMiddleware.js"() {
+  "node_modules/@smithy/core/dist-es/middleware-http-auth-scheme/httpAuthSchemeMiddleware.js"() {
     import_types2 = __toESM(require_dist_cjs());
     import_util_middleware = __toESM(require_dist_cjs19());
     httpAuthSchemeMiddleware = (config, mwOptions) => (next, context) => async (args) => {
@@ -48132,10 +48205,10 @@ var init_httpAuthSchemeMiddleware = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/middleware-http-auth-scheme/getHttpAuthSchemeEndpointRuleSetPlugin.js
+// node_modules/@smithy/core/dist-es/middleware-http-auth-scheme/getHttpAuthSchemeEndpointRuleSetPlugin.js
 var httpAuthSchemeEndpointRuleSetMiddlewareOptions, getHttpAuthSchemeEndpointRuleSetPlugin;
 var init_getHttpAuthSchemeEndpointRuleSetPlugin = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/middleware-http-auth-scheme/getHttpAuthSchemeEndpointRuleSetPlugin.js"() {
+  "node_modules/@smithy/core/dist-es/middleware-http-auth-scheme/getHttpAuthSchemeEndpointRuleSetPlugin.js"() {
     init_httpAuthSchemeMiddleware();
     httpAuthSchemeEndpointRuleSetMiddlewareOptions = {
       step: "serialize",
@@ -48156,9 +48229,9 @@ var init_getHttpAuthSchemeEndpointRuleSetPlugin = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/middleware-serde/dist-cjs/index.js
+// node_modules/@smithy/middleware-serde/dist-cjs/index.js
 var require_dist_cjs22 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/middleware-serde/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/middleware-serde/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -48246,10 +48319,10 @@ var require_dist_cjs22 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/middleware-http-auth-scheme/getHttpAuthSchemePlugin.js
+// node_modules/@smithy/core/dist-es/middleware-http-auth-scheme/getHttpAuthSchemePlugin.js
 var import_middleware_serde, httpAuthSchemeMiddlewareOptions, getHttpAuthSchemePlugin;
 var init_getHttpAuthSchemePlugin = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/middleware-http-auth-scheme/getHttpAuthSchemePlugin.js"() {
+  "node_modules/@smithy/core/dist-es/middleware-http-auth-scheme/getHttpAuthSchemePlugin.js"() {
     import_middleware_serde = __toESM(require_dist_cjs22());
     init_httpAuthSchemeMiddleware();
     httpAuthSchemeMiddlewareOptions = {
@@ -48271,19 +48344,19 @@ var init_getHttpAuthSchemePlugin = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/middleware-http-auth-scheme/index.js
+// node_modules/@smithy/core/dist-es/middleware-http-auth-scheme/index.js
 var init_middleware_http_auth_scheme = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/middleware-http-auth-scheme/index.js"() {
+  "node_modules/@smithy/core/dist-es/middleware-http-auth-scheme/index.js"() {
     init_httpAuthSchemeMiddleware();
     init_getHttpAuthSchemeEndpointRuleSetPlugin();
     init_getHttpAuthSchemePlugin();
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/middleware-http-signing/httpSigningMiddleware.js
+// node_modules/@smithy/core/dist-es/middleware-http-signing/httpSigningMiddleware.js
 var import_protocol_http2, import_types3, import_util_middleware2, defaultErrorHandler, defaultSuccessHandler, httpSigningMiddleware;
 var init_httpSigningMiddleware = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/middleware-http-signing/httpSigningMiddleware.js"() {
+  "node_modules/@smithy/core/dist-es/middleware-http-signing/httpSigningMiddleware.js"() {
     import_protocol_http2 = __toESM(require_dist_cjs2());
     import_types3 = __toESM(require_dist_cjs());
     import_util_middleware2 = __toESM(require_dist_cjs19());
@@ -48312,10 +48385,10 @@ var init_httpSigningMiddleware = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/middleware-http-signing/getHttpSigningMiddleware.js
+// node_modules/@smithy/core/dist-es/middleware-http-signing/getHttpSigningMiddleware.js
 var httpSigningMiddlewareOptions, getHttpSigningPlugin;
 var init_getHttpSigningMiddleware = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/middleware-http-signing/getHttpSigningMiddleware.js"() {
+  "node_modules/@smithy/core/dist-es/middleware-http-signing/getHttpSigningMiddleware.js"() {
     init_httpSigningMiddleware();
     httpSigningMiddlewareOptions = {
       step: "finalizeRequest",
@@ -48334,18 +48407,18 @@ var init_getHttpSigningMiddleware = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/middleware-http-signing/index.js
+// node_modules/@smithy/core/dist-es/middleware-http-signing/index.js
 var init_middleware_http_signing = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/middleware-http-signing/index.js"() {
+  "node_modules/@smithy/core/dist-es/middleware-http-signing/index.js"() {
     init_httpSigningMiddleware();
     init_getHttpSigningMiddleware();
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/normalizeProvider.js
+// node_modules/@smithy/core/dist-es/normalizeProvider.js
 var normalizeProvider;
 var init_normalizeProvider = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/normalizeProvider.js"() {
+  "node_modules/@smithy/core/dist-es/normalizeProvider.js"() {
     normalizeProvider = (input) => {
       if (typeof input === "function")
         return input;
@@ -48355,7 +48428,7 @@ var init_normalizeProvider = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/pagination/createPaginator.js
+// node_modules/@smithy/core/dist-es/pagination/createPaginator.js
 function createPaginator(ClientCtor, CommandCtor, inputTokenName, outputTokenName, pageSizeTokenName) {
   return async function* paginateOperation(config, input, ...additionalArguments) {
     let token = config.startingToken || void 0;
@@ -48381,7 +48454,7 @@ function createPaginator(ClientCtor, CommandCtor, inputTokenName, outputTokenNam
 }
 var makePagedClientRequest, get;
 var init_createPaginator = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/pagination/createPaginator.js"() {
+  "node_modules/@smithy/core/dist-es/pagination/createPaginator.js"() {
     makePagedClientRequest = async (CommandCtor, client, input, ...args) => {
       return await client.send(new CommandCtor(input), ...args);
     };
@@ -48399,14 +48472,14 @@ var init_createPaginator = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/protocols/requestBuilder.js
+// node_modules/@smithy/core/dist-es/protocols/requestBuilder.js
 var init_requestBuilder2 = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/protocols/requestBuilder.js"() {
+  "node_modules/@smithy/core/dist-es/protocols/requestBuilder.js"() {
     init_protocols();
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/setFeature.js
+// node_modules/@smithy/core/dist-es/setFeature.js
 function setFeature(context, feature, value) {
   if (!context.__smithy_context) {
     context.__smithy_context = {
@@ -48418,14 +48491,14 @@ function setFeature(context, feature, value) {
   context.__smithy_context.features[feature] = value;
 }
 var init_setFeature = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/setFeature.js"() {
+  "node_modules/@smithy/core/dist-es/setFeature.js"() {
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/util-identity-and-auth/DefaultIdentityProviderConfig.js
+// node_modules/@smithy/core/dist-es/util-identity-and-auth/DefaultIdentityProviderConfig.js
 var DefaultIdentityProviderConfig;
 var init_DefaultIdentityProviderConfig = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/util-identity-and-auth/DefaultIdentityProviderConfig.js"() {
+  "node_modules/@smithy/core/dist-es/util-identity-and-auth/DefaultIdentityProviderConfig.js"() {
     DefaultIdentityProviderConfig = class {
       constructor(config) {
         this.authSchemes = /* @__PURE__ */ new Map();
@@ -48442,10 +48515,10 @@ var init_DefaultIdentityProviderConfig = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/util-identity-and-auth/httpAuthSchemes/httpApiKeyAuth.js
+// node_modules/@smithy/core/dist-es/util-identity-and-auth/httpAuthSchemes/httpApiKeyAuth.js
 var import_protocol_http3, import_types4, HttpApiKeyAuthSigner;
 var init_httpApiKeyAuth = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/util-identity-and-auth/httpAuthSchemes/httpApiKeyAuth.js"() {
+  "node_modules/@smithy/core/dist-es/util-identity-and-auth/httpAuthSchemes/httpApiKeyAuth.js"() {
     import_protocol_http3 = __toESM(require_dist_cjs2());
     import_types4 = __toESM(require_dist_cjs());
     HttpApiKeyAuthSigner = class {
@@ -48476,10 +48549,10 @@ var init_httpApiKeyAuth = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/util-identity-and-auth/httpAuthSchemes/httpBearerAuth.js
+// node_modules/@smithy/core/dist-es/util-identity-and-auth/httpAuthSchemes/httpBearerAuth.js
 var import_protocol_http4, HttpBearerAuthSigner;
 var init_httpBearerAuth = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/util-identity-and-auth/httpAuthSchemes/httpBearerAuth.js"() {
+  "node_modules/@smithy/core/dist-es/util-identity-and-auth/httpAuthSchemes/httpBearerAuth.js"() {
     import_protocol_http4 = __toESM(require_dist_cjs2());
     HttpBearerAuthSigner = class {
       async sign(httpRequest, identity, signingProperties) {
@@ -48494,10 +48567,10 @@ var init_httpBearerAuth = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/util-identity-and-auth/httpAuthSchemes/noAuth.js
+// node_modules/@smithy/core/dist-es/util-identity-and-auth/httpAuthSchemes/noAuth.js
 var NoAuthSigner;
 var init_noAuth = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/util-identity-and-auth/httpAuthSchemes/noAuth.js"() {
+  "node_modules/@smithy/core/dist-es/util-identity-and-auth/httpAuthSchemes/noAuth.js"() {
     NoAuthSigner = class {
       async sign(httpRequest, identity, signingProperties) {
         return httpRequest;
@@ -48506,19 +48579,19 @@ var init_noAuth = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/util-identity-and-auth/httpAuthSchemes/index.js
+// node_modules/@smithy/core/dist-es/util-identity-and-auth/httpAuthSchemes/index.js
 var init_httpAuthSchemes = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/util-identity-and-auth/httpAuthSchemes/index.js"() {
+  "node_modules/@smithy/core/dist-es/util-identity-and-auth/httpAuthSchemes/index.js"() {
     init_httpApiKeyAuth();
     init_httpBearerAuth();
     init_noAuth();
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/util-identity-and-auth/memoizeIdentityProvider.js
+// node_modules/@smithy/core/dist-es/util-identity-and-auth/memoizeIdentityProvider.js
 var createIsIdentityExpiredFunction, EXPIRATION_MS, isIdentityExpired, doesIdentityRequireRefresh, memoizeIdentityProvider;
 var init_memoizeIdentityProvider = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/util-identity-and-auth/memoizeIdentityProvider.js"() {
+  "node_modules/@smithy/core/dist-es/util-identity-and-auth/memoizeIdentityProvider.js"() {
     createIsIdentityExpiredFunction = (expirationMs) => (identity) => doesIdentityRequireRefresh(identity) && identity.expiration.getTime() - Date.now() < expirationMs;
     EXPIRATION_MS = 3e5;
     isIdentityExpired = createIsIdentityExpiredFunction(EXPIRATION_MS);
@@ -48574,16 +48647,16 @@ var init_memoizeIdentityProvider = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/util-identity-and-auth/index.js
+// node_modules/@smithy/core/dist-es/util-identity-and-auth/index.js
 var init_util_identity_and_auth = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/util-identity-and-auth/index.js"() {
+  "node_modules/@smithy/core/dist-es/util-identity-and-auth/index.js"() {
     init_DefaultIdentityProviderConfig();
     init_httpAuthSchemes();
     init_memoizeIdentityProvider();
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/core/dist-es/index.js
+// node_modules/@smithy/core/dist-es/index.js
 var dist_es_exports = {};
 __export(dist_es_exports, {
   DefaultIdentityProviderConfig: () => DefaultIdentityProviderConfig,
@@ -48610,7 +48683,7 @@ __export(dist_es_exports, {
   setFeature: () => setFeature
 });
 var init_dist_es = __esm({
-  "../../root/workspace/node_modules/@smithy/core/dist-es/index.js"() {
+  "node_modules/@smithy/core/dist-es/index.js"() {
     init_getSmithyContext();
     init_middleware_http_auth_scheme();
     init_middleware_http_signing();
@@ -48622,9 +48695,9 @@ var init_dist_es = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/util-arn-parser/dist-cjs/index.js
+// node_modules/@aws-sdk/util-arn-parser/dist-cjs/index.js
 var require_dist_cjs23 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/util-arn-parser/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/util-arn-parser/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -48682,9 +48755,9 @@ var require_dist_cjs23 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/middleware-sdk-s3/dist-cjs/index.js
+// node_modules/@aws-sdk/middleware-sdk-s3/dist-cjs/index.js
 var require_dist_cjs24 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/middleware-sdk-s3/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/middleware-sdk-s3/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -49298,9 +49371,9 @@ var require_dist_cjs24 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-endpoints/dist-cjs/index.js
+// node_modules/@smithy/util-endpoints/dist-cjs/index.js
 var require_dist_cjs25 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-endpoints/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/util-endpoints/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -49773,9 +49846,9 @@ var require_dist_cjs25 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/util-endpoints/dist-cjs/index.js
+// node_modules/@aws-sdk/util-endpoints/dist-cjs/index.js
 var require_dist_cjs26 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/util-endpoints/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/util-endpoints/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -50142,9 +50215,9 @@ var require_dist_cjs26 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/middleware-user-agent/dist-cjs/index.js
+// node_modules/@aws-sdk/middleware-user-agent/dist-cjs/index.js
 var require_dist_cjs27 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/middleware-user-agent/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/middleware-user-agent/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -50252,9 +50325,9 @@ var require_dist_cjs27 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/config-resolver/dist-cjs/index.js
+// node_modules/@smithy/config-resolver/dist-cjs/index.js
 var require_dist_cjs28 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/config-resolver/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/config-resolver/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -50438,9 +50511,9 @@ var require_dist_cjs28 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/eventstream-serde-config-resolver/dist-cjs/index.js
+// node_modules/@smithy/eventstream-serde-config-resolver/dist-cjs/index.js
 var require_dist_cjs29 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/eventstream-serde-config-resolver/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/eventstream-serde-config-resolver/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -50471,9 +50544,9 @@ var require_dist_cjs29 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/middleware-content-length/dist-cjs/index.js
+// node_modules/@smithy/middleware-content-length/dist-cjs/index.js
 var require_dist_cjs30 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/middleware-content-length/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/middleware-content-length/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -50538,7 +50611,7 @@ var require_dist_cjs30 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/uuid/dist/esm-node/rng.js
+// node_modules/uuid/dist/esm-node/rng.js
 import crypto2 from "node:crypto";
 function rng() {
   if (poolPtr > rnds8Pool.length - 16) {
@@ -50549,33 +50622,33 @@ function rng() {
 }
 var rnds8Pool, poolPtr;
 var init_rng = __esm({
-  "../../root/workspace/node_modules/uuid/dist/esm-node/rng.js"() {
+  "node_modules/uuid/dist/esm-node/rng.js"() {
     rnds8Pool = new Uint8Array(256);
     poolPtr = rnds8Pool.length;
   }
 });
 
-// ../../root/workspace/node_modules/uuid/dist/esm-node/regex.js
+// node_modules/uuid/dist/esm-node/regex.js
 var regex_default;
 var init_regex = __esm({
-  "../../root/workspace/node_modules/uuid/dist/esm-node/regex.js"() {
+  "node_modules/uuid/dist/esm-node/regex.js"() {
     regex_default = /^(?:[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}|00000000-0000-0000-0000-000000000000)$/i;
   }
 });
 
-// ../../root/workspace/node_modules/uuid/dist/esm-node/validate.js
+// node_modules/uuid/dist/esm-node/validate.js
 function validate(uuid) {
   return typeof uuid === "string" && regex_default.test(uuid);
 }
 var validate_default;
 var init_validate = __esm({
-  "../../root/workspace/node_modules/uuid/dist/esm-node/validate.js"() {
+  "node_modules/uuid/dist/esm-node/validate.js"() {
     init_regex();
     validate_default = validate;
   }
 });
 
-// ../../root/workspace/node_modules/uuid/dist/esm-node/stringify.js
+// node_modules/uuid/dist/esm-node/stringify.js
 function unsafeStringify(arr, offset = 0) {
   return byteToHex[arr[offset + 0]] + byteToHex[arr[offset + 1]] + byteToHex[arr[offset + 2]] + byteToHex[arr[offset + 3]] + "-" + byteToHex[arr[offset + 4]] + byteToHex[arr[offset + 5]] + "-" + byteToHex[arr[offset + 6]] + byteToHex[arr[offset + 7]] + "-" + byteToHex[arr[offset + 8]] + byteToHex[arr[offset + 9]] + "-" + byteToHex[arr[offset + 10]] + byteToHex[arr[offset + 11]] + byteToHex[arr[offset + 12]] + byteToHex[arr[offset + 13]] + byteToHex[arr[offset + 14]] + byteToHex[arr[offset + 15]];
 }
@@ -50588,7 +50661,7 @@ function stringify(arr, offset = 0) {
 }
 var byteToHex, stringify_default;
 var init_stringify = __esm({
-  "../../root/workspace/node_modules/uuid/dist/esm-node/stringify.js"() {
+  "node_modules/uuid/dist/esm-node/stringify.js"() {
     init_validate();
     byteToHex = [];
     for (let i = 0; i < 256; ++i) {
@@ -50598,7 +50671,7 @@ var init_stringify = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/uuid/dist/esm-node/v1.js
+// node_modules/uuid/dist/esm-node/v1.js
 function v1(options, buf, offset) {
   let i = buf && offset || 0;
   const b = buf || new Array(16);
@@ -50649,7 +50722,7 @@ function v1(options, buf, offset) {
 }
 var _nodeId, _clockseq, _lastMSecs, _lastNSecs, v1_default;
 var init_v1 = __esm({
-  "../../root/workspace/node_modules/uuid/dist/esm-node/v1.js"() {
+  "node_modules/uuid/dist/esm-node/v1.js"() {
     init_rng();
     init_stringify();
     _lastMSecs = 0;
@@ -50658,7 +50731,7 @@ var init_v1 = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/uuid/dist/esm-node/parse.js
+// node_modules/uuid/dist/esm-node/parse.js
 function parse(uuid) {
   if (!validate_default(uuid)) {
     throw TypeError("Invalid UUID");
@@ -50685,13 +50758,13 @@ function parse(uuid) {
 }
 var parse_default;
 var init_parse = __esm({
-  "../../root/workspace/node_modules/uuid/dist/esm-node/parse.js"() {
+  "node_modules/uuid/dist/esm-node/parse.js"() {
     init_validate();
     parse_default = parse;
   }
 });
 
-// ../../root/workspace/node_modules/uuid/dist/esm-node/v35.js
+// node_modules/uuid/dist/esm-node/v35.js
 function stringToBytes(str) {
   str = unescape(encodeURIComponent(str));
   const bytes = [];
@@ -50737,7 +50810,7 @@ function v35(name, version2, hashfunc) {
 }
 var DNS, URL2;
 var init_v35 = __esm({
-  "../../root/workspace/node_modules/uuid/dist/esm-node/v35.js"() {
+  "node_modules/uuid/dist/esm-node/v35.js"() {
     init_stringify();
     init_parse();
     DNS = "6ba7b810-9dad-11d1-80b4-00c04fd430c8";
@@ -50745,7 +50818,7 @@ var init_v35 = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/uuid/dist/esm-node/md5.js
+// node_modules/uuid/dist/esm-node/md5.js
 import crypto3 from "node:crypto";
 function md5(bytes) {
   if (Array.isArray(bytes)) {
@@ -50757,15 +50830,15 @@ function md5(bytes) {
 }
 var md5_default;
 var init_md5 = __esm({
-  "../../root/workspace/node_modules/uuid/dist/esm-node/md5.js"() {
+  "node_modules/uuid/dist/esm-node/md5.js"() {
     md5_default = md5;
   }
 });
 
-// ../../root/workspace/node_modules/uuid/dist/esm-node/v3.js
+// node_modules/uuid/dist/esm-node/v3.js
 var v3, v3_default;
 var init_v3 = __esm({
-  "../../root/workspace/node_modules/uuid/dist/esm-node/v3.js"() {
+  "node_modules/uuid/dist/esm-node/v3.js"() {
     init_v35();
     init_md5();
     v3 = v35("v3", 48, md5_default);
@@ -50773,18 +50846,18 @@ var init_v3 = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/uuid/dist/esm-node/native.js
+// node_modules/uuid/dist/esm-node/native.js
 import crypto4 from "node:crypto";
 var native_default;
 var init_native = __esm({
-  "../../root/workspace/node_modules/uuid/dist/esm-node/native.js"() {
+  "node_modules/uuid/dist/esm-node/native.js"() {
     native_default = {
       randomUUID: crypto4.randomUUID
     };
   }
 });
 
-// ../../root/workspace/node_modules/uuid/dist/esm-node/v4.js
+// node_modules/uuid/dist/esm-node/v4.js
 function v4(options, buf, offset) {
   if (native_default.randomUUID && !buf && !options) {
     return native_default.randomUUID();
@@ -50804,7 +50877,7 @@ function v4(options, buf, offset) {
 }
 var v4_default;
 var init_v4 = __esm({
-  "../../root/workspace/node_modules/uuid/dist/esm-node/v4.js"() {
+  "node_modules/uuid/dist/esm-node/v4.js"() {
     init_native();
     init_rng();
     init_stringify();
@@ -50812,7 +50885,7 @@ var init_v4 = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/uuid/dist/esm-node/sha1.js
+// node_modules/uuid/dist/esm-node/sha1.js
 import crypto5 from "node:crypto";
 function sha1(bytes) {
   if (Array.isArray(bytes)) {
@@ -50824,15 +50897,15 @@ function sha1(bytes) {
 }
 var sha1_default;
 var init_sha1 = __esm({
-  "../../root/workspace/node_modules/uuid/dist/esm-node/sha1.js"() {
+  "node_modules/uuid/dist/esm-node/sha1.js"() {
     sha1_default = sha1;
   }
 });
 
-// ../../root/workspace/node_modules/uuid/dist/esm-node/v5.js
+// node_modules/uuid/dist/esm-node/v5.js
 var v5, v5_default;
 var init_v5 = __esm({
-  "../../root/workspace/node_modules/uuid/dist/esm-node/v5.js"() {
+  "node_modules/uuid/dist/esm-node/v5.js"() {
     init_v35();
     init_sha1();
     v5 = v35("v5", 80, sha1_default);
@@ -50840,15 +50913,15 @@ var init_v5 = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/uuid/dist/esm-node/nil.js
+// node_modules/uuid/dist/esm-node/nil.js
 var nil_default;
 var init_nil = __esm({
-  "../../root/workspace/node_modules/uuid/dist/esm-node/nil.js"() {
+  "node_modules/uuid/dist/esm-node/nil.js"() {
     nil_default = "00000000-0000-0000-0000-000000000000";
   }
 });
 
-// ../../root/workspace/node_modules/uuid/dist/esm-node/version.js
+// node_modules/uuid/dist/esm-node/version.js
 function version(uuid) {
   if (!validate_default(uuid)) {
     throw TypeError("Invalid UUID");
@@ -50857,13 +50930,13 @@ function version(uuid) {
 }
 var version_default;
 var init_version = __esm({
-  "../../root/workspace/node_modules/uuid/dist/esm-node/version.js"() {
+  "node_modules/uuid/dist/esm-node/version.js"() {
     init_validate();
     version_default = version;
   }
 });
 
-// ../../root/workspace/node_modules/uuid/dist/esm-node/index.js
+// node_modules/uuid/dist/esm-node/index.js
 var esm_node_exports = {};
 __export(esm_node_exports, {
   NIL: () => nil_default,
@@ -50877,7 +50950,7 @@ __export(esm_node_exports, {
   version: () => version_default
 });
 var init_esm_node = __esm({
-  "../../root/workspace/node_modules/uuid/dist/esm-node/index.js"() {
+  "node_modules/uuid/dist/esm-node/index.js"() {
     init_v1();
     init_v3();
     init_v4();
@@ -50890,9 +50963,9 @@ var init_esm_node = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/service-error-classification/dist-cjs/index.js
+// node_modules/@smithy/service-error-classification/dist-cjs/index.js
 var require_dist_cjs31 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/service-error-classification/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/service-error-classification/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -50977,9 +51050,9 @@ var require_dist_cjs31 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-retry/dist-cjs/index.js
+// node_modules/@smithy/util-retry/dist-cjs/index.js
 var require_dist_cjs32 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-retry/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/util-retry/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -51292,9 +51365,9 @@ var require_dist_cjs32 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/middleware-retry/dist-cjs/isStreamingPayload/isStreamingPayload.js
+// node_modules/@smithy/middleware-retry/dist-cjs/isStreamingPayload/isStreamingPayload.js
 var require_isStreamingPayload = __commonJS({
-  "../../root/workspace/node_modules/@smithy/middleware-retry/dist-cjs/isStreamingPayload/isStreamingPayload.js"(exports) {
+  "node_modules/@smithy/middleware-retry/dist-cjs/isStreamingPayload/isStreamingPayload.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.isStreamingPayload = void 0;
@@ -51304,9 +51377,9 @@ var require_isStreamingPayload = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/middleware-retry/dist-cjs/index.js
+// node_modules/@smithy/middleware-retry/dist-cjs/index.js
 var require_dist_cjs33 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/middleware-retry/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/middleware-retry/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -51677,10 +51750,10 @@ var require_dist_cjs33 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/client/emitWarningIfUnsupportedVersion.js
+// node_modules/@aws-sdk/core/dist-es/submodules/client/emitWarningIfUnsupportedVersion.js
 var warningEmitted, emitWarningIfUnsupportedVersion;
 var init_emitWarningIfUnsupportedVersion = __esm({
-  "../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/client/emitWarningIfUnsupportedVersion.js"() {
+  "node_modules/@aws-sdk/core/dist-es/submodules/client/emitWarningIfUnsupportedVersion.js"() {
     warningEmitted = false;
     emitWarningIfUnsupportedVersion = (version2) => {
       if (version2 && !warningEmitted && parseInt(version2.substring(1, version2.indexOf("."))) < 18) {
@@ -51697,43 +51770,43 @@ More information can be found at: https://a.co/74kJMmI`);
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/client/index.js
+// node_modules/@aws-sdk/core/dist-es/submodules/client/index.js
 var init_client = __esm({
-  "../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/client/index.js"() {
+  "node_modules/@aws-sdk/core/dist-es/submodules/client/index.js"() {
     init_emitWarningIfUnsupportedVersion();
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/utils/getDateHeader.js
+// node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/utils/getDateHeader.js
 var import_protocol_http5, getDateHeader;
 var init_getDateHeader = __esm({
-  "../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/utils/getDateHeader.js"() {
+  "node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/utils/getDateHeader.js"() {
     import_protocol_http5 = __toESM(require_dist_cjs2());
     getDateHeader = (response) => import_protocol_http5.HttpResponse.isInstance(response) ? response.headers?.date ?? response.headers?.Date : void 0;
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/utils/getSkewCorrectedDate.js
+// node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/utils/getSkewCorrectedDate.js
 var getSkewCorrectedDate;
 var init_getSkewCorrectedDate = __esm({
-  "../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/utils/getSkewCorrectedDate.js"() {
+  "node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/utils/getSkewCorrectedDate.js"() {
     getSkewCorrectedDate = (systemClockOffset) => new Date(Date.now() + systemClockOffset);
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/utils/isClockSkewed.js
+// node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/utils/isClockSkewed.js
 var isClockSkewed;
 var init_isClockSkewed = __esm({
-  "../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/utils/isClockSkewed.js"() {
+  "node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/utils/isClockSkewed.js"() {
     init_getSkewCorrectedDate();
     isClockSkewed = (clockTime, systemClockOffset) => Math.abs(getSkewCorrectedDate(systemClockOffset).getTime() - clockTime) >= 3e5;
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/utils/getUpdatedSystemClockOffset.js
+// node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/utils/getUpdatedSystemClockOffset.js
 var getUpdatedSystemClockOffset;
 var init_getUpdatedSystemClockOffset = __esm({
-  "../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/utils/getUpdatedSystemClockOffset.js"() {
+  "node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/utils/getUpdatedSystemClockOffset.js"() {
     init_isClockSkewed();
     getUpdatedSystemClockOffset = (clockTime, currentSystemClockOffset) => {
       const clockTimeInMs = Date.parse(clockTime);
@@ -51745,19 +51818,19 @@ var init_getUpdatedSystemClockOffset = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/utils/index.js
+// node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/utils/index.js
 var init_utils = __esm({
-  "../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/utils/index.js"() {
+  "node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/utils/index.js"() {
     init_getDateHeader();
     init_getSkewCorrectedDate();
     init_getUpdatedSystemClockOffset();
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/AwsSdkSigV4Signer.js
+// node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/AwsSdkSigV4Signer.js
 var import_protocol_http6, throwSigningPropertyError, validateSigningProperties, AwsSdkSigV4Signer, AWSSDKSigV4Signer;
 var init_AwsSdkSigV4Signer = __esm({
-  "../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/AwsSdkSigV4Signer.js"() {
+  "node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/AwsSdkSigV4Signer.js"() {
     import_protocol_http6 = __toESM(require_dist_cjs2());
     init_utils();
     throwSigningPropertyError = (name, property) => {
@@ -51833,10 +51906,10 @@ var init_AwsSdkSigV4Signer = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/AwsSdkSigV4ASigner.js
+// node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/AwsSdkSigV4ASigner.js
 var import_protocol_http7, AwsSdkSigV4ASigner;
 var init_AwsSdkSigV4ASigner = __esm({
-  "../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/AwsSdkSigV4ASigner.js"() {
+  "node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/AwsSdkSigV4ASigner.js"() {
     import_protocol_http7 = __toESM(require_dist_cjs2());
     init_utils();
     init_AwsSdkSigV4Signer();
@@ -51859,9 +51932,9 @@ var init_AwsSdkSigV4ASigner = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/property-provider/dist-cjs/index.js
+// node_modules/@smithy/property-provider/dist-cjs/index.js
 var require_dist_cjs34 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/property-provider/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/property-provider/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -52008,10 +52081,10 @@ var require_dist_cjs34 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/resolveAwsSdkSigV4AConfig.js
+// node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/resolveAwsSdkSigV4AConfig.js
 var import_property_provider, resolveAwsSdkSigV4AConfig, NODE_SIGV4A_CONFIG_OPTIONS;
 var init_resolveAwsSdkSigV4AConfig = __esm({
-  "../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/resolveAwsSdkSigV4AConfig.js"() {
+  "node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/resolveAwsSdkSigV4AConfig.js"() {
     init_dist_es();
     import_property_provider = __toESM(require_dist_cjs34());
     resolveAwsSdkSigV4AConfig = (config) => {
@@ -52040,10 +52113,10 @@ var init_resolveAwsSdkSigV4AConfig = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/resolveAwsSdkSigV4Config.js
+// node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/resolveAwsSdkSigV4Config.js
 var import_signature_v4, resolveAwsSdkSigV4Config, resolveAWSSDKSigV4Config;
 var init_resolveAwsSdkSigV4Config = __esm({
-  "../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/resolveAwsSdkSigV4Config.js"() {
+  "node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/resolveAwsSdkSigV4Config.js"() {
     init_dist_es();
     import_signature_v4 = __toESM(require_dist_cjs20());
     resolveAwsSdkSigV4Config = (config) => {
@@ -52124,9 +52197,9 @@ var init_resolveAwsSdkSigV4Config = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/index.js
+// node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/index.js
 var init_aws_sdk = __esm({
-  "../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/index.js"() {
+  "node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/aws_sdk/index.js"() {
     init_AwsSdkSigV4Signer();
     init_AwsSdkSigV4ASigner();
     init_resolveAwsSdkSigV4AConfig();
@@ -52134,17 +52207,17 @@ var init_aws_sdk = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/index.js
+// node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/index.js
 var init_httpAuthSchemes2 = __esm({
-  "../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/index.js"() {
+  "node_modules/@aws-sdk/core/dist-es/submodules/httpAuthSchemes/index.js"() {
     init_aws_sdk();
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/protocols/coercing-serializers.js
+// node_modules/@aws-sdk/core/dist-es/submodules/protocols/coercing-serializers.js
 var _toStr, _toBool, _toNum;
 var init_coercing_serializers = __esm({
-  "../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/protocols/coercing-serializers.js"() {
+  "node_modules/@aws-sdk/core/dist-es/submodules/protocols/coercing-serializers.js"() {
     _toStr = (val2) => {
       if (val2 == null) {
         return val2;
@@ -52201,10 +52274,10 @@ var init_coercing_serializers = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/protocols/json/awsExpectUnion.js
+// node_modules/@aws-sdk/core/dist-es/submodules/protocols/json/awsExpectUnion.js
 var import_smithy_client, awsExpectUnion;
 var init_awsExpectUnion = __esm({
-  "../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/protocols/json/awsExpectUnion.js"() {
+  "node_modules/@aws-sdk/core/dist-es/submodules/protocols/json/awsExpectUnion.js"() {
     import_smithy_client = __toESM(require_dist_cjs18());
     awsExpectUnion = (value) => {
       if (value == null) {
@@ -52218,19 +52291,19 @@ var init_awsExpectUnion = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/protocols/common.js
+// node_modules/@aws-sdk/core/dist-es/submodules/protocols/common.js
 var import_smithy_client2, collectBodyString;
 var init_common = __esm({
-  "../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/protocols/common.js"() {
+  "node_modules/@aws-sdk/core/dist-es/submodules/protocols/common.js"() {
     import_smithy_client2 = __toESM(require_dist_cjs18());
     collectBodyString = (streamBody, context) => (0, import_smithy_client2.collectBody)(streamBody, context).then((body) => context.utf8Encoder(body));
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/protocols/json/parseJsonBody.js
+// node_modules/@aws-sdk/core/dist-es/submodules/protocols/json/parseJsonBody.js
 var parseJsonBody, parseJsonErrorBody, loadRestJsonErrorCode;
 var init_parseJsonBody = __esm({
-  "../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/protocols/json/parseJsonBody.js"() {
+  "node_modules/@aws-sdk/core/dist-es/submodules/protocols/json/parseJsonBody.js"() {
     init_common();
     parseJsonBody = (streamBody, context) => collectBodyString(streamBody, context).then((encoded) => {
       if (encoded.length) {
@@ -52284,9 +52357,9 @@ var init_parseJsonBody = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/fast-xml-parser/src/util.js
+// node_modules/fast-xml-parser/src/util.js
 var require_util = __commonJS({
-  "../../root/workspace/node_modules/fast-xml-parser/src/util.js"(exports) {
+  "node_modules/fast-xml-parser/src/util.js"(exports) {
     "use strict";
     var nameStartChar = ":A-Za-z_\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD";
     var nameChar = nameStartChar + "\\-.\\d\\u00B7\\u0300-\\u036F\\u203F-\\u2040";
@@ -52343,9 +52416,9 @@ var require_util = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/fast-xml-parser/src/validator.js
+// node_modules/fast-xml-parser/src/validator.js
 var require_validator = __commonJS({
-  "../../root/workspace/node_modules/fast-xml-parser/src/validator.js"(exports) {
+  "node_modules/fast-xml-parser/src/validator.js"(exports) {
     "use strict";
     var util = require_util();
     var defaultOptions = {
@@ -52655,9 +52728,9 @@ var require_validator = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js
+// node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js
 var require_OptionsBuilder = __commonJS({
-  "../../root/workspace/node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js"(exports) {
+  "node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js"(exports) {
     var defaultOptions = {
       preserveOrder: false,
       attributeNamePrefix: "@_",
@@ -52710,9 +52783,9 @@ var require_OptionsBuilder = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/fast-xml-parser/src/xmlparser/xmlNode.js
+// node_modules/fast-xml-parser/src/xmlparser/xmlNode.js
 var require_xmlNode = __commonJS({
-  "../../root/workspace/node_modules/fast-xml-parser/src/xmlparser/xmlNode.js"(exports, module) {
+  "node_modules/fast-xml-parser/src/xmlparser/xmlNode.js"(exports, module) {
     "use strict";
     var XmlNode = class {
       constructor(tagname) {
@@ -52737,9 +52810,9 @@ var require_xmlNode = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js
+// node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js
 var require_DocTypeReader = __commonJS({
-  "../../root/workspace/node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js"(exports, module) {
+  "node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js"(exports, module) {
     var util = require_util();
     function readDocType(xmlData, i) {
       const entities = {};
@@ -52835,9 +52908,9 @@ var require_DocTypeReader = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/strnum/strnum.js
+// node_modules/strnum/strnum.js
 var require_strnum = __commonJS({
-  "../../root/workspace/node_modules/strnum/strnum.js"(exports, module) {
+  "node_modules/strnum/strnum.js"(exports, module) {
     var hexRegex = /^[-+]?0x[a-fA-F0-9]+$/;
     var numRegex = /^([\-\+])?(0*)([0-9]*(\.[0-9]*)?)$/;
     var consider = {
@@ -52923,9 +52996,9 @@ var require_strnum = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js
+// node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js
 var require_OrderedObjParser = __commonJS({
-  "../../root/workspace/node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js"(exports, module) {
+  "node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js"(exports, module) {
     "use strict";
     var util = require_util();
     var xmlNode = require_xmlNode();
@@ -53413,9 +53486,9 @@ var require_OrderedObjParser = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/fast-xml-parser/src/xmlparser/node2json.js
+// node_modules/fast-xml-parser/src/xmlparser/node2json.js
 var require_node2json = __commonJS({
-  "../../root/workspace/node_modules/fast-xml-parser/src/xmlparser/node2json.js"(exports) {
+  "node_modules/fast-xml-parser/src/xmlparser/node2json.js"(exports) {
     "use strict";
     function prettify(node, options) {
       return compress(node, options);
@@ -53500,9 +53573,9 @@ var require_node2json = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/fast-xml-parser/src/xmlparser/XMLParser.js
+// node_modules/fast-xml-parser/src/xmlparser/XMLParser.js
 var require_XMLParser = __commonJS({
-  "../../root/workspace/node_modules/fast-xml-parser/src/xmlparser/XMLParser.js"(exports, module) {
+  "node_modules/fast-xml-parser/src/xmlparser/XMLParser.js"(exports, module) {
     var { buildOptions } = require_OptionsBuilder();
     var OrderedObjParser = require_OrderedObjParser();
     var { prettify } = require_node2json();
@@ -53558,9 +53631,9 @@ var require_XMLParser = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/fast-xml-parser/src/xmlbuilder/orderedJs2Xml.js
+// node_modules/fast-xml-parser/src/xmlbuilder/orderedJs2Xml.js
 var require_orderedJs2Xml = __commonJS({
-  "../../root/workspace/node_modules/fast-xml-parser/src/xmlbuilder/orderedJs2Xml.js"(exports, module) {
+  "node_modules/fast-xml-parser/src/xmlbuilder/orderedJs2Xml.js"(exports, module) {
     var EOL = "\n";
     function toXml(jArray, options) {
       let indentation = "";
@@ -53683,9 +53756,9 @@ var require_orderedJs2Xml = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js
+// node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js
 var require_json2xml = __commonJS({
-  "../../root/workspace/node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js"(exports, module) {
+  "node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js"(exports, module) {
     "use strict";
     var buildFromOrderedJs = require_orderedJs2Xml();
     var defaultOptions = {
@@ -53924,9 +53997,9 @@ var require_json2xml = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/fast-xml-parser/src/fxp.js
+// node_modules/fast-xml-parser/src/fxp.js
 var require_fxp = __commonJS({
-  "../../root/workspace/node_modules/fast-xml-parser/src/fxp.js"(exports, module) {
+  "node_modules/fast-xml-parser/src/fxp.js"(exports, module) {
     "use strict";
     var validator = require_validator();
     var XMLParser2 = require_XMLParser();
@@ -53939,10 +54012,10 @@ var require_fxp = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/protocols/xml/parseXmlBody.js
+// node_modules/@aws-sdk/core/dist-es/submodules/protocols/xml/parseXmlBody.js
 var import_smithy_client3, import_fast_xml_parser, parseXmlBody, parseXmlErrorBody, loadRestXmlErrorCode;
 var init_parseXmlBody = __esm({
-  "../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/protocols/xml/parseXmlBody.js"() {
+  "node_modules/@aws-sdk/core/dist-es/submodules/protocols/xml/parseXmlBody.js"() {
     import_smithy_client3 = __toESM(require_dist_cjs18());
     import_fast_xml_parser = __toESM(require_fxp());
     init_common();
@@ -54002,9 +54075,9 @@ var init_parseXmlBody = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/protocols/index.js
+// node_modules/@aws-sdk/core/dist-es/submodules/protocols/index.js
 var init_protocols2 = __esm({
-  "../../root/workspace/node_modules/@aws-sdk/core/dist-es/submodules/protocols/index.js"() {
+  "node_modules/@aws-sdk/core/dist-es/submodules/protocols/index.js"() {
     init_coercing_serializers();
     init_awsExpectUnion();
     init_parseJsonBody();
@@ -54012,7 +54085,7 @@ var init_protocols2 = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/core/dist-es/index.js
+// node_modules/@aws-sdk/core/dist-es/index.js
 var dist_es_exports2 = {};
 __export(dist_es_exports2, {
   AWSSDKSigV4Signer: () => AWSSDKSigV4Signer,
@@ -54036,16 +54109,16 @@ __export(dist_es_exports2, {
   validateSigningProperties: () => validateSigningProperties
 });
 var init_dist_es2 = __esm({
-  "../../root/workspace/node_modules/@aws-sdk/core/dist-es/index.js"() {
+  "node_modules/@aws-sdk/core/dist-es/index.js"() {
     init_client();
     init_httpAuthSchemes2();
     init_protocols2();
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/signature-v4-multi-region/dist-cjs/index.js
+// node_modules/@aws-sdk/signature-v4-multi-region/dist-cjs/index.js
 var require_dist_cjs35 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/signature-v4-multi-region/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/signature-v4-multi-region/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -54140,9 +54213,9 @@ For more information please go to https://github.com/aws/aws-sdk-js-v3#functiona
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/shared-ini-file-loader/dist-cjs/getHomeDir.js
+// node_modules/@smithy/shared-ini-file-loader/dist-cjs/getHomeDir.js
 var require_getHomeDir = __commonJS({
-  "../../root/workspace/node_modules/@smithy/shared-ini-file-loader/dist-cjs/getHomeDir.js"(exports) {
+  "node_modules/@smithy/shared-ini-file-loader/dist-cjs/getHomeDir.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getHomeDir = void 0;
@@ -54172,9 +54245,9 @@ var require_getHomeDir = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/shared-ini-file-loader/dist-cjs/getSSOTokenFilepath.js
+// node_modules/@smithy/shared-ini-file-loader/dist-cjs/getSSOTokenFilepath.js
 var require_getSSOTokenFilepath = __commonJS({
-  "../../root/workspace/node_modules/@smithy/shared-ini-file-loader/dist-cjs/getSSOTokenFilepath.js"(exports) {
+  "node_modules/@smithy/shared-ini-file-loader/dist-cjs/getSSOTokenFilepath.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getSSOTokenFilepath = void 0;
@@ -54190,9 +54263,9 @@ var require_getSSOTokenFilepath = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/shared-ini-file-loader/dist-cjs/getSSOTokenFromFile.js
+// node_modules/@smithy/shared-ini-file-loader/dist-cjs/getSSOTokenFromFile.js
 var require_getSSOTokenFromFile = __commonJS({
-  "../../root/workspace/node_modules/@smithy/shared-ini-file-loader/dist-cjs/getSSOTokenFromFile.js"(exports) {
+  "node_modules/@smithy/shared-ini-file-loader/dist-cjs/getSSOTokenFromFile.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getSSOTokenFromFile = void 0;
@@ -54208,9 +54281,9 @@ var require_getSSOTokenFromFile = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/shared-ini-file-loader/dist-cjs/slurpFile.js
+// node_modules/@smithy/shared-ini-file-loader/dist-cjs/slurpFile.js
 var require_slurpFile = __commonJS({
-  "../../root/workspace/node_modules/@smithy/shared-ini-file-loader/dist-cjs/slurpFile.js"(exports) {
+  "node_modules/@smithy/shared-ini-file-loader/dist-cjs/slurpFile.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.slurpFile = void 0;
@@ -54227,9 +54300,9 @@ var require_slurpFile = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/shared-ini-file-loader/dist-cjs/index.js
+// node_modules/@smithy/shared-ini-file-loader/dist-cjs/index.js
 var require_dist_cjs36 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/shared-ini-file-loader/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/shared-ini-file-loader/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -54392,9 +54465,9 @@ var require_dist_cjs36 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/node-config-provider/dist-cjs/index.js
+// node_modules/@smithy/node-config-provider/dist-cjs/index.js
 var require_dist_cjs37 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/node-config-provider/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/node-config-provider/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -54478,9 +54551,9 @@ var require_dist_cjs37 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/middleware-endpoint/dist-cjs/adaptors/getEndpointUrlConfig.js
+// node_modules/@smithy/middleware-endpoint/dist-cjs/adaptors/getEndpointUrlConfig.js
 var require_getEndpointUrlConfig = __commonJS({
-  "../../root/workspace/node_modules/@smithy/middleware-endpoint/dist-cjs/adaptors/getEndpointUrlConfig.js"(exports) {
+  "node_modules/@smithy/middleware-endpoint/dist-cjs/adaptors/getEndpointUrlConfig.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getEndpointUrlConfig = void 0;
@@ -54519,9 +54592,9 @@ var require_getEndpointUrlConfig = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/middleware-endpoint/dist-cjs/adaptors/getEndpointFromConfig.js
+// node_modules/@smithy/middleware-endpoint/dist-cjs/adaptors/getEndpointFromConfig.js
 var require_getEndpointFromConfig = __commonJS({
-  "../../root/workspace/node_modules/@smithy/middleware-endpoint/dist-cjs/adaptors/getEndpointFromConfig.js"(exports) {
+  "node_modules/@smithy/middleware-endpoint/dist-cjs/adaptors/getEndpointFromConfig.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getEndpointFromConfig = void 0;
@@ -54532,9 +54605,9 @@ var require_getEndpointFromConfig = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/querystring-parser/dist-cjs/index.js
+// node_modules/@smithy/querystring-parser/dist-cjs/index.js
 var require_dist_cjs38 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/querystring-parser/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/querystring-parser/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -54583,9 +54656,9 @@ var require_dist_cjs38 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/url-parser/dist-cjs/index.js
+// node_modules/@smithy/url-parser/dist-cjs/index.js
 var require_dist_cjs39 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/url-parser/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/url-parser/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -54630,9 +54703,9 @@ var require_dist_cjs39 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/middleware-endpoint/dist-cjs/index.js
+// node_modules/@smithy/middleware-endpoint/dist-cjs/index.js
 var require_dist_cjs40 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/middleware-endpoint/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/middleware-endpoint/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -54887,9 +54960,9 @@ var require_dist_cjs40 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-s3/dist-cjs/endpoint/ruleset.js
+// node_modules/@aws-sdk/client-s3/dist-cjs/endpoint/ruleset.js
 var require_ruleset = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-s3/dist-cjs/endpoint/ruleset.js"(exports) {
+  "node_modules/@aws-sdk/client-s3/dist-cjs/endpoint/ruleset.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.ruleSet = void 0;
@@ -55074,9 +55147,9 @@ var require_ruleset = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-s3/dist-cjs/endpoint/endpointResolver.js
+// node_modules/@aws-sdk/client-s3/dist-cjs/endpoint/endpointResolver.js
 var require_endpointResolver = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-s3/dist-cjs/endpoint/endpointResolver.js"(exports) {
+  "node_modules/@aws-sdk/client-s3/dist-cjs/endpoint/endpointResolver.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.defaultEndpointResolver = void 0;
@@ -55113,9 +55186,9 @@ var require_endpointResolver = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-s3/dist-cjs/auth/httpAuthSchemeProvider.js
+// node_modules/@aws-sdk/client-s3/dist-cjs/auth/httpAuthSchemeProvider.js
 var require_httpAuthSchemeProvider = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-s3/dist-cjs/auth/httpAuthSchemeProvider.js"(exports) {
+  "node_modules/@aws-sdk/client-s3/dist-cjs/auth/httpAuthSchemeProvider.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.resolveHttpAuthSchemeConfig = exports.defaultS3HttpAuthSchemeProvider = exports.defaultS3HttpAuthSchemeParametersProvider = void 0;
@@ -55242,9 +55315,9 @@ var require_httpAuthSchemeProvider = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/xml-builder/dist-cjs/index.js
+// node_modules/@aws-sdk/xml-builder/dist-cjs/index.js
 var require_dist_cjs41 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/xml-builder/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/xml-builder/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -55402,7 +55475,7 @@ var require_dist_cjs41 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/tslib/tslib.es6.mjs
+// node_modules/tslib/tslib.es6.mjs
 var tslib_es6_exports = {};
 __export(tslib_es6_exports, {
   __addDisposableResource: () => __addDisposableResource,
@@ -55841,7 +55914,7 @@ function __rewriteRelativeImportExtension(path, preserveJsx) {
 }
 var extendStatics, __assign, __createBinding, __setModuleDefault, ownKeys, _SuppressedError, tslib_es6_default;
 var init_tslib_es6 = __esm({
-  "../../root/workspace/node_modules/tslib/tslib.es6.mjs"() {
+  "node_modules/tslib/tslib.es6.mjs"() {
     extendStatics = function(d, b) {
       extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
         d2.__proto__ = b2;
@@ -55927,9 +56000,9 @@ var init_tslib_es6 = __esm({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-s3/package.json
+// node_modules/@aws-sdk/client-s3/package.json
 var require_package = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-s3/package.json"(exports, module) {
+  "node_modules/@aws-sdk/client-s3/package.json"(exports, module) {
     module.exports = {
       name: "@aws-sdk/client-s3",
       description: "AWS SDK for JavaScript S3 Client for Node.js, Browser and React Native",
@@ -56059,9 +56132,9 @@ var require_package = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/credential-provider-env/dist-cjs/index.js
+// node_modules/@aws-sdk/credential-provider-env/dist-cjs/index.js
 var require_dist_cjs42 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/credential-provider-env/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/credential-provider-env/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -56123,9 +56196,9 @@ var require_dist_cjs42 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/credential-provider-imds/dist-cjs/index.js
+// node_modules/@smithy/credential-provider-imds/dist-cjs/index.js
 var require_dist_cjs43 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/credential-provider-imds/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/credential-provider-imds/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -56520,9 +56593,9 @@ For more information, please visit: ` + STATIC_STABILITY_DOC_URL
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/credential-provider-http/dist-cjs/fromHttp/checkUrl.js
+// node_modules/@aws-sdk/credential-provider-http/dist-cjs/fromHttp/checkUrl.js
 var require_checkUrl = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/credential-provider-http/dist-cjs/fromHttp/checkUrl.js"(exports) {
+  "node_modules/@aws-sdk/credential-provider-http/dist-cjs/fromHttp/checkUrl.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.checkUrl = void 0;
@@ -56563,9 +56636,9 @@ var require_checkUrl = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/credential-provider-http/dist-cjs/fromHttp/requestHelpers.js
+// node_modules/@aws-sdk/credential-provider-http/dist-cjs/fromHttp/requestHelpers.js
 var require_requestHelpers = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/credential-provider-http/dist-cjs/fromHttp/requestHelpers.js"(exports) {
+  "node_modules/@aws-sdk/credential-provider-http/dist-cjs/fromHttp/requestHelpers.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getCredentials = exports.createGetRequest = void 0;
@@ -56619,9 +56692,9 @@ var require_requestHelpers = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/credential-provider-http/dist-cjs/fromHttp/retry-wrapper.js
+// node_modules/@aws-sdk/credential-provider-http/dist-cjs/fromHttp/retry-wrapper.js
 var require_retry_wrapper = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/credential-provider-http/dist-cjs/fromHttp/retry-wrapper.js"(exports) {
+  "node_modules/@aws-sdk/credential-provider-http/dist-cjs/fromHttp/retry-wrapper.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.retryWrapper = void 0;
@@ -56641,9 +56714,9 @@ var require_retry_wrapper = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/credential-provider-http/dist-cjs/fromHttp/fromHttp.js
+// node_modules/@aws-sdk/credential-provider-http/dist-cjs/fromHttp/fromHttp.js
 var require_fromHttp = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/credential-provider-http/dist-cjs/fromHttp/fromHttp.js"(exports) {
+  "node_modules/@aws-sdk/credential-provider-http/dist-cjs/fromHttp/fromHttp.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.fromHttp = void 0;
@@ -56708,9 +56781,9 @@ Set AWS_CONTAINER_CREDENTIALS_FULL_URI or AWS_CONTAINER_CREDENTIALS_RELATIVE_URI
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/credential-provider-http/dist-cjs/index.js
+// node_modules/@aws-sdk/credential-provider-http/dist-cjs/index.js
 var require_dist_cjs44 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/credential-provider-http/dist-cjs/index.js"(exports) {
+  "node_modules/@aws-sdk/credential-provider-http/dist-cjs/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.fromHttp = void 0;
@@ -56721,9 +56794,9 @@ var require_dist_cjs44 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sso/dist-cjs/auth/httpAuthSchemeProvider.js
+// node_modules/@aws-sdk/client-sso/dist-cjs/auth/httpAuthSchemeProvider.js
 var require_httpAuthSchemeProvider2 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sso/dist-cjs/auth/httpAuthSchemeProvider.js"(exports) {
+  "node_modules/@aws-sdk/client-sso/dist-cjs/auth/httpAuthSchemeProvider.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.resolveHttpAuthSchemeConfig = exports.defaultSSOHttpAuthSchemeProvider = exports.defaultSSOHttpAuthSchemeParametersProvider = void 0;
@@ -56794,9 +56867,9 @@ var require_httpAuthSchemeProvider2 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sso/package.json
+// node_modules/@aws-sdk/client-sso/package.json
 var require_package2 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sso/package.json"(exports, module) {
+  "node_modules/@aws-sdk/client-sso/package.json"(exports, module) {
     module.exports = {
       name: "@aws-sdk/client-sso",
       description: "AWS SDK for JavaScript Sso Client for Node.js, Browser and React Native",
@@ -56898,9 +56971,9 @@ var require_package2 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/util-user-agent-node/dist-cjs/index.js
+// node_modules/@aws-sdk/util-user-agent-node/dist-cjs/index.js
 var require_dist_cjs45 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/util-user-agent-node/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/util-user-agent-node/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -56982,9 +57055,9 @@ var require_dist_cjs45 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/hash-node/dist-cjs/index.js
+// node_modules/@smithy/hash-node/dist-cjs/index.js
 var require_dist_cjs46 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/hash-node/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/hash-node/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -57046,9 +57119,9 @@ var require_dist_cjs46 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-body-length-node/dist-cjs/index.js
+// node_modules/@smithy/util-body-length-node/dist-cjs/index.js
 var require_dist_cjs47 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-body-length-node/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/util-body-length-node/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -57095,9 +57168,9 @@ var require_dist_cjs47 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sso/dist-cjs/endpoint/ruleset.js
+// node_modules/@aws-sdk/client-sso/dist-cjs/endpoint/ruleset.js
 var require_ruleset2 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sso/dist-cjs/endpoint/ruleset.js"(exports) {
+  "node_modules/@aws-sdk/client-sso/dist-cjs/endpoint/ruleset.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.ruleSet = void 0;
@@ -57130,9 +57203,9 @@ var require_ruleset2 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sso/dist-cjs/endpoint/endpointResolver.js
+// node_modules/@aws-sdk/client-sso/dist-cjs/endpoint/endpointResolver.js
 var require_endpointResolver2 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sso/dist-cjs/endpoint/endpointResolver.js"(exports) {
+  "node_modules/@aws-sdk/client-sso/dist-cjs/endpoint/endpointResolver.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.defaultEndpointResolver = void 0;
@@ -57154,9 +57227,9 @@ var require_endpointResolver2 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sso/dist-cjs/runtimeConfig.shared.js
+// node_modules/@aws-sdk/client-sso/dist-cjs/runtimeConfig.shared.js
 var require_runtimeConfig_shared = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sso/dist-cjs/runtimeConfig.shared.js"(exports) {
+  "node_modules/@aws-sdk/client-sso/dist-cjs/runtimeConfig.shared.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getRuntimeConfig = void 0;
@@ -57200,9 +57273,9 @@ var require_runtimeConfig_shared = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-defaults-mode-node/dist-cjs/index.js
+// node_modules/@smithy/util-defaults-mode-node/dist-cjs/index.js
 var require_dist_cjs48 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-defaults-mode-node/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/util-defaults-mode-node/dist-cjs/index.js"(exports, module) {
     var __create2 = Object.create;
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -57309,9 +57382,9 @@ var require_dist_cjs48 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sso/dist-cjs/runtimeConfig.js
+// node_modules/@aws-sdk/client-sso/dist-cjs/runtimeConfig.js
 var require_runtimeConfig = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sso/dist-cjs/runtimeConfig.js"(exports) {
+  "node_modules/@aws-sdk/client-sso/dist-cjs/runtimeConfig.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getRuntimeConfig = void 0;
@@ -57360,9 +57433,9 @@ var require_runtimeConfig = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/region-config-resolver/dist-cjs/index.js
+// node_modules/@aws-sdk/region-config-resolver/dist-cjs/index.js
 var require_dist_cjs49 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/region-config-resolver/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/region-config-resolver/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -57458,9 +57531,9 @@ var require_dist_cjs49 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sso/dist-cjs/index.js
+// node_modules/@aws-sdk/client-sso/dist-cjs/index.js
 var require_dist_cjs50 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sso/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/client-sso/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -57989,9 +58062,9 @@ var require_dist_cjs50 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sso-oidc/dist-cjs/auth/httpAuthSchemeProvider.js
+// node_modules/@aws-sdk/client-sso-oidc/dist-cjs/auth/httpAuthSchemeProvider.js
 var require_httpAuthSchemeProvider3 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sso-oidc/dist-cjs/auth/httpAuthSchemeProvider.js"(exports) {
+  "node_modules/@aws-sdk/client-sso-oidc/dist-cjs/auth/httpAuthSchemeProvider.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.resolveHttpAuthSchemeConfig = exports.defaultSSOOIDCHttpAuthSchemeProvider = exports.defaultSSOOIDCHttpAuthSchemeParametersProvider = void 0;
@@ -58058,9 +58131,9 @@ var require_httpAuthSchemeProvider3 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sso-oidc/package.json
+// node_modules/@aws-sdk/client-sso-oidc/package.json
 var require_package3 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sso-oidc/package.json"(exports, module) {
+  "node_modules/@aws-sdk/client-sso-oidc/package.json"(exports, module) {
     module.exports = {
       name: "@aws-sdk/client-sso-oidc",
       description: "AWS SDK for JavaScript Sso Oidc Client for Node.js, Browser and React Native",
@@ -58166,9 +58239,9 @@ var require_package3 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sso-oidc/dist-cjs/endpoint/ruleset.js
+// node_modules/@aws-sdk/client-sso-oidc/dist-cjs/endpoint/ruleset.js
 var require_ruleset3 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sso-oidc/dist-cjs/endpoint/ruleset.js"(exports) {
+  "node_modules/@aws-sdk/client-sso-oidc/dist-cjs/endpoint/ruleset.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.ruleSet = void 0;
@@ -58201,9 +58274,9 @@ var require_ruleset3 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sso-oidc/dist-cjs/endpoint/endpointResolver.js
+// node_modules/@aws-sdk/client-sso-oidc/dist-cjs/endpoint/endpointResolver.js
 var require_endpointResolver3 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sso-oidc/dist-cjs/endpoint/endpointResolver.js"(exports) {
+  "node_modules/@aws-sdk/client-sso-oidc/dist-cjs/endpoint/endpointResolver.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.defaultEndpointResolver = void 0;
@@ -58225,9 +58298,9 @@ var require_endpointResolver3 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sso-oidc/dist-cjs/runtimeConfig.shared.js
+// node_modules/@aws-sdk/client-sso-oidc/dist-cjs/runtimeConfig.shared.js
 var require_runtimeConfig_shared2 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sso-oidc/dist-cjs/runtimeConfig.shared.js"(exports) {
+  "node_modules/@aws-sdk/client-sso-oidc/dist-cjs/runtimeConfig.shared.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getRuntimeConfig = void 0;
@@ -58271,9 +58344,9 @@ var require_runtimeConfig_shared2 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sso-oidc/dist-cjs/runtimeConfig.js
+// node_modules/@aws-sdk/client-sso-oidc/dist-cjs/runtimeConfig.js
 var require_runtimeConfig2 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sso-oidc/dist-cjs/runtimeConfig.js"(exports) {
+  "node_modules/@aws-sdk/client-sso-oidc/dist-cjs/runtimeConfig.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getRuntimeConfig = void 0;
@@ -58324,9 +58397,9 @@ var require_runtimeConfig2 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sso-oidc/dist-cjs/index.js
+// node_modules/@aws-sdk/client-sso-oidc/dist-cjs/index.js
 var require_dist_cjs51 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sso-oidc/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/client-sso-oidc/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -59293,9 +59366,9 @@ var require_dist_cjs51 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/token-providers/dist-cjs/index.js
+// node_modules/@aws-sdk/token-providers/dist-cjs/index.js
 var require_dist_cjs52 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/token-providers/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/token-providers/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __create2 = Object.create;
     var __defProp2 = Object.defineProperty;
@@ -59473,9 +59546,9 @@ var require_dist_cjs52 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/credential-provider-sso/dist-cjs/index.js
+// node_modules/@aws-sdk/credential-provider-sso/dist-cjs/index.js
 var require_dist_cjs53 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/credential-provider-sso/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/credential-provider-sso/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -59688,9 +59761,9 @@ Reference: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.ht
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sts/dist-cjs/auth/httpAuthSchemeProvider.js
+// node_modules/@aws-sdk/client-sts/dist-cjs/auth/httpAuthSchemeProvider.js
 var require_httpAuthSchemeProvider4 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sts/dist-cjs/auth/httpAuthSchemeProvider.js"(exports) {
+  "node_modules/@aws-sdk/client-sts/dist-cjs/auth/httpAuthSchemeProvider.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.resolveHttpAuthSchemeConfig = exports.resolveStsAuthConfig = exports.defaultSTSHttpAuthSchemeProvider = exports.defaultSTSHttpAuthSchemeParametersProvider = void 0;
@@ -59760,9 +59833,9 @@ var require_httpAuthSchemeProvider4 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sts/dist-cjs/endpoint/EndpointParameters.js
+// node_modules/@aws-sdk/client-sts/dist-cjs/endpoint/EndpointParameters.js
 var require_EndpointParameters = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sts/dist-cjs/endpoint/EndpointParameters.js"(exports) {
+  "node_modules/@aws-sdk/client-sts/dist-cjs/endpoint/EndpointParameters.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.commonParams = exports.resolveClientEndpointParameters = void 0;
@@ -59786,9 +59859,9 @@ var require_EndpointParameters = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sts/package.json
+// node_modules/@aws-sdk/client-sts/package.json
 var require_package4 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sts/package.json"(exports, module) {
+  "node_modules/@aws-sdk/client-sts/package.json"(exports, module) {
     module.exports = {
       name: "@aws-sdk/client-sts",
       description: "AWS SDK for JavaScript Sts Client for Node.js, Browser and React Native",
@@ -59894,9 +59967,9 @@ var require_package4 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sts/dist-cjs/endpoint/ruleset.js
+// node_modules/@aws-sdk/client-sts/dist-cjs/endpoint/ruleset.js
 var require_ruleset4 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sts/dist-cjs/endpoint/ruleset.js"(exports) {
+  "node_modules/@aws-sdk/client-sts/dist-cjs/endpoint/ruleset.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.ruleSet = void 0;
@@ -59941,9 +60014,9 @@ var require_ruleset4 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sts/dist-cjs/endpoint/endpointResolver.js
+// node_modules/@aws-sdk/client-sts/dist-cjs/endpoint/endpointResolver.js
 var require_endpointResolver4 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sts/dist-cjs/endpoint/endpointResolver.js"(exports) {
+  "node_modules/@aws-sdk/client-sts/dist-cjs/endpoint/endpointResolver.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.defaultEndpointResolver = void 0;
@@ -59965,9 +60038,9 @@ var require_endpointResolver4 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sts/dist-cjs/runtimeConfig.shared.js
+// node_modules/@aws-sdk/client-sts/dist-cjs/runtimeConfig.shared.js
 var require_runtimeConfig_shared3 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sts/dist-cjs/runtimeConfig.shared.js"(exports) {
+  "node_modules/@aws-sdk/client-sts/dist-cjs/runtimeConfig.shared.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getRuntimeConfig = void 0;
@@ -60011,9 +60084,9 @@ var require_runtimeConfig_shared3 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sts/dist-cjs/runtimeConfig.js
+// node_modules/@aws-sdk/client-sts/dist-cjs/runtimeConfig.js
 var require_runtimeConfig3 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sts/dist-cjs/runtimeConfig.js"(exports) {
+  "node_modules/@aws-sdk/client-sts/dist-cjs/runtimeConfig.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getRuntimeConfig = void 0;
@@ -60077,9 +60150,9 @@ var require_runtimeConfig3 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sts/dist-cjs/auth/httpAuthExtensionConfiguration.js
+// node_modules/@aws-sdk/client-sts/dist-cjs/auth/httpAuthExtensionConfiguration.js
 var require_httpAuthExtensionConfiguration = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sts/dist-cjs/auth/httpAuthExtensionConfiguration.js"(exports) {
+  "node_modules/@aws-sdk/client-sts/dist-cjs/auth/httpAuthExtensionConfiguration.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.resolveHttpAuthRuntimeConfig = exports.getHttpAuthExtensionConfiguration = void 0;
@@ -60125,9 +60198,9 @@ var require_httpAuthExtensionConfiguration = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sts/dist-cjs/runtimeExtensions.js
+// node_modules/@aws-sdk/client-sts/dist-cjs/runtimeExtensions.js
 var require_runtimeExtensions = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sts/dist-cjs/runtimeExtensions.js"(exports) {
+  "node_modules/@aws-sdk/client-sts/dist-cjs/runtimeExtensions.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.resolveRuntimeExtensions = void 0;
@@ -60156,9 +60229,9 @@ var require_runtimeExtensions = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sts/dist-cjs/STSClient.js
+// node_modules/@aws-sdk/client-sts/dist-cjs/STSClient.js
 var require_STSClient = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sts/dist-cjs/STSClient.js"(exports) {
+  "node_modules/@aws-sdk/client-sts/dist-cjs/STSClient.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.STSClient = exports.__Client = void 0;
@@ -60214,9 +60287,9 @@ var require_STSClient = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-sts/dist-cjs/index.js
+// node_modules/@aws-sdk/client-sts/dist-cjs/index.js
 var require_dist_cjs54 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-sts/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/client-sts/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -61570,9 +61643,9 @@ var require_dist_cjs54 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/credential-provider-process/dist-cjs/index.js
+// node_modules/@aws-sdk/credential-provider-process/dist-cjs/index.js
 var require_dist_cjs55 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/credential-provider-process/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/credential-provider-process/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -61665,9 +61738,9 @@ var require_dist_cjs55 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/credential-provider-web-identity/dist-cjs/fromWebToken.js
+// node_modules/@aws-sdk/credential-provider-web-identity/dist-cjs/fromWebToken.js
 var require_fromWebToken = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/credential-provider-web-identity/dist-cjs/fromWebToken.js"(exports) {
+  "node_modules/@aws-sdk/credential-provider-web-identity/dist-cjs/fromWebToken.js"(exports) {
     "use strict";
     var __createBinding2 = exports && exports.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
@@ -61724,9 +61797,9 @@ var require_fromWebToken = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/credential-provider-web-identity/dist-cjs/fromTokenFile.js
+// node_modules/@aws-sdk/credential-provider-web-identity/dist-cjs/fromTokenFile.js
 var require_fromTokenFile = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/credential-provider-web-identity/dist-cjs/fromTokenFile.js"(exports) {
+  "node_modules/@aws-sdk/credential-provider-web-identity/dist-cjs/fromTokenFile.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.fromTokenFile = void 0;
@@ -61757,9 +61830,9 @@ var require_fromTokenFile = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/credential-provider-web-identity/dist-cjs/index.js
+// node_modules/@aws-sdk/credential-provider-web-identity/dist-cjs/index.js
 var require_dist_cjs56 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/credential-provider-web-identity/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/credential-provider-web-identity/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -61782,9 +61855,9 @@ var require_dist_cjs56 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/credential-provider-ini/dist-cjs/index.js
+// node_modules/@aws-sdk/credential-provider-ini/dist-cjs/index.js
 var require_dist_cjs57 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/credential-provider-ini/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/credential-provider-ini/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __create2 = Object.create;
     var __defProp2 = Object.defineProperty;
@@ -62003,9 +62076,9 @@ var require_dist_cjs57 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/credential-provider-node/dist-cjs/index.js
+// node_modules/@aws-sdk/credential-provider-node/dist-cjs/index.js
 var require_dist_cjs58 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/credential-provider-node/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/credential-provider-node/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __create2 = Object.create;
     var __defProp2 = Object.defineProperty;
@@ -62146,9 +62219,9 @@ var require_dist_cjs58 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/middleware-bucket-endpoint/dist-cjs/index.js
+// node_modules/@aws-sdk/middleware-bucket-endpoint/dist-cjs/index.js
 var require_dist_cjs59 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/middleware-bucket-endpoint/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/middleware-bucket-endpoint/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -62611,9 +62684,9 @@ var require_dist_cjs59 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-crypto/util/node_modules/@smithy/is-array-buffer/dist-cjs/index.js
+// node_modules/@aws-crypto/util/node_modules/@smithy/is-array-buffer/dist-cjs/index.js
 var require_dist_cjs60 = __commonJS({
-  "../../root/workspace/node_modules/@aws-crypto/util/node_modules/@smithy/is-array-buffer/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-crypto/util/node_modules/@smithy/is-array-buffer/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -62641,9 +62714,9 @@ var require_dist_cjs60 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-crypto/util/node_modules/@smithy/util-buffer-from/dist-cjs/index.js
+// node_modules/@aws-crypto/util/node_modules/@smithy/util-buffer-from/dist-cjs/index.js
 var require_dist_cjs61 = __commonJS({
-  "../../root/workspace/node_modules/@aws-crypto/util/node_modules/@smithy/util-buffer-from/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-crypto/util/node_modules/@smithy/util-buffer-from/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -62685,9 +62758,9 @@ var require_dist_cjs61 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-crypto/util/node_modules/@smithy/util-utf8/dist-cjs/index.js
+// node_modules/@aws-crypto/util/node_modules/@smithy/util-utf8/dist-cjs/index.js
 var require_dist_cjs62 = __commonJS({
-  "../../root/workspace/node_modules/@aws-crypto/util/node_modules/@smithy/util-utf8/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-crypto/util/node_modules/@smithy/util-utf8/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -62739,9 +62812,9 @@ var require_dist_cjs62 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-crypto/util/build/main/convertToBuffer.js
+// node_modules/@aws-crypto/util/build/main/convertToBuffer.js
 var require_convertToBuffer = __commonJS({
-  "../../root/workspace/node_modules/@aws-crypto/util/build/main/convertToBuffer.js"(exports) {
+  "node_modules/@aws-crypto/util/build/main/convertToBuffer.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.convertToBuffer = void 0;
@@ -62764,9 +62837,9 @@ var require_convertToBuffer = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-crypto/util/build/main/isEmptyData.js
+// node_modules/@aws-crypto/util/build/main/isEmptyData.js
 var require_isEmptyData = __commonJS({
-  "../../root/workspace/node_modules/@aws-crypto/util/build/main/isEmptyData.js"(exports) {
+  "node_modules/@aws-crypto/util/build/main/isEmptyData.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.isEmptyData = void 0;
@@ -62780,9 +62853,9 @@ var require_isEmptyData = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-crypto/util/build/main/numToUint8.js
+// node_modules/@aws-crypto/util/build/main/numToUint8.js
 var require_numToUint8 = __commonJS({
-  "../../root/workspace/node_modules/@aws-crypto/util/build/main/numToUint8.js"(exports) {
+  "node_modules/@aws-crypto/util/build/main/numToUint8.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.numToUint8 = void 0;
@@ -62798,9 +62871,9 @@ var require_numToUint8 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-crypto/util/build/main/uint32ArrayFrom.js
+// node_modules/@aws-crypto/util/build/main/uint32ArrayFrom.js
 var require_uint32ArrayFrom = __commonJS({
-  "../../root/workspace/node_modules/@aws-crypto/util/build/main/uint32ArrayFrom.js"(exports) {
+  "node_modules/@aws-crypto/util/build/main/uint32ArrayFrom.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.uint32ArrayFrom = void 0;
@@ -62820,9 +62893,9 @@ var require_uint32ArrayFrom = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-crypto/util/build/main/index.js
+// node_modules/@aws-crypto/util/build/main/index.js
 var require_main = __commonJS({
-  "../../root/workspace/node_modules/@aws-crypto/util/build/main/index.js"(exports) {
+  "node_modules/@aws-crypto/util/build/main/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.uint32ArrayFrom = exports.numToUint8 = exports.isEmptyData = exports.convertToBuffer = void 0;
@@ -62845,9 +62918,9 @@ var require_main = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-crypto/crc32/build/main/aws_crc32.js
+// node_modules/@aws-crypto/crc32/build/main/aws_crc32.js
 var require_aws_crc32 = __commonJS({
-  "../../root/workspace/node_modules/@aws-crypto/crc32/build/main/aws_crc32.js"(exports) {
+  "node_modules/@aws-crypto/crc32/build/main/aws_crc32.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.AwsCrc32 = void 0;
@@ -62882,9 +62955,9 @@ var require_aws_crc32 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-crypto/crc32/build/main/index.js
+// node_modules/@aws-crypto/crc32/build/main/index.js
 var require_main2 = __commonJS({
-  "../../root/workspace/node_modules/@aws-crypto/crc32/build/main/index.js"(exports) {
+  "node_modules/@aws-crypto/crc32/build/main/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.AwsCrc32 = exports.Crc32 = exports.crc32 = void 0;
@@ -63191,9 +63264,9 @@ var require_main2 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/eventstream-codec/dist-cjs/index.js
+// node_modules/@smithy/eventstream-codec/dist-cjs/index.js
 var require_dist_cjs63 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/eventstream-codec/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/eventstream-codec/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -63649,9 +63722,9 @@ var require_dist_cjs63 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/eventstream-serde-universal/dist-cjs/index.js
+// node_modules/@smithy/eventstream-serde-universal/dist-cjs/index.js
 var require_dist_cjs64 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/eventstream-serde-universal/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/eventstream-serde-universal/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -63818,9 +63891,9 @@ var require_dist_cjs64 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/eventstream-serde-node/dist-cjs/index.js
+// node_modules/@smithy/eventstream-serde-node/dist-cjs/index.js
 var require_dist_cjs65 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/eventstream-serde-node/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/eventstream-serde-node/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -63895,9 +63968,9 @@ var require_dist_cjs65 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/hash-stream-node/dist-cjs/index.js
+// node_modules/@smithy/hash-stream-node/dist-cjs/index.js
 var require_dist_cjs66 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/hash-stream-node/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/hash-stream-node/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -63984,9 +64057,9 @@ var require_dist_cjs66 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-s3/dist-cjs/runtimeConfig.shared.js
+// node_modules/@aws-sdk/client-s3/dist-cjs/runtimeConfig.shared.js
 var require_runtimeConfig_shared4 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-s3/dist-cjs/runtimeConfig.shared.js"(exports) {
+  "node_modules/@aws-sdk/client-s3/dist-cjs/runtimeConfig.shared.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getRuntimeConfig = void 0;
@@ -64036,9 +64109,9 @@ var require_runtimeConfig_shared4 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-s3/dist-cjs/runtimeConfig.js
+// node_modules/@aws-sdk/client-s3/dist-cjs/runtimeConfig.js
 var require_runtimeConfig4 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-s3/dist-cjs/runtimeConfig.js"(exports) {
+  "node_modules/@aws-sdk/client-s3/dist-cjs/runtimeConfig.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getRuntimeConfig = void 0;
@@ -64100,9 +64173,9 @@ var require_runtimeConfig4 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/middleware-ssec/dist-cjs/index.js
+// node_modules/@aws-sdk/middleware-ssec/dist-cjs/index.js
 var require_dist_cjs67 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/middleware-ssec/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/middleware-ssec/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -64196,9 +64269,9 @@ var require_dist_cjs67 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/middleware-location-constraint/dist-cjs/index.js
+// node_modules/@aws-sdk/middleware-location-constraint/dist-cjs/index.js
 var require_dist_cjs68 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/middleware-location-constraint/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/middleware-location-constraint/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -64256,9 +64329,9 @@ var require_dist_cjs68 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-crypto/crc32c/build/main/aws_crc32c.js
+// node_modules/@aws-crypto/crc32c/build/main/aws_crc32c.js
 var require_aws_crc32c = __commonJS({
-  "../../root/workspace/node_modules/@aws-crypto/crc32c/build/main/aws_crc32c.js"(exports) {
+  "node_modules/@aws-crypto/crc32c/build/main/aws_crc32c.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.AwsCrc32c = void 0;
@@ -64293,9 +64366,9 @@ var require_aws_crc32c = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-crypto/crc32c/build/main/index.js
+// node_modules/@aws-crypto/crc32c/build/main/index.js
 var require_main3 = __commonJS({
-  "../../root/workspace/node_modules/@aws-crypto/crc32c/build/main/index.js"(exports) {
+  "node_modules/@aws-crypto/crc32c/build/main/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.AwsCrc32c = exports.Crc32c = exports.crc32c = void 0;
@@ -64602,9 +64675,9 @@ var require_main3 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/middleware-flexible-checksums/dist-cjs/streams/create-read-stream-on-buffer.js
+// node_modules/@aws-sdk/middleware-flexible-checksums/dist-cjs/streams/create-read-stream-on-buffer.js
 var require_create_read_stream_on_buffer = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/middleware-flexible-checksums/dist-cjs/streams/create-read-stream-on-buffer.js"(exports) {
+  "node_modules/@aws-sdk/middleware-flexible-checksums/dist-cjs/streams/create-read-stream-on-buffer.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.createReadStreamOnBuffer = void 0;
@@ -64619,9 +64692,9 @@ var require_create_read_stream_on_buffer = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/middleware-flexible-checksums/dist-cjs/index.js
+// node_modules/@aws-sdk/middleware-flexible-checksums/dist-cjs/index.js
 var require_dist_cjs69 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/middleware-flexible-checksums/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/middleware-flexible-checksums/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -64900,9 +64973,9 @@ var require_dist_cjs69 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@smithy/util-waiter/dist-cjs/index.js
+// node_modules/@smithy/util-waiter/dist-cjs/index.js
 var require_dist_cjs70 = __commonJS({
-  "../../root/workspace/node_modules/@smithy/util-waiter/dist-cjs/index.js"(exports, module) {
+  "node_modules/@smithy/util-waiter/dist-cjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -65075,9 +65148,9 @@ var require_dist_cjs70 = __commonJS({
   }
 });
 
-// ../../root/workspace/node_modules/@aws-sdk/client-s3/dist-cjs/index.js
+// node_modules/@aws-sdk/client-s3/dist-cjs/index.js
 var require_dist_cjs71 = __commonJS({
-  "../../root/workspace/node_modules/@aws-sdk/client-s3/dist-cjs/index.js"(exports, module) {
+  "node_modules/@aws-sdk/client-s3/dist-cjs/index.js"(exports, module) {
     "use strict";
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -75492,6 +75565,7 @@ var require_uploadHelper = __commonJS({
 // src/routes/adminRoutes.js
 var require_adminRoutes = __commonJS({
   "src/routes/adminRoutes.js"(exports, module) {
+    var crypto6 = __require("node:crypto");
     var express = require_express2();
     var router = express.Router();
     var multer = require_multer();
@@ -75568,31 +75642,30 @@ var require_adminRoutes = __commonJS({
     router.post("/login", (req, res) => {
       const inputUser = (req.body?.username || "").trim().toLowerCase();
       const inputPass = (req.body?.password || "").trim();
-      const validUsers = [
-        (config.admin.username || "admin").toLowerCase(),
-        "admin",
-        "odishaaspirants",
-        "odishaaspirantsadmin",
-        "odishaaspirantsofficial",
-        "admin@odishaaspirants.com"
-      ];
-      const validPasswords = [
-        config.admin.password,
-        "odishaaspirants@2026",
-        "OdishaAspirants@2026",
-        "admin2026"
-      ];
-      const isUserValid = validUsers.includes(inputUser);
-      const isPassValid = validPasswords.includes(inputPass) || validPasswords.some((p) => p.toLowerCase() === inputPass.toLowerCase());
+      const configuredUser = (config.admin.username || "").trim().toLowerCase();
+      const configuredEmail = (config.admin.email || "").trim().toLowerCase();
+      const configuredPass = config.admin.password || "";
+      const allowedIdentifiers = [configuredUser, configuredEmail].filter(Boolean);
+      if (allowedIdentifiers.length === 0 || !configuredPass) {
+        console.error("[AUTH] Admin login rejected: ADMIN_USERNAME (or ADMIN_EMAIL) or ADMIN_PASSWORD is not configured.");
+        return res.status(503).render("admin/login", {
+          title: "Admin Login - Odisha Aspirants Panel",
+          error: "Admin login is not configured. Please set ADMIN_USERNAME (or ADMIN_EMAIL) and ADMIN_PASSWORD in environment secrets."
+        });
+      }
+      const inputPassDigest = crypto6.createHash("sha256").update(inputPass).digest();
+      const expectedPassDigest = crypto6.createHash("sha256").update(configuredPass).digest();
+      const isUserValid = Boolean(inputUser) && allowedIdentifiers.includes(inputUser);
+      const isPassValid = Boolean(inputPass) && crypto6.timingSafeEqual(inputPassDigest, expectedPassDigest);
       if (isUserValid && isPassValid) {
         console.log(`[AUTH] Admin successfully authenticated: user="${inputUser}"`);
         setAuthCookie(res, req);
         return res.redirect(getAdminUrl(req, "/"));
       }
-      console.warn(`[AUTH] Failed login attempt: user="${req.body?.username}"`);
+      console.warn(`[AUTH] Failed login attempt: user="${req.body?.username || ""}"`);
       res.render("admin/login", {
         title: "Admin Login - Odisha Aspirants Panel",
-        error: 'Invalid username or password. Please use username "admin" and password "odishaaspirants@2026" or click the Auto-Fill button.'
+        error: "Invalid username/email or password."
       });
     });
     router.get("/logout", (req, res) => {
@@ -76120,7 +76193,7 @@ var require_adminRoutes = __commonJS({
         if (existing) {
           finalSlug = `${finalSlug}-${Date.now().toString().slice(-4)}`;
         }
-        const defaultPass = password && password.trim() ? password.trim() : "author@2026";
+        const defaultPass = password && password.trim() ? password.trim() : crypto6.randomBytes(16).toString("hex");
         const passwordHash = hashPassword(defaultPass);
         await d1.prepare(`
       INSERT INTO authors (
@@ -76620,16 +76693,11 @@ var require_authorRoutes = __commonJS({
           return res.redirect("/author-portal");
         }
       }
-      let sampleAuthors = [];
-      try {
-        sampleAuthors = await d1.prepare("SELECT name, slug, email, role FROM authors WHERE is_active = 1 LIMIT 4").all();
-      } catch (e) {
-      }
       res.render("author/login", {
         title: "Author Login - Editorial & Contributor Desk | Odisha Aspirants",
         error: null,
         returnUrl: req.query.returnUrl || "/author-portal",
-        sampleAuthors: sampleAuthors || []
+        sampleAuthors: []
       });
     });
     router.post("/login", async (req, res, next) => {
@@ -77432,7 +77500,7 @@ var require_templateEngine = __commonJS({
     ;  } 
     ; __append("\\n\\n  <!-- Add New Author Form Card -->\\n  <div style=\\"background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px 20px; margin-bottom: 25px;\\">\\n    <h3 style=\\"margin-top: 0; margin-bottom: 14px; font-size: 15px; color: #1e293b; display: flex; align-items: center; gap: 6px;\\">\\n      <span>\u2795</span> Add New Author / Editorial Member\\n    </h3>\\n    <form action=\\"")
     ; __append(escapeFn( (typeof adminBase !== 'undefined' ? adminBase : '/admin') ))
-    ; __append("/authors/new\\" method=\\"POST\\">\\n      <div class=\\"form-row\\">\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Full Name *</label>\\n          <input type=\\"text\\" name=\\"name\\" class=\\"form-control\\" placeholder=\\"e.g. Priya Sharma\\" required>\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Slug (URL Identifier)</label>\\n          <input type=\\"text\\" name=\\"slug\\" class=\\"form-control\\" placeholder=\\"e.g. priya-sharma (auto-generated if empty)\\">\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Role / Professional Title *</label>\\n          <input type=\\"text\\" name=\\"role\\" class=\\"form-control\\" placeholder=\\"e.g. Senior Exam Analyst &amp; SSC Specialist\\" required>\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Official Email</label>\\n          <input type=\\"email\\" name=\\"email\\" class=\\"form-control\\" placeholder=\\"e.g. priya@odishaaspirants.com\\">\\n        </div>\\n      </div>\\n\\n      <div class=\\"form-row\\">\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Qualification</label>\\n          <input type=\\"text\\" name=\\"qualification\\" class=\\"form-control\\" placeholder=\\"e.g. M.A. Public Administration, UGC NET\\">\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Experience</label>\\n          <input type=\\"text\\" name=\\"experience\\" class=\\"form-control\\" placeholder=\\"e.g. 6+ Years Recruitment Reporting\\">\\n        </div>\\n        <div class=\\"form-group\\" style=\\"grid-column: span 2;\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Avatar Image URL</label>\\n          <input type=\\"text\\" name=\\"avatar_url\\" class=\\"form-control\\" placeholder=\\"/images/default-avatar.svg or external image URL\\" value=\\"/images/default-avatar.svg\\">\\n        </div>\\n      </div>\\n\\n      <div class=\\"form-group\\">\\n        <label style=\\"font-size: 12.5px; font-weight: 600;\\">Short Bio / Verification Statement *</label>\\n        <textarea name=\\"bio\\" class=\\"form-control\\" rows=\\"2\\" placeholder=\\"Brief professional overview of their background, domain expertise, and fact-checking role.\\" required></textarea>\\n      </div>\\n\\n      <div class=\\"form-row\\">\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Twitter / X Profile URL</label>\\n          <input type=\\"url\\" name=\\"twitter_url\\" class=\\"form-control\\" placeholder=\\"https://twitter.com/...\\">\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">LinkedIn Profile URL</label>\\n          <input type=\\"url\\" name=\\"linkedin_url\\" class=\\"form-control\\" placeholder=\\"https://linkedin.com/in/...\\">\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Telegram Profile URL</label>\\n          <input type=\\"url\\" name=\\"telegram_url\\" class=\\"form-control\\" placeholder=\\"https://t.me/...\\">\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Login Password</label>\\n          <input type=\\"text\\" name=\\"password\\" class=\\"form-control\\" placeholder=\\"Default: author@2026\\" value=\\"author@2026\\">\\n        </div>\\n        <div class=\\"form-group\\" style=\\"display: flex; align-items: flex-end; padding-bottom: 8px;\\">\\n          <label style=\\"display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; font-weight: 600;\\">\\n            <input type=\\"checkbox\\" name=\\"is_active\\" value=\\"1\\" checked>\\n            <span>Active &amp; Visible</span>\\n          </label>\\n        </div>\\n      </div>\\n\\n      <button type=\\"submit\\" class=\\"btn btn-primary btn-sm\\" style=\\"padding: 8px 20px;\\">\\n        + Save New Author\\n      </button>\\n    </form>\\n  </div>\\n\\n  <!-- Authors List Table -->\\n  <div style=\\"overflow-x: auto;\\">\\n    <table class=\\"admin-table\\">\\n      <thead>\\n        <tr>\\n          <th style=\\"width: 60px;\\">Avatar</th>\\n          <th>Author Name &amp; Slug</th>\\n          <th>Role &amp; Qualification</th>\\n          <th>Posts</th>\\n          <th>Status</th>\\n          <th style=\\"text-align: right; width: 140px;\\">Actions</th>\\n        </tr>\\n      </thead>\\n      <tbody>\\n        ")
+    ; __append("/authors/new\\" method=\\"POST\\">\\n      <div class=\\"form-row\\">\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Full Name *</label>\\n          <input type=\\"text\\" name=\\"name\\" class=\\"form-control\\" placeholder=\\"e.g. Priya Sharma\\" required>\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Slug (URL Identifier)</label>\\n          <input type=\\"text\\" name=\\"slug\\" class=\\"form-control\\" placeholder=\\"e.g. priya-sharma (auto-generated if empty)\\">\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Role / Professional Title *</label>\\n          <input type=\\"text\\" name=\\"role\\" class=\\"form-control\\" placeholder=\\"e.g. Senior Exam Analyst &amp; SSC Specialist\\" required>\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Official Email</label>\\n          <input type=\\"email\\" name=\\"email\\" class=\\"form-control\\" placeholder=\\"e.g. priya@odishaaspirants.com\\">\\n        </div>\\n      </div>\\n\\n      <div class=\\"form-row\\">\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Qualification</label>\\n          <input type=\\"text\\" name=\\"qualification\\" class=\\"form-control\\" placeholder=\\"e.g. M.A. Public Administration, UGC NET\\">\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Experience</label>\\n          <input type=\\"text\\" name=\\"experience\\" class=\\"form-control\\" placeholder=\\"e.g. 6+ Years Recruitment Reporting\\">\\n        </div>\\n        <div class=\\"form-group\\" style=\\"grid-column: span 2;\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Avatar Image URL</label>\\n          <input type=\\"text\\" name=\\"avatar_url\\" class=\\"form-control\\" placeholder=\\"/images/default-avatar.svg or external image URL\\" value=\\"/images/default-avatar.svg\\">\\n        </div>\\n      </div>\\n\\n      <div class=\\"form-group\\">\\n        <label style=\\"font-size: 12.5px; font-weight: 600;\\">Short Bio / Verification Statement *</label>\\n        <textarea name=\\"bio\\" class=\\"form-control\\" rows=\\"2\\" placeholder=\\"Brief professional overview of their background, domain expertise, and fact-checking role.\\" required></textarea>\\n      </div>\\n\\n      <div class=\\"form-row\\">\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Twitter / X Profile URL</label>\\n          <input type=\\"url\\" name=\\"twitter_url\\" class=\\"form-control\\" placeholder=\\"https://twitter.com/...\\">\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">LinkedIn Profile URL</label>\\n          <input type=\\"url\\" name=\\"linkedin_url\\" class=\\"form-control\\" placeholder=\\"https://linkedin.com/in/...\\">\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Telegram Profile URL</label>\\n          <input type=\\"url\\" name=\\"telegram_url\\" class=\\"form-control\\" placeholder=\\"https://t.me/...\\">\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Login Password *</label>\\n          <input type=\\"password\\" name=\\"password\\" class=\\"form-control\\" placeholder=\\"Enter strong password\\" required>\\n        </div>\\n        <div class=\\"form-group\\" style=\\"display: flex; align-items: flex-end; padding-bottom: 8px;\\">\\n          <label style=\\"display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; font-weight: 600;\\">\\n            <input type=\\"checkbox\\" name=\\"is_active\\" value=\\"1\\" checked>\\n            <span>Active &amp; Visible</span>\\n          </label>\\n        </div>\\n      </div>\\n\\n      <button type=\\"submit\\" class=\\"btn btn-primary btn-sm\\" style=\\"padding: 8px 20px;\\">\\n        + Save New Author\\n      </button>\\n    </form>\\n  </div>\\n\\n  <!-- Authors List Table -->\\n  <div style=\\"overflow-x: auto;\\">\\n    <table class=\\"admin-table\\">\\n      <thead>\\n        <tr>\\n          <th style=\\"width: 60px;\\">Avatar</th>\\n          <th>Author Name &amp; Slug</th>\\n          <th>Role &amp; Qualification</th>\\n          <th>Posts</th>\\n          <th>Status</th>\\n          <th style=\\"text-align: right; width: 140px;\\">Actions</th>\\n        </tr>\\n      </thead>\\n      <tbody>\\n        ")
     ;  if (authors && authors.length > 0) { 
     ; __append("\\n          ")
     ;  authors.forEach(a => { 
@@ -77534,7 +77602,7 @@ var require_templateEngine = __commonJS({
     ;  } 
     ; __append("\\n\\n  <!-- Add New Author Form Card -->\\n  <div style=\\"background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 18px 20px; margin-bottom: 25px;\\">\\n    <h3 style=\\"margin-top: 0; margin-bottom: 14px; font-size: 15px; color: #1e293b; display: flex; align-items: center; gap: 6px;\\">\\n      <span>\u2795</span> Add New Author / Editorial Member\\n    </h3>\\n    <form action=\\"")
     ; __append(escapeFn( (typeof adminBase !== 'undefined' ? adminBase : '/admin') ))
-    ; __append("/authors/new\\" method=\\"POST\\">\\n      <div class=\\"form-row\\">\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Full Name *</label>\\n          <input type=\\"text\\" name=\\"name\\" class=\\"form-control\\" placeholder=\\"e.g. Priya Sharma\\" required>\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Slug (URL Identifier)</label>\\n          <input type=\\"text\\" name=\\"slug\\" class=\\"form-control\\" placeholder=\\"e.g. priya-sharma (auto-generated if empty)\\">\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Role / Professional Title *</label>\\n          <input type=\\"text\\" name=\\"role\\" class=\\"form-control\\" placeholder=\\"e.g. Senior Exam Analyst &amp; SSC Specialist\\" required>\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Official Email</label>\\n          <input type=\\"email\\" name=\\"email\\" class=\\"form-control\\" placeholder=\\"e.g. priya@odishaaspirants.com\\">\\n        </div>\\n      </div>\\n\\n      <div class=\\"form-row\\">\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Qualification</label>\\n          <input type=\\"text\\" name=\\"qualification\\" class=\\"form-control\\" placeholder=\\"e.g. M.A. Public Administration, UGC NET\\">\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Experience</label>\\n          <input type=\\"text\\" name=\\"experience\\" class=\\"form-control\\" placeholder=\\"e.g. 6+ Years Recruitment Reporting\\">\\n        </div>\\n        <div class=\\"form-group\\" style=\\"grid-column: span 2;\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Avatar Image URL</label>\\n          <input type=\\"text\\" name=\\"avatar_url\\" class=\\"form-control\\" placeholder=\\"/images/default-avatar.svg or external image URL\\" value=\\"/images/default-avatar.svg\\">\\n        </div>\\n      </div>\\n\\n      <div class=\\"form-group\\">\\n        <label style=\\"font-size: 12.5px; font-weight: 600;\\">Short Bio / Verification Statement *</label>\\n        <textarea name=\\"bio\\" class=\\"form-control\\" rows=\\"2\\" placeholder=\\"Brief professional overview of their background, domain expertise, and fact-checking role.\\" required></textarea>\\n      </div>\\n\\n      <div class=\\"form-row\\">\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Twitter / X Profile URL</label>\\n          <input type=\\"url\\" name=\\"twitter_url\\" class=\\"form-control\\" placeholder=\\"https://twitter.com/...\\">\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">LinkedIn Profile URL</label>\\n          <input type=\\"url\\" name=\\"linkedin_url\\" class=\\"form-control\\" placeholder=\\"https://linkedin.com/in/...\\">\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Telegram Profile URL</label>\\n          <input type=\\"url\\" name=\\"telegram_url\\" class=\\"form-control\\" placeholder=\\"https://t.me/...\\">\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Login Password</label>\\n          <input type=\\"text\\" name=\\"password\\" class=\\"form-control\\" placeholder=\\"Default: author@2026\\" value=\\"author@2026\\">\\n        </div>\\n        <div class=\\"form-group\\" style=\\"display: flex; align-items: flex-end; padding-bottom: 8px;\\">\\n          <label style=\\"display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; font-weight: 600;\\">\\n            <input type=\\"checkbox\\" name=\\"is_active\\" value=\\"1\\" checked>\\n            <span>Active &amp; Visible</span>\\n          </label>\\n        </div>\\n      </div>\\n\\n      <button type=\\"submit\\" class=\\"btn btn-primary btn-sm\\" style=\\"padding: 8px 20px;\\">\\n        + Save New Author\\n      </button>\\n    </form>\\n  </div>\\n\\n  <!-- Authors List Table -->\\n  <div style=\\"overflow-x: auto;\\">\\n    <table class=\\"admin-table\\">\\n      <thead>\\n        <tr>\\n          <th style=\\"width: 60px;\\">Avatar</th>\\n          <th>Author Name &amp; Slug</th>\\n          <th>Role &amp; Qualification</th>\\n          <th>Posts</th>\\n          <th>Status</th>\\n          <th style=\\"text-align: right; width: 140px;\\">Actions</th>\\n        </tr>\\n      </thead>\\n      <tbody>\\n        ")
+    ; __append("/authors/new\\" method=\\"POST\\">\\n      <div class=\\"form-row\\">\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Full Name *</label>\\n          <input type=\\"text\\" name=\\"name\\" class=\\"form-control\\" placeholder=\\"e.g. Priya Sharma\\" required>\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Slug (URL Identifier)</label>\\n          <input type=\\"text\\" name=\\"slug\\" class=\\"form-control\\" placeholder=\\"e.g. priya-sharma (auto-generated if empty)\\">\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Role / Professional Title *</label>\\n          <input type=\\"text\\" name=\\"role\\" class=\\"form-control\\" placeholder=\\"e.g. Senior Exam Analyst &amp; SSC Specialist\\" required>\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Official Email</label>\\n          <input type=\\"email\\" name=\\"email\\" class=\\"form-control\\" placeholder=\\"e.g. priya@odishaaspirants.com\\">\\n        </div>\\n      </div>\\n\\n      <div class=\\"form-row\\">\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Qualification</label>\\n          <input type=\\"text\\" name=\\"qualification\\" class=\\"form-control\\" placeholder=\\"e.g. M.A. Public Administration, UGC NET\\">\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Experience</label>\\n          <input type=\\"text\\" name=\\"experience\\" class=\\"form-control\\" placeholder=\\"e.g. 6+ Years Recruitment Reporting\\">\\n        </div>\\n        <div class=\\"form-group\\" style=\\"grid-column: span 2;\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Avatar Image URL</label>\\n          <input type=\\"text\\" name=\\"avatar_url\\" class=\\"form-control\\" placeholder=\\"/images/default-avatar.svg or external image URL\\" value=\\"/images/default-avatar.svg\\">\\n        </div>\\n      </div>\\n\\n      <div class=\\"form-group\\">\\n        <label style=\\"font-size: 12.5px; font-weight: 600;\\">Short Bio / Verification Statement *</label>\\n        <textarea name=\\"bio\\" class=\\"form-control\\" rows=\\"2\\" placeholder=\\"Brief professional overview of their background, domain expertise, and fact-checking role.\\" required></textarea>\\n      </div>\\n\\n      <div class=\\"form-row\\">\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Twitter / X Profile URL</label>\\n          <input type=\\"url\\" name=\\"twitter_url\\" class=\\"form-control\\" placeholder=\\"https://twitter.com/...\\">\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">LinkedIn Profile URL</label>\\n          <input type=\\"url\\" name=\\"linkedin_url\\" class=\\"form-control\\" placeholder=\\"https://linkedin.com/in/...\\">\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Telegram Profile URL</label>\\n          <input type=\\"url\\" name=\\"telegram_url\\" class=\\"form-control\\" placeholder=\\"https://t.me/...\\">\\n        </div>\\n        <div class=\\"form-group\\">\\n          <label style=\\"font-size: 12.5px; font-weight: 600;\\">Login Password *</label>\\n          <input type=\\"password\\" name=\\"password\\" class=\\"form-control\\" placeholder=\\"Enter strong password\\" required>\\n        </div>\\n        <div class=\\"form-group\\" style=\\"display: flex; align-items: flex-end; padding-bottom: 8px;\\">\\n          <label style=\\"display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; font-weight: 600;\\">\\n            <input type=\\"checkbox\\" name=\\"is_active\\" value=\\"1\\" checked>\\n            <span>Active &amp; Visible</span>\\n          </label>\\n        </div>\\n      </div>\\n\\n      <button type=\\"submit\\" class=\\"btn btn-primary btn-sm\\" style=\\"padding: 8px 20px;\\">\\n        + Save New Author\\n      </button>\\n    </form>\\n  </div>\\n\\n  <!-- Authors List Table -->\\n  <div style=\\"overflow-x: auto;\\">\\n    <table class=\\"admin-table\\">\\n      <thead>\\n        <tr>\\n          <th style=\\"width: 60px;\\">Avatar</th>\\n          <th>Author Name &amp; Slug</th>\\n          <th>Role &amp; Qualification</th>\\n          <th>Posts</th>\\n          <th>Status</th>\\n          <th style=\\"text-align: right; width: 140px;\\">Actions</th>\\n        </tr>\\n      </thead>\\n      <tbody>\\n        ")
     ;  if (authors && authors.length > 0) { 
     ; __append("\\n          ")
     ;  authors.forEach(a => { 
@@ -78489,9 +78557,9 @@ var require_templateEngine = __commonJS({
     ;  } 
     ; __append("\\n\\n    <!-- Sign In Form -->\\n    <form id=\\"adminLoginForm\\" action=\\"")
     ; __append(escapeFn( (typeof adminBase !== 'undefined' ? adminBase : '/admin') ))
-    ; __append("/login\\" method=\\"POST\\">\\n      \\n      <!-- Username -->\\n      <div class=\\"form-group\\">\\n        <label for=\\"username\\">Username</label>\\n        <div class=\\"input-box\\">\\n          <svg viewBox=\\"0 0 24 24\\"><path d=\\"M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\\"/></svg>\\n          <input \\n            type=\\"text\\" \\n            id=\\"username\\" \\n            name=\\"username\\" \\n            class=\\"input-control\\" \\n            placeholder=\\"admin\\" \\n            required \\n            autofocus \\n            autocomplete=\\"username\\"\\n            spellcheck=\\"false\\"\\n          >\\n        </div>\\n      </div>\\n\\n      <!-- Password -->\\n      <div class=\\"form-group\\">\\n        <label for=\\"password\\">Password</label>\\n        <div class=\\"input-box pwd\\">\\n          <svg viewBox=\\"0 0 24 24\\"><path d=\\"M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z\\"/></svg>\\n          <input \\n            type=\\"password\\" \\n            id=\\"password\\" \\n            name=\\"password\\" \\n            class=\\"input-control\\" \\n            placeholder=\\"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\\" \\n            required \\n            autocomplete=\\"current-password\\"\\n          >\\n          <button type=\\"button\\" class=\\"btn-toggle-pwd\\" id=\\"pwdToggle\\" title=\\"Toggle password visibility\\">\\n            \u{1F441}\uFE0F\\n          </button>\\n        </div>\\n      </div>\\n\\n      <!-- Submit Button -->\\n      <button type=\\"submit\\" class=\\"btn-submit\\">\\n        <span>Sign In</span>\\n        <span>\u2192</span>\\n      </button>\\n\\n      <!-- Minimal 1-Line Quick Access -->\\n      <div class=\\"quick-access-bar\\">\\n        <div class=\\"quick-access-info\\">\\n          <span>Demo:</span>\\n          <code>admin</code>\\n          <span>/</span>\\n          <code>odishaaspirants@2026</code>\\n        </div>\\n        <button type=\\"button\\" class=\\"btn-autofill\\" id=\\"quickFillBtn\\" title=\\"Fill credentials & login\\">\\n          \u26A1 Auto-Fill\\n        </button>\\n      </div>\\n    </form>\\n\\n    <!-- Footer Links -->\\n    <div class=\\"card-footer\\">\\n      <a href=\\"")
+    ; __append("/login\\" method=\\"POST\\">\\n      \\n      <!-- Username or Email -->\\n      <div class=\\"form-group\\">\\n        <label for=\\"username\\">Username or Email</label>\\n        <div class=\\"input-box\\">\\n          <svg viewBox=\\"0 0 24 24\\"><path d=\\"M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\\"/></svg>\\n          <input \\n            type=\\"text\\" \\n            id=\\"username\\" \\n            name=\\"username\\" \\n            class=\\"input-control\\" \\n            placeholder=\\"Enter admin username or email\\" \\n            required \\n            autofocus \\n            autocomplete=\\"username\\"\\n            spellcheck=\\"false\\"\\n          >\\n        </div>\\n      </div>\\n\\n      <!-- Password -->\\n      <div class=\\"form-group\\">\\n        <label for=\\"password\\">Password</label>\\n        <div class=\\"input-box pwd\\">\\n          <svg viewBox=\\"0 0 24 24\\"><path d=\\"M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z\\"/></svg>\\n          <input \\n            type=\\"password\\" \\n            id=\\"password\\" \\n            name=\\"password\\" \\n            class=\\"input-control\\" \\n            placeholder=\\"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\\" \\n            required \\n            autocomplete=\\"current-password\\"\\n          >\\n          <button type=\\"button\\" class=\\"btn-toggle-pwd\\" id=\\"pwdToggle\\" title=\\"Toggle password visibility\\">\\n            \u{1F441}\uFE0F\\n          </button>\\n        </div>\\n      </div>\\n\\n      <!-- Submit Button -->\\n      <button type=\\"submit\\" class=\\"btn-submit\\">\\n        <span>Sign In</span>\\n        <span>\u2192</span>\\n      </button>\\n    </form>\\n\\n    <!-- Footer Links -->\\n    <div class=\\"card-footer\\">\\n      <a href=\\"")
     ; __append(escapeFn( (typeof publicBase !== 'undefined' ? publicBase : '') ))
-    ; __append("/\\">\u2190 Return to Homepage</a>\\n      <div class=\\"security-note\\">\\n        <span>\u{1F512} 256-Bit SSL Encrypted \u2022 D1 &amp; R2 Protected</span>\\n      </div>\\n    </div>\\n\\n  </div>\\n</div>\\n\\n<script>\\n  // Toggle password visibility\\n  const pwdInput = document.getElementById('password');\\n  const pwdToggle = document.getElementById('pwdToggle');\\n  if (pwdInput && pwdToggle) {\\n    pwdToggle.addEventListener('click', () => {\\n      if (pwdInput.type === 'password') {\\n        pwdInput.type = 'text';\\n        pwdToggle.textContent = '\u{1F512}';\\n      } else {\\n        pwdInput.type = 'password';\\n        pwdToggle.textContent = '\u{1F441}\uFE0F';\\n      }\\n    });\\n  }\\n\\n  // 1-Click Auto Fill & Submit\\n  const quickFillBtn = document.getElementById('quickFillBtn');\\n  const userField = document.getElementById('username');\\n  const form = document.getElementById('adminLoginForm');\\n  if (quickFillBtn && userField && pwdInput && form) {\\n    quickFillBtn.addEventListener('click', () => {\\n      userField.value = 'admin';\\n      pwdInput.value = 'odishaaspirants@2026';\\n      form.submit();\\n    });\\n  }\\n</script>\\n\\n</body>\\n</html>\\n")
+    ; __append("/\\">\u2190 Return to Homepage</a>\\n      <div class=\\"security-note\\">\\n        <span>\u{1F512} 256-Bit SSL Encrypted \u2022 D1 &amp; R2 Protected</span>\\n      </div>\\n    </div>\\n\\n  </div>\\n</div>\\n\\n<script>\\n  // Toggle password visibility\\n  const pwdInput = document.getElementById('password');\\n  const pwdToggle = document.getElementById('pwdToggle');\\n  if (pwdInput && pwdToggle) {\\n    pwdToggle.addEventListener('click', () => {\\n      if (pwdInput.type === 'password') {\\n        pwdInput.type = 'text';\\n        pwdToggle.textContent = '\u{1F512}';\\n      } else {\\n        pwdInput.type = 'password';\\n        pwdToggle.textContent = '\u{1F441}\uFE0F';\\n      }\\n    });\\n  }\\n</script>\\n\\n</body>\\n</html>\\n")
   }
   return __output;
 `,
@@ -78514,9 +78582,9 @@ var require_templateEngine = __commonJS({
     ;  } 
     ; __append("\\n\\n    <!-- Sign In Form -->\\n    <form id=\\"adminLoginForm\\" action=\\"")
     ; __append(escapeFn( (typeof adminBase !== 'undefined' ? adminBase : '/admin') ))
-    ; __append("/login\\" method=\\"POST\\">\\n      \\n      <!-- Username -->\\n      <div class=\\"form-group\\">\\n        <label for=\\"username\\">Username</label>\\n        <div class=\\"input-box\\">\\n          <svg viewBox=\\"0 0 24 24\\"><path d=\\"M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\\"/></svg>\\n          <input \\n            type=\\"text\\" \\n            id=\\"username\\" \\n            name=\\"username\\" \\n            class=\\"input-control\\" \\n            placeholder=\\"admin\\" \\n            required \\n            autofocus \\n            autocomplete=\\"username\\"\\n            spellcheck=\\"false\\"\\n          >\\n        </div>\\n      </div>\\n\\n      <!-- Password -->\\n      <div class=\\"form-group\\">\\n        <label for=\\"password\\">Password</label>\\n        <div class=\\"input-box pwd\\">\\n          <svg viewBox=\\"0 0 24 24\\"><path d=\\"M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z\\"/></svg>\\n          <input \\n            type=\\"password\\" \\n            id=\\"password\\" \\n            name=\\"password\\" \\n            class=\\"input-control\\" \\n            placeholder=\\"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\\" \\n            required \\n            autocomplete=\\"current-password\\"\\n          >\\n          <button type=\\"button\\" class=\\"btn-toggle-pwd\\" id=\\"pwdToggle\\" title=\\"Toggle password visibility\\">\\n            \u{1F441}\uFE0F\\n          </button>\\n        </div>\\n      </div>\\n\\n      <!-- Submit Button -->\\n      <button type=\\"submit\\" class=\\"btn-submit\\">\\n        <span>Sign In</span>\\n        <span>\u2192</span>\\n      </button>\\n\\n      <!-- Minimal 1-Line Quick Access -->\\n      <div class=\\"quick-access-bar\\">\\n        <div class=\\"quick-access-info\\">\\n          <span>Demo:</span>\\n          <code>admin</code>\\n          <span>/</span>\\n          <code>odishaaspirants@2026</code>\\n        </div>\\n        <button type=\\"button\\" class=\\"btn-autofill\\" id=\\"quickFillBtn\\" title=\\"Fill credentials & login\\">\\n          \u26A1 Auto-Fill\\n        </button>\\n      </div>\\n    </form>\\n\\n    <!-- Footer Links -->\\n    <div class=\\"card-footer\\">\\n      <a href=\\"")
+    ; __append("/login\\" method=\\"POST\\">\\n      \\n      <!-- Username or Email -->\\n      <div class=\\"form-group\\">\\n        <label for=\\"username\\">Username or Email</label>\\n        <div class=\\"input-box\\">\\n          <svg viewBox=\\"0 0 24 24\\"><path d=\\"M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\\"/></svg>\\n          <input \\n            type=\\"text\\" \\n            id=\\"username\\" \\n            name=\\"username\\" \\n            class=\\"input-control\\" \\n            placeholder=\\"Enter admin username or email\\" \\n            required \\n            autofocus \\n            autocomplete=\\"username\\"\\n            spellcheck=\\"false\\"\\n          >\\n        </div>\\n      </div>\\n\\n      <!-- Password -->\\n      <div class=\\"form-group\\">\\n        <label for=\\"password\\">Password</label>\\n        <div class=\\"input-box pwd\\">\\n          <svg viewBox=\\"0 0 24 24\\"><path d=\\"M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z\\"/></svg>\\n          <input \\n            type=\\"password\\" \\n            id=\\"password\\" \\n            name=\\"password\\" \\n            class=\\"input-control\\" \\n            placeholder=\\"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\\" \\n            required \\n            autocomplete=\\"current-password\\"\\n          >\\n          <button type=\\"button\\" class=\\"btn-toggle-pwd\\" id=\\"pwdToggle\\" title=\\"Toggle password visibility\\">\\n            \u{1F441}\uFE0F\\n          </button>\\n        </div>\\n      </div>\\n\\n      <!-- Submit Button -->\\n      <button type=\\"submit\\" class=\\"btn-submit\\">\\n        <span>Sign In</span>\\n        <span>\u2192</span>\\n      </button>\\n    </form>\\n\\n    <!-- Footer Links -->\\n    <div class=\\"card-footer\\">\\n      <a href=\\"")
     ; __append(escapeFn( (typeof publicBase !== 'undefined' ? publicBase : '') ))
-    ; __append("/\\">\u2190 Return to Homepage</a>\\n      <div class=\\"security-note\\">\\n        <span>\u{1F512} 256-Bit SSL Encrypted \u2022 D1 &amp; R2 Protected</span>\\n      </div>\\n    </div>\\n\\n  </div>\\n</div>\\n\\n<script>\\n  // Toggle password visibility\\n  const pwdInput = document.getElementById('password');\\n  const pwdToggle = document.getElementById('pwdToggle');\\n  if (pwdInput && pwdToggle) {\\n    pwdToggle.addEventListener('click', () => {\\n      if (pwdInput.type === 'password') {\\n        pwdInput.type = 'text';\\n        pwdToggle.textContent = '\u{1F512}';\\n      } else {\\n        pwdInput.type = 'password';\\n        pwdToggle.textContent = '\u{1F441}\uFE0F';\\n      }\\n    });\\n  }\\n\\n  // 1-Click Auto Fill & Submit\\n  const quickFillBtn = document.getElementById('quickFillBtn');\\n  const userField = document.getElementById('username');\\n  const form = document.getElementById('adminLoginForm');\\n  if (quickFillBtn && userField && pwdInput && form) {\\n    quickFillBtn.addEventListener('click', () => {\\n      userField.value = 'admin';\\n      pwdInput.value = 'odishaaspirants@2026';\\n      form.submit();\\n    });\\n  }\\n</script>\\n\\n</body>\\n</html>\\n")
+    ; __append("/\\">\u2190 Return to Homepage</a>\\n      <div class=\\"security-note\\">\\n        <span>\u{1F512} 256-Bit SSL Encrypted \u2022 D1 &amp; R2 Protected</span>\\n      </div>\\n    </div>\\n\\n  </div>\\n</div>\\n\\n<script>\\n  // Toggle password visibility\\n  const pwdInput = document.getElementById('password');\\n  const pwdToggle = document.getElementById('pwdToggle');\\n  if (pwdInput && pwdToggle) {\\n    pwdToggle.addEventListener('click', () => {\\n      if (pwdInput.type === 'password') {\\n        pwdInput.type = 'text';\\n        pwdToggle.textContent = '\u{1F512}';\\n      } else {\\n        pwdInput.type = 'password';\\n        pwdToggle.textContent = '\u{1F441}\uFE0F';\\n      }\\n    });\\n  }\\n</script>\\n\\n</body>\\n</html>\\n")
   }
   return __output;
 `,
@@ -79843,7 +79911,7 @@ var require_templateEngine = __commonJS({
     ;  } 
     ; __append("\\n\\n      <form action=\\"/author-portal/login\\" method=\\"POST\\" id=\\"authorLoginForm\\">\\n        <input type=\\"hidden\\" name=\\"returnUrl\\" value=\\"")
     ; __append(escapeFn( returnUrl ))
-    ; __append("\\">\\n\\n        <div class=\\"form-group\\">\\n          <label for=\\"identifier\\" class=\\"form-label\\">Author Email or Slug Username</label>\\n          <div class=\\"input-wrap\\">\\n            <input \\n              type=\\"text\\" \\n              id=\\"identifier\\" \\n              name=\\"identifier\\" \\n              class=\\"form-input\\" \\n              placeholder=\\"e.g. editor@odishaaspirants.com or editorial-team\\" \\n              required\\n              autocomplete=\\"username\\"\\n              autofocus\\n            >\\n          </div>\\n        </div>\\n\\n        <div class=\\"form-group\\">\\n          <label for=\\"password\\" class=\\"form-label\\">Password</label>\\n          <div class=\\"input-wrap\\">\\n            <input \\n              type=\\"password\\" \\n              id=\\"password\\" \\n              name=\\"password\\" \\n              class=\\"form-input\\" \\n              placeholder=\\"Enter your author password\\" \\n              required\\n              autocomplete=\\"current-password\\"\\n            >\\n            <button type=\\"button\\" class=\\"password-toggle-btn\\" id=\\"togglePasswordBtn\\" aria-label=\\"Toggle password visibility\\">\u{1F441}\uFE0F</button>\\n          </div>\\n        </div>\\n\\n        <button type=\\"submit\\" class=\\"btn-submit\\">\\n          <span>\u{1F680} Sign In to Author Portal</span>\\n        </button>\\n      </form>\\n\\n      <!-- Quick 1-Click Fill Chips -->\\n      <div class=\\"quick-logins-box\\">\\n        <div class=\\"quick-title\\">\\n          <span>\u26A1 Quick 1-Click Demo Logins</span>\\n          <span style=\\"font-size: 11px; text-transform: none; color: #64748b;\\">Click to populate</span>\\n        </div>\\n        <div class=\\"quick-chips-wrap\\">\\n          <button type=\\"button\\" class=\\"author-chip-btn\\" onclick=\\"fillAuthor('editor@odishaaspirants.com', 'editor@2026')\\">\\n            <div>\\n              <b style=\\"color: #60a5fa;\\">\u{1F6E1}\uFE0F Mangal (Senior Editor Lead)</b>\\n              <div style=\\"font-size: 11px; color: #94a3b8;\\">editor@odishaaspirants.com</div>\\n            </div>\\n            <span style=\\"background: rgba(37,99,235,0.2); color: #93c5fd; font-size: 11px; padding: 2px 7px; border-radius: 4px;\\">Fill Login</span>\\n          </button>\\n        </div>\\n      </div>\\n\\n      <div class=\\"portal-footer-links\\">\\n        <a href=\\"/\\">\u2190 Main Website</a>\\n        <span>\u2022</span>\\n        <a href=\\"/admin/login\\">Super Admin Desk</a>\\n      </div>\\n    </div>\\n  </div>\\n\\n  <script>\\n    const passInput = document.getElementById('password');\\n    const toggleBtn = document.getElementById('togglePasswordBtn');\\n    if (toggleBtn && passInput) {\\n      toggleBtn.addEventListener('click', () => {\\n        if (passInput.type === 'password') {\\n          passInput.type = 'text';\\n          toggleBtn.textContent = '\u{1F648}';\\n        } else {\\n          passInput.type = 'password';\\n          toggleBtn.textContent = '\u{1F441}\uFE0F';\\n        }\\n      });\\n    }\\n\\n    function fillAuthor(email, pass) {\\n      document.getElementById('identifier').value = email;\\n      document.getElementById('password').value = pass;\\n    }\\n  </script>\\n</body>\\n</html>\\n")
+    ; __append("\\">\\n\\n        <div class=\\"form-group\\">\\n          <label for=\\"identifier\\" class=\\"form-label\\">Author Email or Slug Username</label>\\n          <div class=\\"input-wrap\\">\\n            <input \\n              type=\\"text\\" \\n              id=\\"identifier\\" \\n              name=\\"identifier\\" \\n              class=\\"form-input\\" \\n              placeholder=\\"Enter your email or username\\" \\n              required\\n              autocomplete=\\"username\\"\\n              autofocus\\n            >\\n          </div>\\n        </div>\\n\\n        <div class=\\"form-group\\">\\n          <label for=\\"password\\" class=\\"form-label\\">Password</label>\\n          <div class=\\"input-wrap\\">\\n            <input \\n              type=\\"password\\" \\n              id=\\"password\\" \\n              name=\\"password\\" \\n              class=\\"form-input\\" \\n              placeholder=\\"Enter your author password\\" \\n              required\\n              autocomplete=\\"current-password\\"\\n            >\\n            <button type=\\"button\\" class=\\"password-toggle-btn\\" id=\\"togglePasswordBtn\\" aria-label=\\"Toggle password visibility\\">\u{1F441}\uFE0F</button>\\n          </div>\\n        </div>\\n\\n        <button type=\\"submit\\" class=\\"btn-submit\\">\\n          <span>\u{1F680} Sign In to Author Portal</span>\\n        </button>\\n      </form>\\n\\n      <div class=\\"portal-footer-links\\">\\n        <a href=\\"/\\">\u2190 Main Website</a>\\n        <span>\u2022</span>\\n        <a href=\\"/admin/login\\">Super Admin Desk</a>\\n      </div>\\n    </div>\\n  </div>\\n\\n  <script>\\n    const passInput = document.getElementById('password');\\n    const toggleBtn = document.getElementById('togglePasswordBtn');\\n    if (toggleBtn && passInput) {\\n      toggleBtn.addEventListener('click', () => {\\n        if (passInput.type === 'password') {\\n          passInput.type = 'text';\\n          toggleBtn.textContent = '\u{1F648}';\\n        } else {\\n          passInput.type = 'password';\\n          toggleBtn.textContent = '\u{1F441}\uFE0F';\\n        }\\n      });\\n    }\\n  </script>\\n</body>\\n</html>\\n")
   }
   return __output;
 `,
@@ -79868,7 +79936,7 @@ var require_templateEngine = __commonJS({
     ;  } 
     ; __append("\\n\\n      <form action=\\"/author-portal/login\\" method=\\"POST\\" id=\\"authorLoginForm\\">\\n        <input type=\\"hidden\\" name=\\"returnUrl\\" value=\\"")
     ; __append(escapeFn( returnUrl ))
-    ; __append("\\">\\n\\n        <div class=\\"form-group\\">\\n          <label for=\\"identifier\\" class=\\"form-label\\">Author Email or Slug Username</label>\\n          <div class=\\"input-wrap\\">\\n            <input \\n              type=\\"text\\" \\n              id=\\"identifier\\" \\n              name=\\"identifier\\" \\n              class=\\"form-input\\" \\n              placeholder=\\"e.g. editor@odishaaspirants.com or editorial-team\\" \\n              required\\n              autocomplete=\\"username\\"\\n              autofocus\\n            >\\n          </div>\\n        </div>\\n\\n        <div class=\\"form-group\\">\\n          <label for=\\"password\\" class=\\"form-label\\">Password</label>\\n          <div class=\\"input-wrap\\">\\n            <input \\n              type=\\"password\\" \\n              id=\\"password\\" \\n              name=\\"password\\" \\n              class=\\"form-input\\" \\n              placeholder=\\"Enter your author password\\" \\n              required\\n              autocomplete=\\"current-password\\"\\n            >\\n            <button type=\\"button\\" class=\\"password-toggle-btn\\" id=\\"togglePasswordBtn\\" aria-label=\\"Toggle password visibility\\">\u{1F441}\uFE0F</button>\\n          </div>\\n        </div>\\n\\n        <button type=\\"submit\\" class=\\"btn-submit\\">\\n          <span>\u{1F680} Sign In to Author Portal</span>\\n        </button>\\n      </form>\\n\\n      <!-- Quick 1-Click Fill Chips -->\\n      <div class=\\"quick-logins-box\\">\\n        <div class=\\"quick-title\\">\\n          <span>\u26A1 Quick 1-Click Demo Logins</span>\\n          <span style=\\"font-size: 11px; text-transform: none; color: #64748b;\\">Click to populate</span>\\n        </div>\\n        <div class=\\"quick-chips-wrap\\">\\n          <button type=\\"button\\" class=\\"author-chip-btn\\" onclick=\\"fillAuthor('editor@odishaaspirants.com', 'editor@2026')\\">\\n            <div>\\n              <b style=\\"color: #60a5fa;\\">\u{1F6E1}\uFE0F Mangal (Senior Editor Lead)</b>\\n              <div style=\\"font-size: 11px; color: #94a3b8;\\">editor@odishaaspirants.com</div>\\n            </div>\\n            <span style=\\"background: rgba(37,99,235,0.2); color: #93c5fd; font-size: 11px; padding: 2px 7px; border-radius: 4px;\\">Fill Login</span>\\n          </button>\\n        </div>\\n      </div>\\n\\n      <div class=\\"portal-footer-links\\">\\n        <a href=\\"/\\">\u2190 Main Website</a>\\n        <span>\u2022</span>\\n        <a href=\\"/admin/login\\">Super Admin Desk</a>\\n      </div>\\n    </div>\\n  </div>\\n\\n  <script>\\n    const passInput = document.getElementById('password');\\n    const toggleBtn = document.getElementById('togglePasswordBtn');\\n    if (toggleBtn && passInput) {\\n      toggleBtn.addEventListener('click', () => {\\n        if (passInput.type === 'password') {\\n          passInput.type = 'text';\\n          toggleBtn.textContent = '\u{1F648}';\\n        } else {\\n          passInput.type = 'password';\\n          toggleBtn.textContent = '\u{1F441}\uFE0F';\\n        }\\n      });\\n    }\\n\\n    function fillAuthor(email, pass) {\\n      document.getElementById('identifier').value = email;\\n      document.getElementById('password').value = pass;\\n    }\\n  </script>\\n</body>\\n</html>\\n")
+    ; __append("\\">\\n\\n        <div class=\\"form-group\\">\\n          <label for=\\"identifier\\" class=\\"form-label\\">Author Email or Slug Username</label>\\n          <div class=\\"input-wrap\\">\\n            <input \\n              type=\\"text\\" \\n              id=\\"identifier\\" \\n              name=\\"identifier\\" \\n              class=\\"form-input\\" \\n              placeholder=\\"Enter your email or username\\" \\n              required\\n              autocomplete=\\"username\\"\\n              autofocus\\n            >\\n          </div>\\n        </div>\\n\\n        <div class=\\"form-group\\">\\n          <label for=\\"password\\" class=\\"form-label\\">Password</label>\\n          <div class=\\"input-wrap\\">\\n            <input \\n              type=\\"password\\" \\n              id=\\"password\\" \\n              name=\\"password\\" \\n              class=\\"form-input\\" \\n              placeholder=\\"Enter your author password\\" \\n              required\\n              autocomplete=\\"current-password\\"\\n            >\\n            <button type=\\"button\\" class=\\"password-toggle-btn\\" id=\\"togglePasswordBtn\\" aria-label=\\"Toggle password visibility\\">\u{1F441}\uFE0F</button>\\n          </div>\\n        </div>\\n\\n        <button type=\\"submit\\" class=\\"btn-submit\\">\\n          <span>\u{1F680} Sign In to Author Portal</span>\\n        </button>\\n      </form>\\n\\n      <div class=\\"portal-footer-links\\">\\n        <a href=\\"/\\">\u2190 Main Website</a>\\n        <span>\u2022</span>\\n        <a href=\\"/admin/login\\">Super Admin Desk</a>\\n      </div>\\n    </div>\\n  </div>\\n\\n  <script>\\n    const passInput = document.getElementById('password');\\n    const toggleBtn = document.getElementById('togglePasswordBtn');\\n    if (toggleBtn && passInput) {\\n      toggleBtn.addEventListener('click', () => {\\n        if (passInput.type === 'password') {\\n          passInput.type = 'text';\\n          toggleBtn.textContent = '\u{1F648}';\\n        } else {\\n          passInput.type = 'password';\\n          toggleBtn.textContent = '\u{1F441}\uFE0F';\\n        }\\n      });\\n    }\\n  </script>\\n</body>\\n</html>\\n")
   }
   return __output;
 `,
@@ -84410,7 +84478,7 @@ var require_server = __commonJS({
         console.log(`=======================================================`);
         console.log(`\u2705 Odisha Aspirants Server running on http://localhost:${PORT}`);
         console.log(`\u{1F512} Admin Panel available at http://localhost:${PORT}/admin`);
-        console.log(`   Default credentials: user=${config.admin.username}, pass=${config.admin.password}`);
+        console.log(`   Admin auth: ${config.admin.username && config.admin.password ? "Configured via environment/secrets" : "NOT configured (set ADMIN_USERNAME & ADMIN_PASSWORD)"}`);
         console.log(`\u{1F4BE} Cloudflare D1 Database: ${d1.isCloudflareD1 ? "Connected (Remote)" : "Active (Local SQLite emulation)"}`);
         console.log(`\u2601\uFE0F Cloudflare R2 Storage: ${config.cloudflare.r2.isConfigured ? "Active (Remote Bucket)" : "Fallback (Local /uploads)"}`);
         console.log(`=======================================================`);

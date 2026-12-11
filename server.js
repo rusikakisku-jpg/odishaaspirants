@@ -192,7 +192,7 @@ if (typeof WebSocketPair === 'undefined' && !globalThis.__CF_ENV__ && !globalThi
     console.log(`=======================================================`);
     console.log(`✅ Odisha Aspirants Server running on http://localhost:${PORT}`);
     console.log(`🔒 Admin Panel available at http://localhost:${PORT}/admin`);
-    console.log(`   Default credentials: user=${config.admin.username}, pass=${config.admin.password}`);
+    console.log(`   Admin auth: ${config.admin.username && config.admin.password ? 'Configured via environment/secrets' : 'NOT configured (set ADMIN_USERNAME & ADMIN_PASSWORD)'}`);
     console.log(`💾 Cloudflare D1 Database: ${d1.isCloudflareD1 ? 'Connected (Remote)' : 'Active (Local SQLite emulation)'}`);
     console.log(`☁️ Cloudflare R2 Storage: ${config.cloudflare.r2.isConfigured ? 'Active (Remote Bucket)' : 'Fallback (Local /uploads)'}`);
     console.log(`=======================================================`);

@@ -1,39 +1,95 @@
+const crypto = require('crypto');
 const dotenv = require('dotenv');
-const path = require('path');
 
 try {
   dotenv.config();
 } catch (e) {}
 
-const cfEnv = globalThis.__CF_ENV__ || {};
+const EPHEMERAL_SESSION_SECRET = crypto.randomBytes(32).toString('hex');
+
+function getEnv(key, fallback = '') {
+  const cfEnv = globalThis.__CF_ENV__ || {};
+  for (const source of [cfEnv, process.env]) {
+    const val = source?.[key];
+    if (val !== undefined && val !== null) {
+      const str = String(val).trim();
+      if (str) return str;
+    }
+  }
+  return fallback;
+}
 
 const config = {
   server: {
-    port: parseInt(process.env.PORT || cfEnv.PORT || '3000', 10),
-    nodeEnv: process.env.NODE_ENV || cfEnv.NODE_ENV || 'development',
-    sessionSecret: process.env.SESSION_SECRET || cfEnv.SESSION_SECRET || 'odishaaspirants_secret_key_cloudflare_d1_r2'
+    get port() {
+      return parseInt(getEnv('PORT', '3000'), 10);
+    },
+    get nodeEnv() {
+      return getEnv('NODE_ENV', 'development');
+    },
+    get sessionSecret() {
+      const explicit = getEnv('SESSION_SECRET', '');
+      if (explicit) return explicit;
+      const adminPass = getEnv('ADMIN_PASSWORD', '');
+      if (adminPass) {
+        const adminId = (getEnv('ADMIN_USERNAME', '') || getEnv('ADMIN_EMAIL', '')).toLowerCase();
+        const siteUrl = getEnv('PUBLIC_SITE_URL', 'https://odishaaspirants.com').replace(/\/+$/, '');
+        return crypto.createHmac('sha256', adminPass).update(`oa-session:${adminId}:${siteUrl}`).digest('hex');
+      }
+      return EPHEMERAL_SESSION_SECRET;
+    },
+    get hasSessionSecret() {
+      return Boolean(getEnv('SESSION_SECRET', '') || getEnv('ADMIN_PASSWORD', ''));
+    }
   },
   admin: {
-    username: process.env.ADMIN_USERNAME || cfEnv.ADMIN_USERNAME || 'admin',
-    password: process.env.ADMIN_PASSWORD || cfEnv.ADMIN_PASSWORD || 'odishaaspirants@2026',
-    subdomain: (process.env.ADMIN_SUBDOMAIN || cfEnv.ADMIN_SUBDOMAIN || 'setup.odishaaspirants.com').trim().toLowerCase(),
-    publicSiteUrl: (process.env.PUBLIC_SITE_URL || cfEnv.PUBLIC_SITE_URL || 'https://odishaaspirants.com').trim().replace(/\/+$/, '')
+    get username() {
+      return getEnv('ADMIN_USERNAME', '') || getEnv('ADMIN_EMAIL', '');
+    },
+    get email() {
+      return getEnv('ADMIN_EMAIL', '');
+    },
+    get password() {
+      return getEnv('ADMIN_PASSWORD', '');
+    },
+    get subdomain() {
+      return getEnv('ADMIN_SUBDOMAIN', 'setup.odishaaspirants.com').toLowerCase();
+    },
+    get publicSiteUrl() {
+      return getEnv('PUBLIC_SITE_URL', 'https://odishaaspirants.com').replace(/\/+$/, '');
+    }
   },
   cloudflare: {
     d1: {
-      accountId: process.env.CF_ACCOUNT_ID || '',
-      databaseId: process.env.CF_D1_DATABASE_ID || '',
-      apiToken: process.env.CF_API_TOKEN || '',
+      get accountId() {
+        return getEnv('CF_ACCOUNT_ID', '');
+      },
+      get databaseId() {
+        return getEnv('CF_D1_DATABASE_ID', '');
+      },
+      get apiToken() {
+        return getEnv('CF_API_TOKEN', '');
+      },
       get isConfigured() {
         return Boolean(this.accountId && this.databaseId && this.apiToken);
       }
     },
     r2: {
-      accountId: process.env.R2_ACCOUNT_ID || '',
-      accessKeyId: process.env.R2_ACCESS_KEY_ID || '',
-      secretAccessKey: process.env.R2_SECRET_ACCESS_KEY || '',
-      bucketName: process.env.R2_BUCKET_NAME || 'odishaaspirants',
-      publicUrl: (process.env.R2_PUBLIC_URL || '').replace(/\/+$/, ''),
+      get accountId() {
+        return getEnv('R2_ACCOUNT_ID', '');
+      },
+      get accessKeyId() {
+        return getEnv('R2_ACCESS_KEY_ID', '');
+      },
+      get secretAccessKey() {
+        return getEnv('R2_SECRET_ACCESS_KEY', '');
+      },
+      get bucketName() {
+        return getEnv('R2_BUCKET_NAME', 'odishaaspirants');
+      },
+      get publicUrl() {
+        return getEnv('R2_PUBLIC_URL', '').replace(/\/+$/, '');
+      },
       get isConfigured() {
         return Boolean(this.accountId && this.accessKeyId && this.secretAccessKey && this.bucketName);
       }

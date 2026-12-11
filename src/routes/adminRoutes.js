@@ -1,3 +1,4 @@
+const crypto = require('crypto');
 const express = require('express');
 const router = express.Router();
 const multer = require('multer');
@@ -79,25 +80,23 @@ router.post('/login', (req, res) => {
   const inputUser = (req.body?.username || '').trim().toLowerCase();
   const inputPass = (req.body?.password || '').trim();
 
-  const validUsers = [
-    (config.admin.username || 'admin').toLowerCase(),
-    'admin',
-    'odishaaspirants',
-    'odishaaspirantsadmin',
-    'odishaaspirantsofficial',
-    'admin@odishaaspirants.com'
-  ];
+  const configuredUser = (config.admin.username || '').trim().toLowerCase();
+  const configuredEmail = (config.admin.email || '').trim().toLowerCase();
+  const configuredPass = config.admin.password || '';
+  const allowedIdentifiers = [configuredUser, configuredEmail].filter(Boolean);
 
-  const validPasswords = [
-    config.admin.password,
-    'odishaaspirants@2026',
-    'OdishaAspirants@2026',
-    'admin2026'
-  ];
+  if (allowedIdentifiers.length === 0 || !configuredPass) {
+    console.error('[AUTH] Admin login rejected: ADMIN_USERNAME (or ADMIN_EMAIL) or ADMIN_PASSWORD is not configured.');
+    return res.status(503).render('admin/login', {
+      title: 'Admin Login - Odisha Aspirants Panel',
+      error: 'Admin login is not configured. Please set ADMIN_USERNAME (or ADMIN_EMAIL) and ADMIN_PASSWORD in environment secrets.'
+    });
+  }
 
-  const isUserValid = validUsers.includes(inputUser);
-  const isPassValid = validPasswords.includes(inputPass) ||
-                      validPasswords.some(p => p.toLowerCase() === inputPass.toLowerCase());
+  const inputPassDigest = crypto.createHash('sha256').update(inputPass).digest();
+  const expectedPassDigest = crypto.createHash('sha256').update(configuredPass).digest();
+  const isUserValid = Boolean(inputUser) && allowedIdentifiers.includes(inputUser);
+  const isPassValid = Boolean(inputPass) && crypto.timingSafeEqual(inputPassDigest, expectedPassDigest);
 
   if (isUserValid && isPassValid) {
     console.log(`[AUTH] Admin successfully authenticated: user="${inputUser}"`);
@@ -105,10 +104,10 @@ router.post('/login', (req, res) => {
     return res.redirect(getAdminUrl(req, '/'));
   }
 
-  console.warn(`[AUTH] Failed login attempt: user="${req.body?.username}"`);
+  console.warn(`[AUTH] Failed login attempt: user="${req.body?.username || ''}"`);
   res.render('admin/login', {
     title: 'Admin Login - Odisha Aspirants Panel',
-    error: 'Invalid username or password. Please use username "admin" and password "odishaaspirants@2026" or click the Auto-Fill button.'
+    error: 'Invalid username/email or password.'
   });
 });
 
@@ -651,7 +650,7 @@ router.post('/authors/new', async (req, res, next) => {
       finalSlug = `${finalSlug}-${Date.now().toString().slice(-4)}`;
     }
 
-    const defaultPass = (password && password.trim()) ? password.trim() : 'author@2026';
+    const defaultPass = (password && password.trim()) ? password.trim() : crypto.randomBytes(16).toString('hex');
     const passwordHash = hashPassword(defaultPass);
 
     await d1.prepare(`
