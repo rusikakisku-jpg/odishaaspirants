@@ -246,11 +246,7 @@
           <ul class="gez-sidebar-posts-list">
             <% popularPosts.forEach(p => { %>
               <li class="gez-sidebar-post-item">
-                <div class="gez-sidebar-post-badge">
-                  <%= (categories[p.category] && categories[p.category].name) ? categories[p.category].name : p.category %>
-                </div>
                 <a href="/post/<%= p.slug %>" class="gez-sidebar-post-title"><%= p.title %></a>
-                <span class="gez-sidebar-post-date"><%= p.post_date || formatDate(p.created_at) %></span>
               </li>
             <% }) %>
           </ul>

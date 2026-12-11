@@ -81338,15 +81338,11 @@ var require_templateEngine = __commonJS({
     ;  if (typeof popularPosts !== 'undefined' && popularPosts && popularPosts.length > 0) { 
     ; __append("\\n        <div class=\\"gez-widget\\">\\n          <h3 class=\\"gez-widget-title\\">Popular Posts</h3>\\n          <ul class=\\"gez-sidebar-posts-list\\">\\n            ")
     ;  popularPosts.forEach(p => { 
-    ; __append("\\n              <li class=\\"gez-sidebar-post-item\\">\\n                <div class=\\"gez-sidebar-post-badge\\">\\n                  ")
-    ; __append(escapeFn( (categories[p.category] && categories[p.category].name) ? categories[p.category].name : p.category ))
-    ; __append("\\n                </div>\\n                <a href=\\"/post/")
+    ; __append("\\n              <li class=\\"gez-sidebar-post-item\\">\\n                <a href=\\"/post/")
     ; __append(escapeFn( p.slug ))
     ; __append("\\" class=\\"gez-sidebar-post-title\\">")
     ; __append(escapeFn( p.title ))
-    ; __append("</a>\\n                <span class=\\"gez-sidebar-post-date\\">")
-    ; __append(escapeFn( p.post_date || formatDate(p.created_at) ))
-    ; __append("</span>\\n              </li>\\n            ")
+    ; __append("</a>\\n              </li>\\n            ")
     ;  }) 
     ; __append("\\n          </ul>\\n        </div>\\n        ")
     ;  } 
@@ -81568,15 +81564,11 @@ var require_templateEngine = __commonJS({
     ;  if (typeof popularPosts !== 'undefined' && popularPosts && popularPosts.length > 0) { 
     ; __append("\\n        <div class=\\"gez-widget\\">\\n          <h3 class=\\"gez-widget-title\\">Popular Posts</h3>\\n          <ul class=\\"gez-sidebar-posts-list\\">\\n            ")
     ;  popularPosts.forEach(p => { 
-    ; __append("\\n              <li class=\\"gez-sidebar-post-item\\">\\n                <div class=\\"gez-sidebar-post-badge\\">\\n                  ")
-    ; __append(escapeFn( (categories[p.category] && categories[p.category].name) ? categories[p.category].name : p.category ))
-    ; __append("\\n                </div>\\n                <a href=\\"/post/")
+    ; __append("\\n              <li class=\\"gez-sidebar-post-item\\">\\n                <a href=\\"/post/")
     ; __append(escapeFn( p.slug ))
     ; __append("\\" class=\\"gez-sidebar-post-title\\">")
     ; __append(escapeFn( p.title ))
-    ; __append("</a>\\n                <span class=\\"gez-sidebar-post-date\\">")
-    ; __append(escapeFn( p.post_date || formatDate(p.created_at) ))
-    ; __append("</span>\\n              </li>\\n            ")
+    ; __append("</a>\\n              </li>\\n            ")
     ;  }) 
     ; __append("\\n          </ul>\\n        </div>\\n        ")
     ;  } 
