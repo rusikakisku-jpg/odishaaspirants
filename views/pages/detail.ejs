@@ -232,11 +232,7 @@
           <ul class="gez-sidebar-posts-list">
             <% recentPosts.forEach(p => { %>
               <li class="gez-sidebar-post-item">
-                <div class="gez-sidebar-post-badge">
-                  <%= (categories[p.category] && categories[p.category].name) ? categories[p.category].name : p.category %>
-                </div>
                 <a href="/post/<%= p.slug %>" class="gez-sidebar-post-title"><%= p.title %></a>
-                <span class="gez-sidebar-post-date"><%= p.post_date || formatDate(p.created_at) %></span>
               </li>
             <% }) %>
           </ul>
@@ -250,11 +246,8 @@
           <ul class="gez-sidebar-posts-list">
             <% popularPosts.forEach(p => { %>
               <li class="gez-sidebar-post-item">
-                <div style="display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px;">
-                  <span class="gez-sidebar-post-badge" style="margin-bottom: 0;">
-                    <%= (categories[p.category] && categories[p.category].name) ? categories[p.category].name : p.category %>
-                  </span>
-                  <span style="font-size: 11px; color: #64748b; font-weight: 600;">👁️ <%= p.views || 0 %></span>
+                <div class="gez-sidebar-post-badge">
+                  <%= (categories[p.category] && categories[p.category].name) ? categories[p.category].name : p.category %>
                 </div>
                 <a href="/post/<%= p.slug %>" class="gez-sidebar-post-title"><%= p.title %></a>
                 <span class="gez-sidebar-post-date"><%= p.post_date || formatDate(p.created_at) %></span>
@@ -268,17 +261,10 @@
         <div class="gez-widget">
           <h3 class="gez-widget-title">Categories</h3>
           <ul class="gez-sidebar-cat-list">
-            <%
-              const countMap = {};
-              if (typeof categoryCounts !== 'undefined' && Array.isArray(categoryCounts)) {
-                categoryCounts.forEach(c => { countMap[c.category] = c.count; });
-              }
-            %>
             <% Object.keys(categories).forEach(catKey => { %>
               <% if (typeof visibleCategories === 'undefined' || visibleCategories[catKey] !== false) { %>
                 <li class="gez-sidebar-cat-item">
                   <a href="/category/<%= catKey %>" class="gez-sidebar-cat-link"><%= categories[catKey].name %></a>
-                  <span class="gez-sidebar-cat-count"><%= countMap[catKey] || 0 %></span>
                 </li>
               <% } %>
             <% }) %>

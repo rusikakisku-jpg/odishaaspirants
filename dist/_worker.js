@@ -78563,9 +78563,7 @@ var require_templateEngine = __commonJS({
     ;  } 
     ; __append("\\n\\n    <!-- Sign In Form -->\\n    <form id=\\"adminLoginForm\\" action=\\"")
     ; __append(escapeFn( (typeof adminBase !== 'undefined' ? adminBase : '/admin') ))
-    ; __append("/login\\" method=\\"POST\\">\\n      \\n      <!-- Username or Email -->\\n      <div class=\\"form-group\\">\\n        <label for=\\"username\\">Username or Email</label>\\n        <div class=\\"input-box\\">\\n          <svg viewBox=\\"0 0 24 24\\"><path d=\\"M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\\"/></svg>\\n          <input \\n            type=\\"text\\" \\n            id=\\"username\\" \\n            name=\\"username\\" \\n            class=\\"input-control\\" \\n            placeholder=\\"Enter admin username or email\\" \\n            required \\n            autofocus \\n            autocomplete=\\"username\\"\\n            spellcheck=\\"false\\"\\n          >\\n        </div>\\n      </div>\\n\\n      <!-- Password -->\\n      <div class=\\"form-group\\">\\n        <label for=\\"password\\">Password</label>\\n        <div class=\\"input-box pwd\\">\\n          <svg viewBox=\\"0 0 24 24\\"><path d=\\"M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z\\"/></svg>\\n          <input \\n            type=\\"password\\" \\n            id=\\"password\\" \\n            name=\\"password\\" \\n            class=\\"input-control\\" \\n            placeholder=\\"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\\" \\n            required \\n            autocomplete=\\"current-password\\"\\n          >\\n          <button type=\\"button\\" class=\\"btn-toggle-pwd\\" id=\\"pwdToggle\\" title=\\"Toggle password visibility\\">\\n            \u{1F441}\uFE0F\\n          </button>\\n        </div>\\n      </div>\\n\\n      <!-- Submit Button -->\\n      <button type=\\"submit\\" class=\\"btn-submit\\">\\n        <span>Sign In</span>\\n        <span>\u2192</span>\\n      </button>\\n    </form>\\n\\n    <!-- Footer Links -->\\n    <div class=\\"card-footer\\">\\n      <a href=\\"")
-    ; __append(escapeFn( (typeof publicBase !== 'undefined' ? publicBase : '') ))
-    ; __append("/\\">\u2190 Return to Homepage</a>\\n      <div class=\\"security-note\\">\\n        <span>\u{1F512} 256-Bit SSL Encrypted \u2022 D1 &amp; R2 Protected</span>\\n      </div>\\n    </div>\\n\\n  </div>\\n</div>\\n\\n<script>\\n  // Toggle password visibility\\n  const pwdInput = document.getElementById('password');\\n  const pwdToggle = document.getElementById('pwdToggle');\\n  if (pwdInput && pwdToggle) {\\n    pwdToggle.addEventListener('click', () => {\\n      if (pwdInput.type === 'password') {\\n        pwdInput.type = 'text';\\n        pwdToggle.textContent = '\u{1F512}';\\n      } else {\\n        pwdInput.type = 'password';\\n        pwdToggle.textContent = '\u{1F441}\uFE0F';\\n      }\\n    });\\n  }\\n</script>\\n\\n</body>\\n</html>\\n")
+    ; __append("/login\\" method=\\"POST\\">\\n      \\n      <!-- Username or Email -->\\n      <div class=\\"form-group\\">\\n        <label for=\\"username\\">Username or Email</label>\\n        <div class=\\"input-box\\">\\n          <svg viewBox=\\"0 0 24 24\\"><path d=\\"M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\\"/></svg>\\n          <input \\n            type=\\"text\\" \\n            id=\\"username\\" \\n            name=\\"username\\" \\n            class=\\"input-control\\" \\n            placeholder=\\"Enter admin username or email\\" \\n            required \\n            autofocus \\n            autocomplete=\\"username\\"\\n            spellcheck=\\"false\\"\\n          >\\n        </div>\\n      </div>\\n\\n      <!-- Password -->\\n      <div class=\\"form-group\\">\\n        <label for=\\"password\\">Password</label>\\n        <div class=\\"input-box pwd\\">\\n          <svg viewBox=\\"0 0 24 24\\"><path d=\\"M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z\\"/></svg>\\n          <input \\n            type=\\"password\\" \\n            id=\\"password\\" \\n            name=\\"password\\" \\n            class=\\"input-control\\" \\n            placeholder=\\"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\\" \\n            required \\n            autocomplete=\\"current-password\\"\\n          >\\n          <button type=\\"button\\" class=\\"btn-toggle-pwd\\" id=\\"pwdToggle\\" title=\\"Toggle password visibility\\">\\n            \u{1F441}\uFE0F\\n          </button>\\n        </div>\\n      </div>\\n\\n      <!-- Submit Button -->\\n      <button type=\\"submit\\" class=\\"btn-submit\\">\\n        <span>Sign In</span>\\n        <span>\u2192</span>\\n      </button>\\n    </form>\\n\\n  </div>\\n</div>\\n\\n<script>\\n  // Toggle password visibility\\n  const pwdInput = document.getElementById('password');\\n  const pwdToggle = document.getElementById('pwdToggle');\\n  if (pwdInput && pwdToggle) {\\n    pwdToggle.addEventListener('click', () => {\\n      if (pwdInput.type === 'password') {\\n        pwdInput.type = 'text';\\n        pwdToggle.textContent = '\u{1F512}';\\n      } else {\\n        pwdInput.type = 'password';\\n        pwdToggle.textContent = '\u{1F441}\uFE0F';\\n      }\\n    });\\n  }\\n</script>\\n\\n</body>\\n</html>\\n")
   }
   return __output;
 `,
@@ -78588,9 +78586,7 @@ var require_templateEngine = __commonJS({
     ;  } 
     ; __append("\\n\\n    <!-- Sign In Form -->\\n    <form id=\\"adminLoginForm\\" action=\\"")
     ; __append(escapeFn( (typeof adminBase !== 'undefined' ? adminBase : '/admin') ))
-    ; __append("/login\\" method=\\"POST\\">\\n      \\n      <!-- Username or Email -->\\n      <div class=\\"form-group\\">\\n        <label for=\\"username\\">Username or Email</label>\\n        <div class=\\"input-box\\">\\n          <svg viewBox=\\"0 0 24 24\\"><path d=\\"M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\\"/></svg>\\n          <input \\n            type=\\"text\\" \\n            id=\\"username\\" \\n            name=\\"username\\" \\n            class=\\"input-control\\" \\n            placeholder=\\"Enter admin username or email\\" \\n            required \\n            autofocus \\n            autocomplete=\\"username\\"\\n            spellcheck=\\"false\\"\\n          >\\n        </div>\\n      </div>\\n\\n      <!-- Password -->\\n      <div class=\\"form-group\\">\\n        <label for=\\"password\\">Password</label>\\n        <div class=\\"input-box pwd\\">\\n          <svg viewBox=\\"0 0 24 24\\"><path d=\\"M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z\\"/></svg>\\n          <input \\n            type=\\"password\\" \\n            id=\\"password\\" \\n            name=\\"password\\" \\n            class=\\"input-control\\" \\n            placeholder=\\"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\\" \\n            required \\n            autocomplete=\\"current-password\\"\\n          >\\n          <button type=\\"button\\" class=\\"btn-toggle-pwd\\" id=\\"pwdToggle\\" title=\\"Toggle password visibility\\">\\n            \u{1F441}\uFE0F\\n          </button>\\n        </div>\\n      </div>\\n\\n      <!-- Submit Button -->\\n      <button type=\\"submit\\" class=\\"btn-submit\\">\\n        <span>Sign In</span>\\n        <span>\u2192</span>\\n      </button>\\n    </form>\\n\\n    <!-- Footer Links -->\\n    <div class=\\"card-footer\\">\\n      <a href=\\"")
-    ; __append(escapeFn( (typeof publicBase !== 'undefined' ? publicBase : '') ))
-    ; __append("/\\">\u2190 Return to Homepage</a>\\n      <div class=\\"security-note\\">\\n        <span>\u{1F512} 256-Bit SSL Encrypted \u2022 D1 &amp; R2 Protected</span>\\n      </div>\\n    </div>\\n\\n  </div>\\n</div>\\n\\n<script>\\n  // Toggle password visibility\\n  const pwdInput = document.getElementById('password');\\n  const pwdToggle = document.getElementById('pwdToggle');\\n  if (pwdInput && pwdToggle) {\\n    pwdToggle.addEventListener('click', () => {\\n      if (pwdInput.type === 'password') {\\n        pwdInput.type = 'text';\\n        pwdToggle.textContent = '\u{1F512}';\\n      } else {\\n        pwdInput.type = 'password';\\n        pwdToggle.textContent = '\u{1F441}\uFE0F';\\n      }\\n    });\\n  }\\n</script>\\n\\n</body>\\n</html>\\n")
+    ; __append("/login\\" method=\\"POST\\">\\n      \\n      <!-- Username or Email -->\\n      <div class=\\"form-group\\">\\n        <label for=\\"username\\">Username or Email</label>\\n        <div class=\\"input-box\\">\\n          <svg viewBox=\\"0 0 24 24\\"><path d=\\"M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\\"/></svg>\\n          <input \\n            type=\\"text\\" \\n            id=\\"username\\" \\n            name=\\"username\\" \\n            class=\\"input-control\\" \\n            placeholder=\\"Enter admin username or email\\" \\n            required \\n            autofocus \\n            autocomplete=\\"username\\"\\n            spellcheck=\\"false\\"\\n          >\\n        </div>\\n      </div>\\n\\n      <!-- Password -->\\n      <div class=\\"form-group\\">\\n        <label for=\\"password\\">Password</label>\\n        <div class=\\"input-box pwd\\">\\n          <svg viewBox=\\"0 0 24 24\\"><path d=\\"M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z\\"/></svg>\\n          <input \\n            type=\\"password\\" \\n            id=\\"password\\" \\n            name=\\"password\\" \\n            class=\\"input-control\\" \\n            placeholder=\\"\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022\\" \\n            required \\n            autocomplete=\\"current-password\\"\\n          >\\n          <button type=\\"button\\" class=\\"btn-toggle-pwd\\" id=\\"pwdToggle\\" title=\\"Toggle password visibility\\">\\n            \u{1F441}\uFE0F\\n          </button>\\n        </div>\\n      </div>\\n\\n      <!-- Submit Button -->\\n      <button type=\\"submit\\" class=\\"btn-submit\\">\\n        <span>Sign In</span>\\n        <span>\u2192</span>\\n      </button>\\n    </form>\\n\\n  </div>\\n</div>\\n\\n<script>\\n  // Toggle password visibility\\n  const pwdInput = document.getElementById('password');\\n  const pwdToggle = document.getElementById('pwdToggle');\\n  if (pwdInput && pwdToggle) {\\n    pwdToggle.addEventListener('click', () => {\\n      if (pwdInput.type === 'password') {\\n        pwdInput.type = 'text';\\n        pwdToggle.textContent = '\u{1F512}';\\n      } else {\\n        pwdInput.type = 'password';\\n        pwdToggle.textContent = '\u{1F441}\uFE0F';\\n      }\\n    });\\n  }\\n</script>\\n\\n</body>\\n</html>\\n")
   }
   return __output;
 `,
@@ -81330,6 +81326,18 @@ var require_templateEngine = __commonJS({
     ;  if (typeof recentPosts !== 'undefined' && recentPosts && recentPosts.length > 0) { 
     ; __append("\\n        <div class=\\"gez-widget\\">\\n          <h3 class=\\"gez-widget-title\\">Recent Posts</h3>\\n          <ul class=\\"gez-sidebar-posts-list\\">\\n            ")
     ;  recentPosts.forEach(p => { 
+    ; __append("\\n              <li class=\\"gez-sidebar-post-item\\">\\n                <a href=\\"/post/")
+    ; __append(escapeFn( p.slug ))
+    ; __append("\\" class=\\"gez-sidebar-post-title\\">")
+    ; __append(escapeFn( p.title ))
+    ; __append("</a>\\n              </li>\\n            ")
+    ;  }) 
+    ; __append("\\n          </ul>\\n        </div>\\n        ")
+    ;  } 
+    ; __append("\\n\\n        <!-- Popular Posts Widget -->\\n        ")
+    ;  if (typeof popularPosts !== 'undefined' && popularPosts && popularPosts.length > 0) { 
+    ; __append("\\n        <div class=\\"gez-widget\\">\\n          <h3 class=\\"gez-widget-title\\">Popular Posts</h3>\\n          <ul class=\\"gez-sidebar-posts-list\\">\\n            ")
+    ;  popularPosts.forEach(p => { 
     ; __append("\\n              <li class=\\"gez-sidebar-post-item\\">\\n                <div class=\\"gez-sidebar-post-badge\\">\\n                  ")
     ; __append(escapeFn( (categories[p.category] && categories[p.category].name) ? categories[p.category].name : p.category ))
     ; __append("\\n                </div>\\n                <a href=\\"/post/")
@@ -81342,32 +81350,7 @@ var require_templateEngine = __commonJS({
     ;  }) 
     ; __append("\\n          </ul>\\n        </div>\\n        ")
     ;  } 
-    ; __append("\\n\\n        <!-- Popular Posts Widget -->\\n        ")
-    ;  if (typeof popularPosts !== 'undefined' && popularPosts && popularPosts.length > 0) { 
-    ; __append("\\n        <div class=\\"gez-widget\\">\\n          <h3 class=\\"gez-widget-title\\">Popular Posts</h3>\\n          <ul class=\\"gez-sidebar-posts-list\\">\\n            ")
-    ;  popularPosts.forEach(p => { 
-    ; __append("\\n              <li class=\\"gez-sidebar-post-item\\">\\n                <div style=\\"display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px;\\">\\n                  <span class=\\"gez-sidebar-post-badge\\" style=\\"margin-bottom: 0;\\">\\n                    ")
-    ; __append(escapeFn( (categories[p.category] && categories[p.category].name) ? categories[p.category].name : p.category ))
-    ; __append("\\n                  </span>\\n                  <span style=\\"font-size: 11px; color: #64748b; font-weight: 600;\\">\u{1F441}\uFE0F ")
-    ; __append(escapeFn( p.views || 0 ))
-    ; __append("</span>\\n                </div>\\n                <a href=\\"/post/")
-    ; __append(escapeFn( p.slug ))
-    ; __append("\\" class=\\"gez-sidebar-post-title\\">")
-    ; __append(escapeFn( p.title ))
-    ; __append("</a>\\n                <span class=\\"gez-sidebar-post-date\\">")
-    ; __append(escapeFn( p.post_date || formatDate(p.created_at) ))
-    ; __append("</span>\\n              </li>\\n            ")
-    ;  }) 
-    ; __append("\\n          </ul>\\n        </div>\\n        ")
-    ;  } 
     ; __append("\\n\\n        <!-- Categories Widget -->\\n        <div class=\\"gez-widget\\">\\n          <h3 class=\\"gez-widget-title\\">Categories</h3>\\n          <ul class=\\"gez-sidebar-cat-list\\">\\n            ")
-    ; 
-              const countMap = {};
-              if (typeof categoryCounts !== 'undefined' && Array.isArray(categoryCounts)) {
-                categoryCounts.forEach(c => { countMap[c.category] = c.count; });
-              }
-            
-    ; __append("\\n            ")
     ;  Object.keys(categories).forEach(catKey => { 
     ; __append("\\n              ")
     ;  if (typeof visibleCategories === 'undefined' || visibleCategories[catKey] !== false) { 
@@ -81375,9 +81358,7 @@ var require_templateEngine = __commonJS({
     ; __append(escapeFn( catKey ))
     ; __append("\\" class=\\"gez-sidebar-cat-link\\">")
     ; __append(escapeFn( categories[catKey].name ))
-    ; __append("</a>\\n                  <span class=\\"gez-sidebar-cat-count\\">")
-    ; __append(escapeFn( countMap[catKey] || 0 ))
-    ; __append("</span>\\n                </li>\\n              ")
+    ; __append("</a>\\n                </li>\\n              ")
     ;  } 
     ; __append("\\n            ")
     ;  }) 
@@ -81575,6 +81556,18 @@ var require_templateEngine = __commonJS({
     ;  if (typeof recentPosts !== 'undefined' && recentPosts && recentPosts.length > 0) { 
     ; __append("\\n        <div class=\\"gez-widget\\">\\n          <h3 class=\\"gez-widget-title\\">Recent Posts</h3>\\n          <ul class=\\"gez-sidebar-posts-list\\">\\n            ")
     ;  recentPosts.forEach(p => { 
+    ; __append("\\n              <li class=\\"gez-sidebar-post-item\\">\\n                <a href=\\"/post/")
+    ; __append(escapeFn( p.slug ))
+    ; __append("\\" class=\\"gez-sidebar-post-title\\">")
+    ; __append(escapeFn( p.title ))
+    ; __append("</a>\\n              </li>\\n            ")
+    ;  }) 
+    ; __append("\\n          </ul>\\n        </div>\\n        ")
+    ;  } 
+    ; __append("\\n\\n        <!-- Popular Posts Widget -->\\n        ")
+    ;  if (typeof popularPosts !== 'undefined' && popularPosts && popularPosts.length > 0) { 
+    ; __append("\\n        <div class=\\"gez-widget\\">\\n          <h3 class=\\"gez-widget-title\\">Popular Posts</h3>\\n          <ul class=\\"gez-sidebar-posts-list\\">\\n            ")
+    ;  popularPosts.forEach(p => { 
     ; __append("\\n              <li class=\\"gez-sidebar-post-item\\">\\n                <div class=\\"gez-sidebar-post-badge\\">\\n                  ")
     ; __append(escapeFn( (categories[p.category] && categories[p.category].name) ? categories[p.category].name : p.category ))
     ; __append("\\n                </div>\\n                <a href=\\"/post/")
@@ -81587,32 +81580,7 @@ var require_templateEngine = __commonJS({
     ;  }) 
     ; __append("\\n          </ul>\\n        </div>\\n        ")
     ;  } 
-    ; __append("\\n\\n        <!-- Popular Posts Widget -->\\n        ")
-    ;  if (typeof popularPosts !== 'undefined' && popularPosts && popularPosts.length > 0) { 
-    ; __append("\\n        <div class=\\"gez-widget\\">\\n          <h3 class=\\"gez-widget-title\\">Popular Posts</h3>\\n          <ul class=\\"gez-sidebar-posts-list\\">\\n            ")
-    ;  popularPosts.forEach(p => { 
-    ; __append("\\n              <li class=\\"gez-sidebar-post-item\\">\\n                <div style=\\"display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 3px;\\">\\n                  <span class=\\"gez-sidebar-post-badge\\" style=\\"margin-bottom: 0;\\">\\n                    ")
-    ; __append(escapeFn( (categories[p.category] && categories[p.category].name) ? categories[p.category].name : p.category ))
-    ; __append("\\n                  </span>\\n                  <span style=\\"font-size: 11px; color: #64748b; font-weight: 600;\\">\u{1F441}\uFE0F ")
-    ; __append(escapeFn( p.views || 0 ))
-    ; __append("</span>\\n                </div>\\n                <a href=\\"/post/")
-    ; __append(escapeFn( p.slug ))
-    ; __append("\\" class=\\"gez-sidebar-post-title\\">")
-    ; __append(escapeFn( p.title ))
-    ; __append("</a>\\n                <span class=\\"gez-sidebar-post-date\\">")
-    ; __append(escapeFn( p.post_date || formatDate(p.created_at) ))
-    ; __append("</span>\\n              </li>\\n            ")
-    ;  }) 
-    ; __append("\\n          </ul>\\n        </div>\\n        ")
-    ;  } 
     ; __append("\\n\\n        <!-- Categories Widget -->\\n        <div class=\\"gez-widget\\">\\n          <h3 class=\\"gez-widget-title\\">Categories</h3>\\n          <ul class=\\"gez-sidebar-cat-list\\">\\n            ")
-    ; 
-              const countMap = {};
-              if (typeof categoryCounts !== 'undefined' && Array.isArray(categoryCounts)) {
-                categoryCounts.forEach(c => { countMap[c.category] = c.count; });
-              }
-            
-    ; __append("\\n            ")
     ;  Object.keys(categories).forEach(catKey => { 
     ; __append("\\n              ")
     ;  if (typeof visibleCategories === 'undefined' || visibleCategories[catKey] !== false) { 
@@ -81620,9 +81588,7 @@ var require_templateEngine = __commonJS({
     ; __append(escapeFn( catKey ))
     ; __append("\\" class=\\"gez-sidebar-cat-link\\">")
     ; __append(escapeFn( categories[catKey].name ))
-    ; __append("</a>\\n                  <span class=\\"gez-sidebar-cat-count\\">")
-    ; __append(escapeFn( countMap[catKey] || 0 ))
-    ; __append("</span>\\n                </li>\\n              ")
+    ; __append("</a>\\n                </li>\\n              ")
     ;  } 
     ; __append("\\n            ")
     ;  }) 
