@@ -81312,13 +81312,7 @@ var require_templateEngine = __commonJS({
     ; __append(escapeFn( rel.slug ))
     ; __append("\\" style=\\"font-weight: 700; color: #1d4ed8; font-size: 13.5px; text-decoration: none;\\">")
     ; __append(escapeFn( rel.title ))
-    ; __append("</a>\\n                    ")
-    ;  if (rel.post_date) { 
-    ; __append("\\n                      <span style=\\"font-size: 11.5px; color: #64748b; white-space: nowrap;\\">")
-    ; __append(escapeFn( rel.post_date ))
-    ; __append("</span>\\n                    ")
-    ;  } 
-    ; __append("\\n                  </li>\\n                ")
+    ; __append("</a>\\n                  </li>\\n                ")
     ;  }) 
     ; __append("\\n              </ul>\\n            </div>\\n          ")
     ;  } 
@@ -81394,13 +81388,7 @@ var require_templateEngine = __commonJS({
     ; __append(escapeFn( rel.slug ))
     ; __append("\\" style=\\"font-weight: 600;\\">")
     ; __append(escapeFn( rel.title ))
-    ; __append("</a>\\n              ")
-    ;  if (rel.post_date) { 
-    ; __append("\\n                <span style=\\"font-size: 12px; color: #777;\\"> - ")
-    ; __append(escapeFn( rel.post_date ))
-    ; __append("</span>\\n              ")
-    ;  } 
-    ; __append("\\n            </li>\\n          ")
+    ; __append("</a>\\n            </li>\\n          ")
     ;  }) 
     ; __append("\\n        </ul>\\n      </div>\\n    ")
     ;  } 
@@ -81538,13 +81526,7 @@ var require_templateEngine = __commonJS({
     ; __append(escapeFn( rel.slug ))
     ; __append("\\" style=\\"font-weight: 700; color: #1d4ed8; font-size: 13.5px; text-decoration: none;\\">")
     ; __append(escapeFn( rel.title ))
-    ; __append("</a>\\n                    ")
-    ;  if (rel.post_date) { 
-    ; __append("\\n                      <span style=\\"font-size: 11.5px; color: #64748b; white-space: nowrap;\\">")
-    ; __append(escapeFn( rel.post_date ))
-    ; __append("</span>\\n                    ")
-    ;  } 
-    ; __append("\\n                  </li>\\n                ")
+    ; __append("</a>\\n                  </li>\\n                ")
     ;  }) 
     ; __append("\\n              </ul>\\n            </div>\\n          ")
     ;  } 
@@ -81620,13 +81602,7 @@ var require_templateEngine = __commonJS({
     ; __append(escapeFn( rel.slug ))
     ; __append("\\" style=\\"font-weight: 600;\\">")
     ; __append(escapeFn( rel.title ))
-    ; __append("</a>\\n              ")
-    ;  if (rel.post_date) { 
-    ; __append("\\n                <span style=\\"font-size: 12px; color: #777;\\"> - ")
-    ; __append(escapeFn( rel.post_date ))
-    ; __append("</span>\\n              ")
-    ;  } 
-    ; __append("\\n            </li>\\n          ")
+    ; __append("</a>\\n            </li>\\n          ")
     ;  }) 
     ; __append("\\n        </ul>\\n      </div>\\n    ")
     ;  } 
