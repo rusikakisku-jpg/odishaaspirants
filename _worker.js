@@ -25045,7 +25045,13 @@ var require_env = __commonJS({
       dotenv.config();
     } catch (e) {
     }
-    var EPHEMERAL_SESSION_SECRET = crypto6.randomBytes(32).toString("hex");
+    var ephemeralSessionSecret = "";
+    function getEphemeralSessionSecret() {
+      if (!ephemeralSessionSecret) {
+        ephemeralSessionSecret = crypto6.randomBytes(32).toString("hex");
+      }
+      return ephemeralSessionSecret;
+    }
     function getEnv(key, fallback = "") {
       const cfEnv = globalThis.__CF_ENV__ || {};
       for (const source of [cfEnv, process.env]) {
@@ -25074,7 +25080,7 @@ var require_env = __commonJS({
             const siteUrl = getEnv("PUBLIC_SITE_URL", "https://odishaaspirants.com").replace(/\/+$/, "");
             return crypto6.createHmac("sha256", adminPass).update(`oa-session:${adminId}:${siteUrl}`).digest("hex");
           }
-          return EPHEMERAL_SESSION_SECRET;
+          return getEphemeralSessionSecret();
         },
         get hasSessionSecret() {
           return Boolean(getEnv("SESSION_SECRET", "") || getEnv("ADMIN_PASSWORD", ""));
