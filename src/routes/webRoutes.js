@@ -12,6 +12,41 @@ const {
   getVisibleCategoriesMap
 } = require('../utils/postCategoryManager');
 
+function escapeXml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function safeIsoDate(val, fallbackDate = new Date()) {
+  if (val) {
+    const d = new Date(val);
+    if (!isNaN(d.getTime())) return d.toISOString();
+  }
+  return fallbackDate.toISOString();
+}
+
+function safeUtcDate(val, fallbackDate = new Date()) {
+  if (val) {
+    const d = new Date(val);
+    if (!isNaN(d.getTime())) return d.toUTCString();
+  }
+  return fallbackDate.toUTCString();
+}
+
+function buildPublicHost(req, settings) {
+  const baseDomain = (settings?.site_domain || '').trim();
+  if (baseDomain) {
+    return baseDomain.startsWith('http')
+      ? baseDomain.replace(/\/+$/, '')
+      : 'https://' + baseDomain.replace(/\/+$/, '');
+  }
+  return `${req.protocol}://${req.get('host')}`;
+}
+
 // In-memory cache for global settings & category visibility to prevent repetitive D1 roundtrips
 let cachedSettings = null;
 let cachedVisibleCategories = null;
@@ -131,8 +166,12 @@ router.get('/', async (req, res, next) => {
       fetchCategoryPosts('important', 8, 0)
     ]);
 
+    const host = buildPublicHost(req, res.locals.settings);
     res.render('pages/index', {
       title: `${res.locals.settings?.site_title || 'Odisha Aspirants'} : ${res.locals.settings?.site_tagline || 'Latest Govt Jobs, Admit Card, Results 2026'} | ${res.locals.settings?.header_subtitle || 'WWW.ODISHAASPIRANTS.COM'}`,
+      metaDescription: res.locals.settings?.meta_description || 'Odisha Aspirants (odishaaspirants.com) provides fastest live updates for Government Jobs 2026, Latest Online Forms, Admit Card, Answer Key, Syllabus & Results across OPSC, OSSC, OSSSC, UPSC, SSC, Railways & Banking.',
+      metaKeywords: res.locals.settings?.meta_keywords || 'Odisha Aspirants, odishaaspirants, odishaaspirants.com, Odisha Govt Jobs 2026, Latest Online Form, Admit Card, OPSC, OSSC, OSSSC, Odisha Police, Railway Recruitment',
+      canonicalUrl: `${host}/`,
       marquees,
       badges,
       results,
@@ -159,6 +198,7 @@ router.get('/category/:cat', async (req, res, next) => {
     if (!catInfo || !isCatVisible) {
       return res.status(404).render('pages/error', {
         title: 'Category Not Found',
+        metaRobots: 'noindex, nofollow',
         message: 'The requested category is currently not available.'
       });
     }
@@ -166,7 +206,8 @@ router.get('/category/:cat', async (req, res, next) => {
     // Edge & Browser Caching for Instant Category Navigation
     res.set('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
 
-    const page = parseInt(req.query.page || '1', 10);
+    const rawPage = parseInt(req.query.page || '1', 10);
+    const page = Number.isFinite(rawPage) && rawPage > 0 ? rawPage : 1;
     const limit = 30;
     const offset = (page - 1) * limit;
 
@@ -177,10 +218,16 @@ router.get('/category/:cat', async (req, res, next) => {
     ]);
 
     const totalPages = Math.ceil(totalPosts / limit) || 1;
+    const host = buildPublicHost(req, res.locals.settings);
+    const canonicalUrl = page > 1 ? `${host}/category/${categorySlug}?page=${page}` : `${host}/category/${categorySlug}`;
+    const pageSuffix = page > 1 ? ` (Page ${page})` : '';
 
     res.render('pages/category', {
-      title: `${catInfo.name} - Odisha Aspirants 2026 | WWW.ODISHAASPIRANTS.COM`,
+      title: `${catInfo.name}${pageSuffix} - Odisha Aspirants 2026 | WWW.ODISHAASPIRANTS.COM`,
       metaDescription: `Find latest ${catInfo.name} 2026 notifications, online application forms, official exam dates, eligibility criteria, and results at Odisha Aspirants.`,
+      metaKeywords: `${catInfo.name}, ${catInfo.name} 2026, Odisha ${catInfo.name}, Odisha Aspirants, Odisha Govt Jobs 2026, OPSC, OSSC, OSSSC, SSC, Railway`,
+      metaRobots: page > totalPages ? 'noindex, follow' : undefined,
+      canonicalUrl,
       categorySlug,
       catInfo,
       posts,
@@ -211,6 +258,7 @@ router.get('/post/:slug', async (req, res, next) => {
     if (!post) {
       return res.status(404).render('pages/error', {
         title: 'Post Not Found | Odisha Aspirants',
+        metaRobots: 'noindex, nofollow',
         message: 'The job or result notification you are looking for does not exist or has been removed.'
       });
     }
@@ -222,6 +270,7 @@ router.get('/post/:slug', async (req, res, next) => {
       if (!allowedPreview) {
         return res.status(404).render('pages/error', {
           title: 'Post Not Found | Odisha Aspirants',
+          metaRobots: 'noindex, nofollow',
           message: 'The job or result notification you are looking for does not exist or has been removed.'
         });
       }
@@ -270,17 +319,32 @@ router.get('/post/:slug', async (req, res, next) => {
       res.set('Cache-Control', 'public, max-age=30, s-maxage=60, stale-while-revalidate=120');
     }
 
+    const resolvedCatInfo = CATEGORIES[post.category] || { name: 'Notification', slug: post.category };
+    const host = buildPublicHost(req, res.locals.settings);
+    const cleanPostUrl = `${host}/post/${post.slug}`;
+    const rawMetaDesc = post.short_desc
+      ? post.short_desc.replace(/\s+/g, ' ').trim()
+      : `${post.title}. Check notification details, eligibility criteria, application process, and official links at Odisha Aspirants.`;
+    const postKeywords = [
+      post.title,
+      post.department,
+      resolvedCatInfo.name,
+      'Odisha Aspirants',
+      'Odisha Govt Jobs 2026',
+      'Official Notification'
+    ].filter(Boolean).join(', ');
+
     res.render('pages/detail', {
       title: `${isDraftPreview ? '[PREVIEW] ' : ''}${post.title} - Odisha Aspirants | WWW.ODISHAASPIRANTS.COM`,
-      metaDescription: post.short_desc 
-        ? post.short_desc.replace(/\s+/g, ' ').trim() 
-        : `${post.title}. Check notification details, eligibility criteria, application process, and official links at Odisha Aspirants.`,
+      metaDescription: rawMetaDesc.length > 300 ? `${rawMetaDesc.slice(0, 297)}...` : rawMetaDesc,
+      metaKeywords: postKeywords,
       metaRobots: isDraftPreview ? 'noindex, nofollow' : undefined,
+      canonicalUrl: cleanPostUrl,
       isDraftPreview,
       previewStatus: post.status,
       post,
       author,
-      catInfo: CATEGORIES[post.category] || { name: 'Notification', slug: post.category },
+      catInfo: resolvedCatInfo,
       importantDates,
       applicationFee,
       ageLimit,
@@ -291,7 +355,7 @@ router.get('/post/:slug', async (req, res, next) => {
       recentPosts: recentPosts || [],
       popularPosts: popularPosts || [],
       categoryCounts: categoryCounts || [],
-      fullUrl: `${req.protocol}://${req.get('host')}${req.originalUrl}`
+      fullUrl: cleanPostUrl
     });
   } catch (err) {
     next(err);
@@ -354,51 +418,43 @@ router.get('/tools/image-resizer', (req, res) => {
 router.get('/sitemap.xml', async (req, res) => {
   try {
     const posts = await d1.prepare(
-      "SELECT slug, category, updated_at FROM posts WHERE status = 'active' ORDER BY id DESC LIMIT 5000"
+      "SELECT slug, category, updated_at, created_at FROM posts WHERE status = 'active' ORDER BY id DESC LIMIT 5000"
     ).all();
 
-    const baseDomain = (res.locals.settings?.site_domain || '').trim();
-    const host = baseDomain 
-      ? (baseDomain.startsWith('http') ? baseDomain.replace(/\/$/, '') : 'https://' + baseDomain.replace(/\/$/, '')) 
-      : `${req.protocol}://${req.get('host')}`;
-
+    const host = buildPublicHost(req, res.locals.settings);
     const todayStr = new Date().toISOString().split('T')[0];
     let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
     xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
-    
+
     // Homepage
-    xml += `  <url><loc>${host}/</loc><lastmod>${todayStr}</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>\n`;
+    xml += `  <url><loc>${escapeXml(host)}/</loc><lastmod>${todayStr}</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>\n`;
 
     // Category pages (only active visible categories)
     Object.keys(CATEGORIES).forEach(cat => {
       if (!res.locals.visibleCategories || res.locals.visibleCategories[cat] !== false) {
-        xml += `  <url><loc>${host}/category/${cat}</loc><lastmod>${todayStr}</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>\n`;
+        xml += `  <url><loc>${escapeXml(`${host}/category/${cat}`)}</loc><lastmod>${todayStr}</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>\n`;
       }
     });
 
-    // Candidate Tools (temporarily hidden as requested)
-    // xml += `  <url><loc>${host}/tools/age-calculator</loc><lastmod>${todayStr}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>\n`;
-    // xml += `  <url><loc>${host}/tools/photo-resizer</loc><lastmod>${todayStr}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>\n`;
-    // xml += `  <url><loc>${host}/tools/image-resizer</loc><lastmod>${todayStr}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>\n`;
-
     // Static Informational Pages (Essential for Google E-E-A-T & AdSense)
-    xml += `  <url><loc>${host}/about-us</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n`;
-    xml += `  <url><loc>${host}/faq</loc><lastmod>${todayStr}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>\n`;
-    xml += `  <url><loc>${host}/contact-us</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>\n`;
-    xml += `  <url><loc>${host}/terms-conditions</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>\n`;
-    xml += `  <url><loc>${host}/disclaimer</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>\n`;
-    xml += `  <url><loc>${host}/privacy-policy</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>\n`;
+    xml += `  <url><loc>${escapeXml(`${host}/about-us`)}</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n`;
+    xml += `  <url><loc>${escapeXml(`${host}/faq`)}</loc><lastmod>${todayStr}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>\n`;
+    xml += `  <url><loc>${escapeXml(`${host}/contact-us`)}</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>\n`;
+    xml += `  <url><loc>${escapeXml(`${host}/terms-conditions`)}</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>\n`;
+    xml += `  <url><loc>${escapeXml(`${host}/disclaimer`)}</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>\n`;
+    xml += `  <url><loc>${escapeXml(`${host}/privacy-policy`)}</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>\n`;
 
     // Post detail notifications
     posts.forEach(p => {
-      const lastMod = p.updated_at ? new Date(p.updated_at).toISOString().split('T')[0] : new Date().toISOString().split('T')[0];
-      xml += `  <url><loc>${host}/post/${p.slug}</loc><lastmod>${lastMod}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>\n`;
+      if (!p || !p.slug) return;
+      const lastMod = safeIsoDate(p.updated_at || p.created_at).split('T')[0];
+      xml += `  <url><loc>${escapeXml(`${host}/post/${p.slug}`)}</loc><lastmod>${lastMod}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>\n`;
     });
 
     xml += `</urlset>`;
 
-    res.header('Content-Type', 'application/xml');
-    res.set('Cache-Control', 'public, max-age=3600');
+    res.header('Content-Type', 'application/xml; charset=utf-8');
+    res.set('Cache-Control', 'public, max-age=1800, s-maxage=3600, stale-while-revalidate=7200');
     res.send(xml);
   } catch (err) {
     res.status(500).send('Error generating sitemap');
@@ -412,33 +468,33 @@ router.get('/feed', async (req, res) => {
       "SELECT id, title, slug, short_desc, created_at FROM posts WHERE status = 'active' ORDER BY id DESC LIMIT 50"
     ).all();
 
-    const baseDomain = (res.locals.settings?.site_domain || '').trim();
-    const host = baseDomain 
-      ? (baseDomain.startsWith('http') ? baseDomain.replace(/\/$/, '') : 'https://' + baseDomain.replace(/\/$/, '')) 
-      : `${req.protocol}://${req.get('host')}`;
+    const host = buildPublicHost(req, res.locals.settings);
+    const feedTitle = `${res.locals.settings?.site_title || 'Odisha Aspirants'} Latest Notifications`;
+    const feedDesc = res.locals.settings?.site_tagline || 'Latest Odisha Aspirants Jobs, Online Form, Admit Cards & Results 2026';
 
     let rss = `<?xml version="1.0" encoding="UTF-8"?>\n`;
     rss += `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n`;
-    rss += `  <title>${res.locals.settings?.site_title || 'Odisha Aspirants'} Latest Notifications</title>\n`;
-    rss += `  <link>${host}</link>\n`;
-    rss += `  <description>${res.locals.settings?.site_tagline || 'Latest Odisha Aspirants Jobs, Online Form, Admit Cards & Results 2026'}</description>\n`;
+    rss += `  <title>${escapeXml(feedTitle)}</title>\n`;
+    rss += `  <link>${escapeXml(host)}</link>\n`;
+    rss += `  <description>${escapeXml(feedDesc)}</description>\n`;
     rss += `  <language>en-in</language>\n`;
-    rss += `  <atom:link href="${host}/feed" rel="self" type="application/rss+xml" />\n`;
+    rss += `  <atom:link href="${escapeXml(`${host}/feed`)}" rel="self" type="application/rss+xml" />\n`;
 
     posts.forEach(p => {
+      if (!p || !p.slug) return;
       rss += `  <item>\n`;
-      rss += `    <title><![CDATA[${p.title}]]></title>\n`;
-      rss += `    <link>${host}/post/${p.slug}</link>\n`;
-      rss += `    <description><![CDATA[${p.short_desc || p.title}]]></description>\n`;
-      rss += `    <pubDate>${new Date(p.created_at).toUTCString()}</pubDate>\n`;
-      rss += `    <guid isPermaLink="true">${host}/post/${p.slug}</guid>\n`;
+      rss += `    <title><![CDATA[${String(p.title || '').replace(/\]\]>/g, ']]]]><![CDATA[>')}]]></title>\n`;
+      rss += `    <link>${escapeXml(`${host}/post/${p.slug}`)}</link>\n`;
+      rss += `    <description><![CDATA[${String(p.short_desc || p.title || '').replace(/\]\]>/g, ']]]]><![CDATA[>')}]]></description>\n`;
+      rss += `    <pubDate>${safeUtcDate(p.created_at)}</pubDate>\n`;
+      rss += `    <guid isPermaLink="true">${escapeXml(`${host}/post/${p.slug}`)}</guid>\n`;
       rss += `  </item>\n`;
     });
 
     rss += `</channel>\n</rss>`;
 
-    res.header('Content-Type', 'application/xml');
-    res.set('Cache-Control', 'public, max-age=3600');
+    res.header('Content-Type', 'application/xml; charset=utf-8');
+    res.set('Cache-Control', 'public, max-age=1800, s-maxage=3600, stale-while-revalidate=7200');
     res.send(rss);
   } catch (err) {
     res.status(500).send('Error generating feed');
@@ -447,15 +503,13 @@ router.get('/feed', async (req, res) => {
 
 // SEO: robots.txt
 router.get('/robots.txt', (req, res) => {
-  const baseDomain = (res.locals.settings?.site_domain || '').trim();
-  const host = baseDomain 
-    ? (baseDomain.startsWith('http') ? baseDomain.replace(/\/$/, '') : 'https://' + baseDomain.replace(/\/$/, '')) 
-    : `${req.protocol}://${req.get('host')}`;
+  const host = buildPublicHost(req, res.locals.settings);
 
   res.type('text/plain');
-  res.set('Cache-Control', 'public, max-age=86400');
+  res.set('Cache-Control', 'public, max-age=3600, s-maxage=86400');
   res.send(`User-agent: *
 Allow: /
+Allow: /ads.txt
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /api
@@ -466,9 +520,30 @@ Disallow: /editor-portal
 Disallow: /editor-portal/*
 Disallow: /editor
 Disallow: /author
+Disallow: /_worker.js
 
 Sitemap: ${host}/sitemap.xml
 `);
+});
+
+// Google AdSense: Dynamic ads.txt
+router.get('/ads.txt', (req, res) => {
+  const cfEnv = globalThis.__CF_ENV__ || {};
+  const rawPub =
+    (res.locals.settings && res.locals.settings.adsense_client_id) ||
+    cfEnv.ADSENSE_PUBLISHER_ID ||
+    process.env.ADSENSE_PUBLISHER_ID ||
+    '';
+  const pubMatch = String(rawPub).match(/(?:ca-)?(pub-\d{10,20})/i);
+  if (!pubMatch) {
+    res.type('text/plain');
+    res.set('Cache-Control', 'public, max-age=300, s-maxage=300');
+    return res.status(404).send('# ads.txt not configured yet. Add Google AdSense Publisher ID in Admin Settings.\n');
+  }
+  const pubId = pubMatch[1].toLowerCase();
+  res.type('text/plain');
+  res.set('Cache-Control', 'public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400');
+  res.send(`google.com, ${pubId}, DIRECT, f08c47fec0942fa0\n`);
 });
 
 // Editorial Board & Authors Directory (Hidden from public view as requested)
@@ -484,10 +559,13 @@ router.get(['/author/login', '/authors/login', '/editor/login'], (req, res) => {
 router.get('/about-us', async (req, res, next) => {
   try {
     res.set('Cache-Control', 'public, max-age=300, s-maxage=600, stale-while-revalidate=1800');
+    const host = buildPublicHost(req, res.locals.settings);
     const teamMembers = await d1.prepare('SELECT * FROM authors WHERE is_active = 1 ORDER BY id ASC LIMIT 10').all();
     res.render('pages/about', {
       title: 'About Us, Mission & Editorial Standards - Odisha Aspirants | Trusted Sarkari Portal',
       metaDescription: 'Learn about Odisha Aspirants, our verified editorial research team, fact-checking policies, and mission to deliver authentic government job alerts.',
+      metaKeywords: 'About Odisha Aspirants, Editorial Standards, Government Job Alerts Team, odishaaspirants.com',
+      canonicalUrl: `${host}/about-us`,
       teamMembers
     });
   } catch (err) {
@@ -499,9 +577,12 @@ router.get('/about', (req, res) => res.redirect(301, '/about-us'));
 // Dedicated FAQ Page
 router.get('/faq', (req, res) => {
   res.set('Cache-Control', 'public, max-age=300, s-maxage=600, stale-while-revalidate=1800');
+  const host = buildPublicHost(req, res.locals.settings);
   res.render('pages/faq', {
     title: 'Frequently Asked Questions (FAQ) - Odisha Aspirants | Candidate Helpdesk',
-    metaDescription: 'Find clear answers to frequently asked questions about Government Jobs 2026 notifications, online application process, admit cards, exam results, and verification at Odisha Aspirants.'
+    metaDescription: 'Find clear answers to frequently asked questions about Government Jobs 2026 notifications, online application process, admit cards, exam results, and verification at Odisha Aspirants.',
+    metaKeywords: 'Odisha Aspirants FAQ, Govt Job Application Help, Admit Card FAQ, Exam Result Verification',
+    canonicalUrl: `${host}/faq`
   });
 });
 router.get('/faqs', (req, res) => res.redirect(301, '/faq'));
@@ -509,10 +590,13 @@ router.get('/faqs', (req, res) => res.redirect(301, '/faq'));
 // Dedicated Contact Page
 router.get('/contact-us', (req, res) => {
   res.set('Cache-Control', 'public, max-age=300, s-maxage=600, stale-while-revalidate=1800');
+  const host = buildPublicHost(req, res.locals.settings);
   res.render('pages/contact', {
     title: 'Contact Us & Candidate Helpdesk - Odisha Aspirants',
     pageTitle: 'Contact Us',
-    metaDescription: 'Contact Odisha Aspirants candidate support and helpdesk for queries, corrections, feedback, and official communication.'
+    metaDescription: 'Contact Odisha Aspirants candidate support and helpdesk for queries, corrections, feedback, and official communication.',
+    metaKeywords: 'Contact Odisha Aspirants, Candidate Helpdesk, Report Correction, odishaaspirants.com',
+    canonicalUrl: `${host}/contact-us`
   });
 });
 router.get('/contact', (req, res) => res.redirect(301, '/contact-us'));
@@ -520,18 +604,24 @@ router.get('/contact', (req, res) => res.redirect(301, '/contact-us'));
 // Dedicated Privacy Policy Page
 router.get('/privacy-policy', (req, res) => {
   res.set('Cache-Control', 'public, max-age=300, s-maxage=600, stale-while-revalidate=1800');
+  const host = buildPublicHost(req, res.locals.settings);
   res.render('pages/privacy-policy', {
     title: 'Privacy Policy - Odisha Aspirants | Candidate Data Protection',
-    metaDescription: 'Official Privacy Policy of Odisha Aspirants explaining data collection, cookies, Google AdSense compliance, and candidate privacy.'
+    metaDescription: 'Official Privacy Policy of Odisha Aspirants explaining data collection, cookies, Google AdSense compliance, and candidate privacy.',
+    metaKeywords: 'Privacy Policy, Odisha Aspirants Privacy, Cookie Policy, AdSense Compliance',
+    canonicalUrl: `${host}/privacy-policy`
   });
 });
 
 // Dedicated Terms & Conditions Page
 router.get('/terms-conditions', (req, res) => {
   res.set('Cache-Control', 'public, max-age=300, s-maxage=600, stale-while-revalidate=1800');
+  const host = buildPublicHost(req, res.locals.settings);
   res.render('pages/terms', {
     title: 'Terms and Conditions of Use - Odisha Aspirants',
-    metaDescription: 'Review the official Terms and Conditions governing the use of Odisha Aspirants public educational information portal and services.'
+    metaDescription: 'Review the official Terms and Conditions governing the use of Odisha Aspirants public educational information portal and services.',
+    metaKeywords: 'Terms and Conditions, Terms of Use, Odisha Aspirants Legal Notice',
+    canonicalUrl: `${host}/terms-conditions`
   });
 });
 router.get('/terms', (req, res) => res.redirect(301, '/terms-conditions'));
@@ -539,9 +629,12 @@ router.get('/terms', (req, res) => res.redirect(301, '/terms-conditions'));
 // Dedicated Disclaimer Policy Page
 router.get('/disclaimer', (req, res) => {
   res.set('Cache-Control', 'public, max-age=300, s-maxage=600, stale-while-revalidate=1800');
+  const host = buildPublicHost(req, res.locals.settings);
   res.render('pages/disclaimer', {
     title: 'Disclaimer Policy - Odisha Aspirants Official Recruitment Notice',
-    metaDescription: 'Official Disclaimer Policy of Odisha Aspirants regarding government exam updates, third-party official links, and candidate advisory.'
+    metaDescription: 'Official Disclaimer Policy of Odisha Aspirants regarding government exam updates, third-party official links, and candidate advisory.',
+    metaKeywords: 'Disclaimer, Odisha Aspirants Official Notice, Govt Exam Verification Advisory',
+    canonicalUrl: `${host}/disclaimer`
   });
 });
 

@@ -29429,6 +29429,30 @@ var require_webRoutes = __commonJS({
       fetchAllCategoryCounts,
       getVisibleCategoriesMap
     } = require_postCategoryManager();
+    function escapeXml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+    }
+    function safeIsoDate(val2, fallbackDate = /* @__PURE__ */ new Date()) {
+      if (val2) {
+        const d = new Date(val2);
+        if (!isNaN(d.getTime())) return d.toISOString();
+      }
+      return fallbackDate.toISOString();
+    }
+    function safeUtcDate(val2, fallbackDate = /* @__PURE__ */ new Date()) {
+      if (val2) {
+        const d = new Date(val2);
+        if (!isNaN(d.getTime())) return d.toUTCString();
+      }
+      return fallbackDate.toUTCString();
+    }
+    function buildPublicHost(req, settings) {
+      const baseDomain = (settings?.site_domain || "").trim();
+      if (baseDomain) {
+        return baseDomain.startsWith("http") ? baseDomain.replace(/\/+$/, "") : "https://" + baseDomain.replace(/\/+$/, "");
+      }
+      return `${req.protocol}://${req.get("host")}`;
+    }
     var cachedSettings = null;
     var cachedVisibleCategories = null;
     var settingsCacheTime = 0;
@@ -29539,8 +29563,12 @@ var require_webRoutes = __commonJS({
           fetchCategoryPosts("certificate-verification", 8, 0),
           fetchCategoryPosts("important", 8, 0)
         ]);
+        const host = buildPublicHost(req, res.locals.settings);
         res.render("pages/index", {
           title: `${res.locals.settings?.site_title || "Odisha Aspirants"} : ${res.locals.settings?.site_tagline || "Latest Govt Jobs, Admit Card, Results 2026"} | ${res.locals.settings?.header_subtitle || "WWW.ODISHAASPIRANTS.COM"}`,
+          metaDescription: res.locals.settings?.meta_description || "Odisha Aspirants (odishaaspirants.com) provides fastest live updates for Government Jobs 2026, Latest Online Forms, Admit Card, Answer Key, Syllabus & Results across OPSC, OSSC, OSSSC, UPSC, SSC, Railways & Banking.",
+          metaKeywords: res.locals.settings?.meta_keywords || "Odisha Aspirants, odishaaspirants, odishaaspirants.com, Odisha Govt Jobs 2026, Latest Online Form, Admit Card, OPSC, OSSC, OSSSC, Odisha Police, Railway Recruitment",
+          canonicalUrl: `${host}/`,
           marquees,
           badges,
           results,
@@ -29564,11 +29592,13 @@ var require_webRoutes = __commonJS({
         if (!catInfo || !isCatVisible) {
           return res.status(404).render("pages/error", {
             title: "Category Not Found",
+            metaRobots: "noindex, nofollow",
             message: "The requested category is currently not available."
           });
         }
         res.set("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=600");
-        const page = parseInt(req.query.page || "1", 10);
+        const rawPage = parseInt(req.query.page || "1", 10);
+        const page = Number.isFinite(rawPage) && rawPage > 0 ? rawPage : 1;
         const limit = 30;
         const offset = (page - 1) * limit;
         const [totalPosts, posts] = await Promise.all([
@@ -29576,9 +29606,15 @@ var require_webRoutes = __commonJS({
           fetchCategoryPosts(categorySlug, limit, offset)
         ]);
         const totalPages = Math.ceil(totalPosts / limit) || 1;
+        const host = buildPublicHost(req, res.locals.settings);
+        const canonicalUrl = page > 1 ? `${host}/category/${categorySlug}?page=${page}` : `${host}/category/${categorySlug}`;
+        const pageSuffix = page > 1 ? ` (Page ${page})` : "";
         res.render("pages/category", {
-          title: `${catInfo.name} - Odisha Aspirants 2026 | WWW.ODISHAASPIRANTS.COM`,
+          title: `${catInfo.name}${pageSuffix} - Odisha Aspirants 2026 | WWW.ODISHAASPIRANTS.COM`,
           metaDescription: `Find latest ${catInfo.name} 2026 notifications, online application forms, official exam dates, eligibility criteria, and results at Odisha Aspirants.`,
+          metaKeywords: `${catInfo.name}, ${catInfo.name} 2026, Odisha ${catInfo.name}, Odisha Aspirants, Odisha Govt Jobs 2026, OPSC, OSSC, OSSSC, SSC, Railway`,
+          metaRobots: page > totalPages ? "noindex, follow" : void 0,
+          canonicalUrl,
           categorySlug,
           catInfo,
           posts,
@@ -29604,6 +29640,7 @@ var require_webRoutes = __commonJS({
         if (!post) {
           return res.status(404).render("pages/error", {
             title: "Post Not Found | Odisha Aspirants",
+            metaRobots: "noindex, nofollow",
             message: "The job or result notification you are looking for does not exist or has been removed."
           });
         }
@@ -29614,6 +29651,7 @@ var require_webRoutes = __commonJS({
           if (!allowedPreview) {
             return res.status(404).render("pages/error", {
               title: "Post Not Found | Odisha Aspirants",
+              metaRobots: "noindex, nofollow",
               message: "The job or result notification you are looking for does not exist or has been removed."
             });
           }
@@ -29655,15 +29693,29 @@ var require_webRoutes = __commonJS({
         if (!isDraftPreview) {
           res.set("Cache-Control", "public, max-age=30, s-maxage=60, stale-while-revalidate=120");
         }
+        const resolvedCatInfo = CATEGORIES[post.category] || { name: "Notification", slug: post.category };
+        const host = buildPublicHost(req, res.locals.settings);
+        const cleanPostUrl = `${host}/post/${post.slug}`;
+        const rawMetaDesc = post.short_desc ? post.short_desc.replace(/\s+/g, " ").trim() : `${post.title}. Check notification details, eligibility criteria, application process, and official links at Odisha Aspirants.`;
+        const postKeywords = [
+          post.title,
+          post.department,
+          resolvedCatInfo.name,
+          "Odisha Aspirants",
+          "Odisha Govt Jobs 2026",
+          "Official Notification"
+        ].filter(Boolean).join(", ");
         res.render("pages/detail", {
           title: `${isDraftPreview ? "[PREVIEW] " : ""}${post.title} - Odisha Aspirants | WWW.ODISHAASPIRANTS.COM`,
-          metaDescription: post.short_desc ? post.short_desc.replace(/\s+/g, " ").trim() : `${post.title}. Check notification details, eligibility criteria, application process, and official links at Odisha Aspirants.`,
+          metaDescription: rawMetaDesc.length > 300 ? `${rawMetaDesc.slice(0, 297)}...` : rawMetaDesc,
+          metaKeywords: postKeywords,
           metaRobots: isDraftPreview ? "noindex, nofollow" : void 0,
+          canonicalUrl: cleanPostUrl,
           isDraftPreview,
           previewStatus: post.status,
           post,
           author,
-          catInfo: CATEGORIES[post.category] || { name: "Notification", slug: post.category },
+          catInfo: resolvedCatInfo,
           importantDates,
           applicationFee,
           ageLimit,
@@ -29674,7 +29726,7 @@ var require_webRoutes = __commonJS({
           recentPosts: recentPosts || [],
           popularPosts: popularPosts || [],
           categoryCounts: categoryCounts || [],
-          fullUrl: `${req.protocol}://${req.get("host")}${req.originalUrl}`
+          fullUrl: cleanPostUrl
         });
       } catch (err) {
         next(err);
@@ -29725,43 +29777,43 @@ var require_webRoutes = __commonJS({
     router.get("/sitemap.xml", async (req, res) => {
       try {
         const posts = await d1.prepare(
-          "SELECT slug, category, updated_at FROM posts WHERE status = 'active' ORDER BY id DESC LIMIT 5000"
+          "SELECT slug, category, updated_at, created_at FROM posts WHERE status = 'active' ORDER BY id DESC LIMIT 5000"
         ).all();
-        const baseDomain = (res.locals.settings?.site_domain || "").trim();
-        const host = baseDomain ? baseDomain.startsWith("http") ? baseDomain.replace(/\/$/, "") : "https://" + baseDomain.replace(/\/$/, "") : `${req.protocol}://${req.get("host")}`;
+        const host = buildPublicHost(req, res.locals.settings);
         const todayStr = (/* @__PURE__ */ new Date()).toISOString().split("T")[0];
         let xml = `<?xml version="1.0" encoding="UTF-8"?>
 `;
         xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 `;
-        xml += `  <url><loc>${host}/</loc><lastmod>${todayStr}</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
+        xml += `  <url><loc>${escapeXml(host)}/</loc><lastmod>${todayStr}</lastmod><changefreq>always</changefreq><priority>1.0</priority></url>
 `;
         Object.keys(CATEGORIES).forEach((cat) => {
           if (!res.locals.visibleCategories || res.locals.visibleCategories[cat] !== false) {
-            xml += `  <url><loc>${host}/category/${cat}</loc><lastmod>${todayStr}</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>
+            xml += `  <url><loc>${escapeXml(`${host}/category/${cat}`)}</loc><lastmod>${todayStr}</lastmod><changefreq>hourly</changefreq><priority>0.9</priority></url>
 `;
           }
         });
-        xml += `  <url><loc>${host}/about-us</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+        xml += `  <url><loc>${escapeXml(`${host}/about-us`)}</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 `;
-        xml += `  <url><loc>${host}/faq</loc><lastmod>${todayStr}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+        xml += `  <url><loc>${escapeXml(`${host}/faq`)}</loc><lastmod>${todayStr}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
 `;
-        xml += `  <url><loc>${host}/contact-us</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+        xml += `  <url><loc>${escapeXml(`${host}/contact-us`)}</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
 `;
-        xml += `  <url><loc>${host}/terms-conditions</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+        xml += `  <url><loc>${escapeXml(`${host}/terms-conditions`)}</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 `;
-        xml += `  <url><loc>${host}/disclaimer</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+        xml += `  <url><loc>${escapeXml(`${host}/disclaimer`)}</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 `;
-        xml += `  <url><loc>${host}/privacy-policy</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+        xml += `  <url><loc>${escapeXml(`${host}/privacy-policy`)}</loc><lastmod>${todayStr}</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 `;
         posts.forEach((p) => {
-          const lastMod = p.updated_at ? new Date(p.updated_at).toISOString().split("T")[0] : (/* @__PURE__ */ new Date()).toISOString().split("T")[0];
-          xml += `  <url><loc>${host}/post/${p.slug}</loc><lastmod>${lastMod}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+          if (!p || !p.slug) return;
+          const lastMod = safeIsoDate(p.updated_at || p.created_at).split("T")[0];
+          xml += `  <url><loc>${escapeXml(`${host}/post/${p.slug}`)}</loc><lastmod>${lastMod}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
 `;
         });
         xml += `</urlset>`;
-        res.header("Content-Type", "application/xml");
-        res.set("Cache-Control", "public, max-age=3600");
+        res.header("Content-Type", "application/xml; charset=utf-8");
+        res.set("Cache-Control", "public, max-age=1800, s-maxage=3600, stale-while-revalidate=7200");
         res.send(xml);
       } catch (err) {
         res.status(500).send("Error generating sitemap");
@@ -29772,55 +29824,57 @@ var require_webRoutes = __commonJS({
         const posts = await d1.prepare(
           "SELECT id, title, slug, short_desc, created_at FROM posts WHERE status = 'active' ORDER BY id DESC LIMIT 50"
         ).all();
-        const baseDomain = (res.locals.settings?.site_domain || "").trim();
-        const host = baseDomain ? baseDomain.startsWith("http") ? baseDomain.replace(/\/$/, "") : "https://" + baseDomain.replace(/\/$/, "") : `${req.protocol}://${req.get("host")}`;
+        const host = buildPublicHost(req, res.locals.settings);
+        const feedTitle = `${res.locals.settings?.site_title || "Odisha Aspirants"} Latest Notifications`;
+        const feedDesc = res.locals.settings?.site_tagline || "Latest Odisha Aspirants Jobs, Online Form, Admit Cards & Results 2026";
         let rss = `<?xml version="1.0" encoding="UTF-8"?>
 `;
         rss += `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
 `;
-        rss += `  <title>${res.locals.settings?.site_title || "Odisha Aspirants"} Latest Notifications</title>
+        rss += `  <title>${escapeXml(feedTitle)}</title>
 `;
-        rss += `  <link>${host}</link>
+        rss += `  <link>${escapeXml(host)}</link>
 `;
-        rss += `  <description>${res.locals.settings?.site_tagline || "Latest Odisha Aspirants Jobs, Online Form, Admit Cards & Results 2026"}</description>
+        rss += `  <description>${escapeXml(feedDesc)}</description>
 `;
         rss += `  <language>en-in</language>
 `;
-        rss += `  <atom:link href="${host}/feed" rel="self" type="application/rss+xml" />
+        rss += `  <atom:link href="${escapeXml(`${host}/feed`)}" rel="self" type="application/rss+xml" />
 `;
         posts.forEach((p) => {
+          if (!p || !p.slug) return;
           rss += `  <item>
 `;
-          rss += `    <title><![CDATA[${p.title}]]></title>
+          rss += `    <title><![CDATA[${String(p.title || "").replace(/\]\]>/g, "]]]]><![CDATA[>")}]]></title>
 `;
-          rss += `    <link>${host}/post/${p.slug}</link>
+          rss += `    <link>${escapeXml(`${host}/post/${p.slug}`)}</link>
 `;
-          rss += `    <description><![CDATA[${p.short_desc || p.title}]]></description>
+          rss += `    <description><![CDATA[${String(p.short_desc || p.title || "").replace(/\]\]>/g, "]]]]><![CDATA[>")}]]></description>
 `;
-          rss += `    <pubDate>${new Date(p.created_at).toUTCString()}</pubDate>
+          rss += `    <pubDate>${safeUtcDate(p.created_at)}</pubDate>
 `;
-          rss += `    <guid isPermaLink="true">${host}/post/${p.slug}</guid>
+          rss += `    <guid isPermaLink="true">${escapeXml(`${host}/post/${p.slug}`)}</guid>
 `;
           rss += `  </item>
 `;
         });
         rss += `</channel>
 </rss>`;
-        res.header("Content-Type", "application/xml");
-        res.set("Cache-Control", "public, max-age=3600");
+        res.header("Content-Type", "application/xml; charset=utf-8");
+        res.set("Cache-Control", "public, max-age=1800, s-maxage=3600, stale-while-revalidate=7200");
         res.send(rss);
       } catch (err) {
         res.status(500).send("Error generating feed");
       }
     });
     router.get("/robots.txt", (req, res) => {
-      const baseDomain = (res.locals.settings?.site_domain || "").trim();
-      const host = baseDomain ? baseDomain.startsWith("http") ? baseDomain.replace(/\/$/, "") : "https://" + baseDomain.replace(/\/$/, "") : `${req.protocol}://${req.get("host")}`;
+      const host = buildPublicHost(req, res.locals.settings);
       res.type("text/plain");
-      res.set("Cache-Control", "public, max-age=86400");
+      res.set("Cache-Control", "public, max-age=3600, s-maxage=86400");
       res.send(`User-agent: *
 Allow: /
+Allow: /ads.txt
 Disallow: /admin
 Disallow: /admin/*
 Disallow: /api
@@ -29831,8 +29885,24 @@ Disallow: /editor-portal
 Disallow: /editor-portal/*
 Disallow: /editor
 Disallow: /author
+Disallow: /_worker.js
 
 Sitemap: ${host}/sitemap.xml
+`);
+    });
+    router.get("/ads.txt", (req, res) => {
+      const cfEnv = globalThis.__CF_ENV__ || {};
+      const rawPub = res.locals.settings && res.locals.settings.adsense_client_id || cfEnv.ADSENSE_PUBLISHER_ID || process.env.ADSENSE_PUBLISHER_ID || "";
+      const pubMatch = String(rawPub).match(/(?:ca-)?(pub-\d{10,20})/i);
+      if (!pubMatch) {
+        res.type("text/plain");
+        res.set("Cache-Control", "public, max-age=300, s-maxage=300");
+        return res.status(404).send("# ads.txt not configured yet. Add Google AdSense Publisher ID in Admin Settings.\n");
+      }
+      const pubId = pubMatch[1].toLowerCase();
+      res.type("text/plain");
+      res.set("Cache-Control", "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400");
+      res.send(`google.com, ${pubId}, DIRECT, f08c47fec0942fa0
 `);
     });
     router.get(["/authors", "/editorial-team", "/author/:slug"], (req, res) => {
@@ -29844,10 +29914,13 @@ Sitemap: ${host}/sitemap.xml
     router.get("/about-us", async (req, res, next) => {
       try {
         res.set("Cache-Control", "public, max-age=300, s-maxage=600, stale-while-revalidate=1800");
+        const host = buildPublicHost(req, res.locals.settings);
         const teamMembers = await d1.prepare("SELECT * FROM authors WHERE is_active = 1 ORDER BY id ASC LIMIT 10").all();
         res.render("pages/about", {
           title: "About Us, Mission & Editorial Standards - Odisha Aspirants | Trusted Sarkari Portal",
           metaDescription: "Learn about Odisha Aspirants, our verified editorial research team, fact-checking policies, and mission to deliver authentic government job alerts.",
+          metaKeywords: "About Odisha Aspirants, Editorial Standards, Government Job Alerts Team, odishaaspirants.com",
+          canonicalUrl: `${host}/about-us`,
           teamMembers
         });
       } catch (err) {
@@ -29857,41 +29930,56 @@ Sitemap: ${host}/sitemap.xml
     router.get("/about", (req, res) => res.redirect(301, "/about-us"));
     router.get("/faq", (req, res) => {
       res.set("Cache-Control", "public, max-age=300, s-maxage=600, stale-while-revalidate=1800");
+      const host = buildPublicHost(req, res.locals.settings);
       res.render("pages/faq", {
         title: "Frequently Asked Questions (FAQ) - Odisha Aspirants | Candidate Helpdesk",
-        metaDescription: "Find clear answers to frequently asked questions about Government Jobs 2026 notifications, online application process, admit cards, exam results, and verification at Odisha Aspirants."
+        metaDescription: "Find clear answers to frequently asked questions about Government Jobs 2026 notifications, online application process, admit cards, exam results, and verification at Odisha Aspirants.",
+        metaKeywords: "Odisha Aspirants FAQ, Govt Job Application Help, Admit Card FAQ, Exam Result Verification",
+        canonicalUrl: `${host}/faq`
       });
     });
     router.get("/faqs", (req, res) => res.redirect(301, "/faq"));
     router.get("/contact-us", (req, res) => {
       res.set("Cache-Control", "public, max-age=300, s-maxage=600, stale-while-revalidate=1800");
+      const host = buildPublicHost(req, res.locals.settings);
       res.render("pages/contact", {
         title: "Contact Us & Candidate Helpdesk - Odisha Aspirants",
         pageTitle: "Contact Us",
-        metaDescription: "Contact Odisha Aspirants candidate support and helpdesk for queries, corrections, feedback, and official communication."
+        metaDescription: "Contact Odisha Aspirants candidate support and helpdesk for queries, corrections, feedback, and official communication.",
+        metaKeywords: "Contact Odisha Aspirants, Candidate Helpdesk, Report Correction, odishaaspirants.com",
+        canonicalUrl: `${host}/contact-us`
       });
     });
     router.get("/contact", (req, res) => res.redirect(301, "/contact-us"));
     router.get("/privacy-policy", (req, res) => {
       res.set("Cache-Control", "public, max-age=300, s-maxage=600, stale-while-revalidate=1800");
+      const host = buildPublicHost(req, res.locals.settings);
       res.render("pages/privacy-policy", {
         title: "Privacy Policy - Odisha Aspirants | Candidate Data Protection",
-        metaDescription: "Official Privacy Policy of Odisha Aspirants explaining data collection, cookies, Google AdSense compliance, and candidate privacy."
+        metaDescription: "Official Privacy Policy of Odisha Aspirants explaining data collection, cookies, Google AdSense compliance, and candidate privacy.",
+        metaKeywords: "Privacy Policy, Odisha Aspirants Privacy, Cookie Policy, AdSense Compliance",
+        canonicalUrl: `${host}/privacy-policy`
       });
     });
     router.get("/terms-conditions", (req, res) => {
       res.set("Cache-Control", "public, max-age=300, s-maxage=600, stale-while-revalidate=1800");
+      const host = buildPublicHost(req, res.locals.settings);
       res.render("pages/terms", {
         title: "Terms and Conditions of Use - Odisha Aspirants",
-        metaDescription: "Review the official Terms and Conditions governing the use of Odisha Aspirants public educational information portal and services."
+        metaDescription: "Review the official Terms and Conditions governing the use of Odisha Aspirants public educational information portal and services.",
+        metaKeywords: "Terms and Conditions, Terms of Use, Odisha Aspirants Legal Notice",
+        canonicalUrl: `${host}/terms-conditions`
       });
     });
     router.get("/terms", (req, res) => res.redirect(301, "/terms-conditions"));
     router.get("/disclaimer", (req, res) => {
       res.set("Cache-Control", "public, max-age=300, s-maxage=600, stale-while-revalidate=1800");
+      const host = buildPublicHost(req, res.locals.settings);
       res.render("pages/disclaimer", {
         title: "Disclaimer Policy - Odisha Aspirants Official Recruitment Notice",
-        metaDescription: "Official Disclaimer Policy of Odisha Aspirants regarding government exam updates, third-party official links, and candidate advisory."
+        metaDescription: "Official Disclaimer Policy of Odisha Aspirants regarding government exam updates, third-party official links, and candidate advisory.",
+        metaKeywords: "Disclaimer, Odisha Aspirants Official Notice, Govt Exam Verification Advisory",
+        canonicalUrl: `${host}/disclaimer`
       });
     });
     module.exports = router;
@@ -76586,6 +76674,11 @@ var require_adminRoutes = __commonJS({
           const gaMatch = gaTrim.match(/\b(G|GT|UA|AW)-[A-Z0-9-]+\b/i);
           rawSettings.google_analytics_id = gaMatch ? gaMatch[0].toUpperCase() : gaTrim.replace(/[<>"'\s]/g, "");
         }
+        if (typeof rawSettings.adsense_client_id === "string") {
+          const adsTrim = rawSettings.adsense_client_id.trim();
+          const pubMatch = adsTrim.match(/(?:ca-)?(pub-\d{10,20})/i);
+          rawSettings.adsense_client_id = pubMatch ? `ca-${pubMatch[1].toLowerCase()}` : adsTrim.replace(/[<>"'\s]/g, "");
+        }
         if (typeof rawSettings.contact_email === "string" && !rawSettings.contact_email.trim()) {
           rawSettings.contact_email = "contact@odishaaspirants.com";
         }
@@ -79506,7 +79599,7 @@ var require_templateEngine = __commonJS({
     ; __append(escapeFn( settings.notice_banner_url || '' ))
     ; __append("\\" \\n            placeholder=\\"e.g. /post/ssc-cgl-2026-online-form\\"\\n          >\\n          <small class=\\"field-hint\\">Clicking the alert banner directs users here.</small>\\n        </div>\\n      </div>\\n    </div>\\n\\n\\n    <!-- 6. Google AdSense & Monetization -->\\n    <div id=\\"section-adsense\\" class=\\"settings-group-card\\">\\n      <div class=\\"settings-group-header\\">\\n        <span class=\\"settings-group-icon\\">\u{1F4B0}</span>\\n        <div>\\n          <h3 class=\\"settings-group-title\\">6. Google AdSense &amp; Monetization</h3>\\n          <p class=\\"settings-group-desc\\">Manage publisher client IDs and custom advertisement code slots.</p>\\n        </div>\\n      </div>\\n\\n      <div class=\\"form-row\\">\\n        <div class=\\"form-group\\">\\n          <label for=\\"adsense_client_id\\">Google AdSense Publisher ID</label>\\n          <input \\n            type=\\"text\\" \\n            id=\\"adsense_client_id\\" \\n            name=\\"adsense_client_id\\" \\n            class=\\"form-control\\" \\n            value=\\"")
     ; __append(escapeFn( settings.adsense_client_id || '' ))
-    ; __append("\\" \\n            placeholder=\\"e.g. ca-pub-XXXXXXXXXXXXXXXX\\"\\n          >\\n          <small class=\\"field-hint\\">Automatically injects the official AdSense script tag in the page head.</small>\\n        </div>\\n\\n        <div class=\\"form-group\\" style=\\"max-width: 220px;\\">\\n          <label for=\\"ads_active\\">Site-Wide Ads Status</label>\\n          <select id=\\"ads_active\\" name=\\"ads_active\\" class=\\"form-control\\">\\n            <option value=\\"1\\" ")
+    ; __append("\\" \\n            placeholder=\\"e.g. ca-pub-XXXXXXXXXXXXXXXX\\"\\n          >\\n          <small class=\\"field-hint\\">Automatically injects the official AdSense meta/script tag in the page head and enables <code>/ads.txt</code>.</small>\\n        </div>\\n\\n        <div class=\\"form-group\\" style=\\"max-width: 220px;\\">\\n          <label for=\\"ads_active\\">Site-Wide Ads Status</label>\\n          <select id=\\"ads_active\\" name=\\"ads_active\\" class=\\"form-control\\">\\n            <option value=\\"1\\" ")
     ; __append(escapeFn( (settings.ads_active !== '0') ? 'selected' : '' ))
     ; __append(">Active (Show Ads)</option>\\n            <option value=\\"0\\" ")
     ; __append(escapeFn( (settings.ads_active === '0') ? 'selected' : '' ))
@@ -79671,7 +79764,7 @@ var require_templateEngine = __commonJS({
     ; __append(escapeFn( settings.notice_banner_url || '' ))
     ; __append("\\" \\n            placeholder=\\"e.g. /post/ssc-cgl-2026-online-form\\"\\n          >\\n          <small class=\\"field-hint\\">Clicking the alert banner directs users here.</small>\\n        </div>\\n      </div>\\n    </div>\\n\\n\\n    <!-- 6. Google AdSense & Monetization -->\\n    <div id=\\"section-adsense\\" class=\\"settings-group-card\\">\\n      <div class=\\"settings-group-header\\">\\n        <span class=\\"settings-group-icon\\">\u{1F4B0}</span>\\n        <div>\\n          <h3 class=\\"settings-group-title\\">6. Google AdSense &amp; Monetization</h3>\\n          <p class=\\"settings-group-desc\\">Manage publisher client IDs and custom advertisement code slots.</p>\\n        </div>\\n      </div>\\n\\n      <div class=\\"form-row\\">\\n        <div class=\\"form-group\\">\\n          <label for=\\"adsense_client_id\\">Google AdSense Publisher ID</label>\\n          <input \\n            type=\\"text\\" \\n            id=\\"adsense_client_id\\" \\n            name=\\"adsense_client_id\\" \\n            class=\\"form-control\\" \\n            value=\\"")
     ; __append(escapeFn( settings.adsense_client_id || '' ))
-    ; __append("\\" \\n            placeholder=\\"e.g. ca-pub-XXXXXXXXXXXXXXXX\\"\\n          >\\n          <small class=\\"field-hint\\">Automatically injects the official AdSense script tag in the page head.</small>\\n        </div>\\n\\n        <div class=\\"form-group\\" style=\\"max-width: 220px;\\">\\n          <label for=\\"ads_active\\">Site-Wide Ads Status</label>\\n          <select id=\\"ads_active\\" name=\\"ads_active\\" class=\\"form-control\\">\\n            <option value=\\"1\\" ")
+    ; __append("\\" \\n            placeholder=\\"e.g. ca-pub-XXXXXXXXXXXXXXXX\\"\\n          >\\n          <small class=\\"field-hint\\">Automatically injects the official AdSense meta/script tag in the page head and enables <code>/ads.txt</code>.</small>\\n        </div>\\n\\n        <div class=\\"form-group\\" style=\\"max-width: 220px;\\">\\n          <label for=\\"ads_active\\">Site-Wide Ads Status</label>\\n          <select id=\\"ads_active\\" name=\\"ads_active\\" class=\\"form-control\\">\\n            <option value=\\"1\\" ")
     ; __append(escapeFn( (settings.ads_active !== '0') ? 'selected' : '' ))
     ; __append(">Active (Show Ads)</option>\\n            <option value=\\"0\\" ")
     ; __append(escapeFn( (settings.ads_active === '0') ? 'selected' : '' ))
@@ -81215,53 +81308,113 @@ var require_templateEngine = __commonJS({
     ; __append( include('../partials/header') )
     ; __append("\\n")
     ; __append( include('../partials/subheader') )
-    ; __append("\\n\\n<!-- Schema.org JSON-LD Structured Data for Google Job Indexing -->\\n<script type=\\"application/ld+json\\">\\n{\\n  \\"@context\\": \\"https://schema.org\\",\\n  \\"@type\\": \\"JobPosting\\",\\n  \\"title\\": \\"")
-    ; __append(escapeFn( post.title.replace(/"/g, '\\\\"') ))
-    ; __append("\\",\\n  \\"description\\": \\"")
-    ; __append(escapeFn( (post.short_desc || post.title).replace(/"/g, '\\\\"') ))
-    ; __append("\\",\\n  \\"datePosted\\": \\"")
-    ; __append(escapeFn( post.created_at ? new Date(post.created_at).toISOString() : new Date().toISOString() ))
-    ; __append("\\",\\n  ")
-    ;  
-    let validDate = new Date(new Date().getFullYear() + 1, 11, 31, 23, 59, 59).toISOString();
-    if (post.last_date) {
-      try {
-        const parsed = new Date(post.last_date);
-        if (!isNaN(parsed.getTime())) {
-          validDate = parsed.toISOString();
-        }
-      } catch(e) {}
-    }
-  
-    ; __append("\\n  \\"validThrough\\": \\"")
-    ; __append(escapeFn( validDate ))
-    ; __append("\\",\\n  \\"hiringOrganization\\": {\\n    \\"@type\\": \\"Organization\\",\\n    \\"name\\": \\"")
-    ; __append(escapeFn( (post.department || 'Government Recruitment Board').replace(/"/g, '\\\\"') ))
-    ; __append("\\",\\n    \\"sameAs\\": \\"")
-    ; __append(escapeFn( post.official_website_url || ((typeof settings !== 'undefined' && settings.site_domain) ? (settings.site_domain.startsWith('http') ? settings.site_domain : 'https://' + settings.site_domain) : 'https://odishaaspirants.com') 
-))
-    ; __append("\\"\\n  },\\n  \\"author\\": {\\n    \\"@type\\": \\"Organization\\",\\n    \\"name\\": ")
-    ; __append( JSON.stringify((typeof settings !== 'undefined' && settings.site_title) ? settings.site_title : 'Odisha Aspirants') )
-    ; __append(",\\n    \\"url\\": ")
-    ; __append( JSON.stringify(((typeof settings !== 'undefined' && settings.site_domain) ? (settings.site_domain.startsWith('http') ? settings.site_domain : 'https://' + settings.site_domain) : 'https://odishaaspirants.com')) 
-)
-    ; __append("\\n  },\\n  \\"jobLocation\\": {\\n    \\"@type\\": \\"Place\\",\\n    \\"address\\": {\\n      \\"@type\\": \\"PostalAddress\\",\\n      \\"addressCountry\\": \\"IN\\"\\n    }\\n  },\\n  \\"employmentType\\": \\"FULL_TIME\\"\\n}\\n</script>\\n\\n<!-- Schema.org JSON-LD BreadcrumbList -->\\n<script type=\\"application/ld+json\\">\\n")
+    ; __append("\\n\\n<!-- Schema.org JSON-LD Structured Data for Google Indexing -->\\n")
     ; 
-  const detailDomain = (typeof settings !== 'undefined' && settings.site_domain) 
+  const detailDomain = (typeof settings !== 'undefined' && settings.site_domain)
     ? (settings.site_domain.startsWith('http') ? settings.site_domain.replace(/\\/$/, '') : 'https://' + settings.site_domain.replace(/\\/$/, ''))
     : 'https://odishaaspirants.com';
+  const detailSiteTitle = (typeof settings !== 'undefined' && settings.site_title) ? settings.site_title : 'Odisha Aspirants';
+  const detailPostUrl = detailDomain + '/post/' + post.slug;
+  const detailCleanTitle = post.title || '';
+  const detailCleanDesc = (post.short_desc || post.title || '').replace(/\\s+/g, ' ').trim();
+  const parsedCreated = post.created_at ? new Date(post.created_at) : new Date();
+  const detailDatePosted = isNaN(parsedCreated.getTime()) ? new Date().toISOString() : parsedCreated.toISOString();
+  const parsedUpdated = post.updated_at ? new Date(post.updated_at) : parsedCreated;
+  const detailDateModified = isNaN(parsedUpdated.getTime()) ? detailDatePosted : parsedUpdated.toISOString();
+  const detailPostImage = (post.thumbnail && post.thumbnail.trim())
+    ? (post.thumbnail.trim().startsWith('http') ? post.thumbnail.trim() : detailDomain + post.thumbnail.trim())
+    : detailDomain + '/images/oa-logo.svg';
 
-    ; __append("\\n{\\n  \\"@context\\": \\"https://schema.org\\",\\n  \\"@type\\": \\"BreadcrumbList\\",\\n  \\"itemListElement\\": [\\n    {\\n      \\"@type\\": \\"ListItem\\",\\n      \\"position\\": 1,\\n      \\"name\\": \\"Home\\",\\n      \\"item\\": \\"")
-    ; __append(escapeFn( detailDomain ))
-    ; __append("\\"\\n    },\\n    {\\n      \\"@type\\": \\"ListItem\\",\\n      \\"position\\": 2,\\n      \\"name\\": \\"")
-    ; __append(escapeFn( (catInfo.name || post.category).replace(/"/g, '\\\\"') ))
-    ; __append("\\",\\n      \\"item\\": \\"")
-    ; __append(escapeFn( detailDomain ))
-    ; __append("/category/")
-    ; __append(escapeFn( post.category ))
-    ; __append("\\"\\n    },\\n    {\\n      \\"@type\\": \\"ListItem\\",\\n      \\"position\\": 3,\\n      \\"name\\": \\"")
-    ; __append(escapeFn( post.title.replace(/"/g, '\\\\"') ))
-    ; __append("\\"\\n    }\\n  ]\\n}\\n</script>\\n\\n")
+  let validDate = new Date(new Date().getFullYear() + 1, 11, 31, 23, 59, 59).toISOString();
+  if (post.last_date) {
+    try {
+      const parsed = new Date(post.last_date);
+      if (!isNaN(parsed.getTime())) {
+        validDate = parsed.toISOString();
+      }
+    } catch (e) {}
+  }
+
+  const primarySchema = (post.category === 'latest-jobs')
+    ? {
+        "@context": "https://schema.org",
+        "@type": "JobPosting",
+        "title": detailCleanTitle,
+        "description": detailCleanDesc,
+        "datePosted": detailDatePosted,
+        "validThrough": validDate,
+        "url": detailPostUrl,
+        "hiringOrganization": {
+          "@type": "Organization",
+          "name": post.department || 'Government Recruitment Board',
+          "sameAs": post.official_website_url || detailDomain
+        },
+        "author": {
+          "@type": "Organization",
+          "name": detailSiteTitle,
+          "url": detailDomain
+        },
+        "jobLocation": {
+          "@type": "Place",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "IN"
+          }
+        },
+        "employmentType": "FULL_TIME"
+      }
+    : {
+        "@context": "https://schema.org",
+        "@type": "NewsArticle",
+        "headline": detailCleanTitle.slice(0, 110),
+        "description": detailCleanDesc,
+        "image": [detailPostImage],
+        "datePublished": detailDatePosted,
+        "dateModified": detailDateModified,
+        "author": {
+          "@type": "Person",
+          "name": (typeof author !== 'undefined' && author && author.name) ? author.name : 'Mangal'
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": detailSiteTitle,
+          "url": detailDomain
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": detailPostUrl
+        }
+      };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": detailDomain
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": catInfo.name || post.category,
+        "item": detailDomain + "/category/" + post.category
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": detailCleanTitle
+      }
+    ]
+  };
+
+    ; __append("\\n<script type=\\"application/ld+json\\">\\n")
+    ; __append( JSON.stringify(primarySchema) )
+    ; __append("\\n</script>\\n\\n<!-- Schema.org JSON-LD BreadcrumbList -->\\n<script type=\\"application/ld+json\\">\\n")
+    ; __append( JSON.stringify(breadcrumbSchema) )
+    ; __append("\\n</script>\\n\\n")
     ;  const activeDetailLayout = (typeof settings !== 'undefined' && settings.post_detail_layout === 'blog_2col') ? 'blog_2col' : 'classic'; 
     ; __append("\\n\\n")
     ;  if (typeof isDraftPreview !== 'undefined' && isDraftPreview) { 
@@ -81429,53 +81582,113 @@ var require_templateEngine = __commonJS({
     ; __append( include('../partials/header') )
     ; __append("\\n")
     ; __append( include('../partials/subheader') )
-    ; __append("\\n\\n<!-- Schema.org JSON-LD Structured Data for Google Job Indexing -->\\n<script type=\\"application/ld+json\\">\\n{\\n  \\"@context\\": \\"https://schema.org\\",\\n  \\"@type\\": \\"JobPosting\\",\\n  \\"title\\": \\"")
-    ; __append(escapeFn( post.title.replace(/"/g, '\\\\"') ))
-    ; __append("\\",\\n  \\"description\\": \\"")
-    ; __append(escapeFn( (post.short_desc || post.title).replace(/"/g, '\\\\"') ))
-    ; __append("\\",\\n  \\"datePosted\\": \\"")
-    ; __append(escapeFn( post.created_at ? new Date(post.created_at).toISOString() : new Date().toISOString() ))
-    ; __append("\\",\\n  ")
-    ;  
-    let validDate = new Date(new Date().getFullYear() + 1, 11, 31, 23, 59, 59).toISOString();
-    if (post.last_date) {
-      try {
-        const parsed = new Date(post.last_date);
-        if (!isNaN(parsed.getTime())) {
-          validDate = parsed.toISOString();
-        }
-      } catch(e) {}
-    }
-  
-    ; __append("\\n  \\"validThrough\\": \\"")
-    ; __append(escapeFn( validDate ))
-    ; __append("\\",\\n  \\"hiringOrganization\\": {\\n    \\"@type\\": \\"Organization\\",\\n    \\"name\\": \\"")
-    ; __append(escapeFn( (post.department || 'Government Recruitment Board').replace(/"/g, '\\\\"') ))
-    ; __append("\\",\\n    \\"sameAs\\": \\"")
-    ; __append(escapeFn( post.official_website_url || ((typeof settings !== 'undefined' && settings.site_domain) ? (settings.site_domain.startsWith('http') ? settings.site_domain : 'https://' + settings.site_domain) : 'https://odishaaspirants.com') 
-))
-    ; __append("\\"\\n  },\\n  \\"author\\": {\\n    \\"@type\\": \\"Organization\\",\\n    \\"name\\": ")
-    ; __append( JSON.stringify((typeof settings !== 'undefined' && settings.site_title) ? settings.site_title : 'Odisha Aspirants') )
-    ; __append(",\\n    \\"url\\": ")
-    ; __append( JSON.stringify(((typeof settings !== 'undefined' && settings.site_domain) ? (settings.site_domain.startsWith('http') ? settings.site_domain : 'https://' + settings.site_domain) : 'https://odishaaspirants.com')) 
-)
-    ; __append("\\n  },\\n  \\"jobLocation\\": {\\n    \\"@type\\": \\"Place\\",\\n    \\"address\\": {\\n      \\"@type\\": \\"PostalAddress\\",\\n      \\"addressCountry\\": \\"IN\\"\\n    }\\n  },\\n  \\"employmentType\\": \\"FULL_TIME\\"\\n}\\n</script>\\n\\n<!-- Schema.org JSON-LD BreadcrumbList -->\\n<script type=\\"application/ld+json\\">\\n")
+    ; __append("\\n\\n<!-- Schema.org JSON-LD Structured Data for Google Indexing -->\\n")
     ; 
-  const detailDomain = (typeof settings !== 'undefined' && settings.site_domain) 
+  const detailDomain = (typeof settings !== 'undefined' && settings.site_domain)
     ? (settings.site_domain.startsWith('http') ? settings.site_domain.replace(/\\/$/, '') : 'https://' + settings.site_domain.replace(/\\/$/, ''))
     : 'https://odishaaspirants.com';
+  const detailSiteTitle = (typeof settings !== 'undefined' && settings.site_title) ? settings.site_title : 'Odisha Aspirants';
+  const detailPostUrl = detailDomain + '/post/' + post.slug;
+  const detailCleanTitle = post.title || '';
+  const detailCleanDesc = (post.short_desc || post.title || '').replace(/\\s+/g, ' ').trim();
+  const parsedCreated = post.created_at ? new Date(post.created_at) : new Date();
+  const detailDatePosted = isNaN(parsedCreated.getTime()) ? new Date().toISOString() : parsedCreated.toISOString();
+  const parsedUpdated = post.updated_at ? new Date(post.updated_at) : parsedCreated;
+  const detailDateModified = isNaN(parsedUpdated.getTime()) ? detailDatePosted : parsedUpdated.toISOString();
+  const detailPostImage = (post.thumbnail && post.thumbnail.trim())
+    ? (post.thumbnail.trim().startsWith('http') ? post.thumbnail.trim() : detailDomain + post.thumbnail.trim())
+    : detailDomain + '/images/oa-logo.svg';
 
-    ; __append("\\n{\\n  \\"@context\\": \\"https://schema.org\\",\\n  \\"@type\\": \\"BreadcrumbList\\",\\n  \\"itemListElement\\": [\\n    {\\n      \\"@type\\": \\"ListItem\\",\\n      \\"position\\": 1,\\n      \\"name\\": \\"Home\\",\\n      \\"item\\": \\"")
-    ; __append(escapeFn( detailDomain ))
-    ; __append("\\"\\n    },\\n    {\\n      \\"@type\\": \\"ListItem\\",\\n      \\"position\\": 2,\\n      \\"name\\": \\"")
-    ; __append(escapeFn( (catInfo.name || post.category).replace(/"/g, '\\\\"') ))
-    ; __append("\\",\\n      \\"item\\": \\"")
-    ; __append(escapeFn( detailDomain ))
-    ; __append("/category/")
-    ; __append(escapeFn( post.category ))
-    ; __append("\\"\\n    },\\n    {\\n      \\"@type\\": \\"ListItem\\",\\n      \\"position\\": 3,\\n      \\"name\\": \\"")
-    ; __append(escapeFn( post.title.replace(/"/g, '\\\\"') ))
-    ; __append("\\"\\n    }\\n  ]\\n}\\n</script>\\n\\n")
+  let validDate = new Date(new Date().getFullYear() + 1, 11, 31, 23, 59, 59).toISOString();
+  if (post.last_date) {
+    try {
+      const parsed = new Date(post.last_date);
+      if (!isNaN(parsed.getTime())) {
+        validDate = parsed.toISOString();
+      }
+    } catch (e) {}
+  }
+
+  const primarySchema = (post.category === 'latest-jobs')
+    ? {
+        "@context": "https://schema.org",
+        "@type": "JobPosting",
+        "title": detailCleanTitle,
+        "description": detailCleanDesc,
+        "datePosted": detailDatePosted,
+        "validThrough": validDate,
+        "url": detailPostUrl,
+        "hiringOrganization": {
+          "@type": "Organization",
+          "name": post.department || 'Government Recruitment Board',
+          "sameAs": post.official_website_url || detailDomain
+        },
+        "author": {
+          "@type": "Organization",
+          "name": detailSiteTitle,
+          "url": detailDomain
+        },
+        "jobLocation": {
+          "@type": "Place",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "IN"
+          }
+        },
+        "employmentType": "FULL_TIME"
+      }
+    : {
+        "@context": "https://schema.org",
+        "@type": "NewsArticle",
+        "headline": detailCleanTitle.slice(0, 110),
+        "description": detailCleanDesc,
+        "image": [detailPostImage],
+        "datePublished": detailDatePosted,
+        "dateModified": detailDateModified,
+        "author": {
+          "@type": "Person",
+          "name": (typeof author !== 'undefined' && author && author.name) ? author.name : 'Mangal'
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": detailSiteTitle,
+          "url": detailDomain
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": detailPostUrl
+        }
+      };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": detailDomain
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": catInfo.name || post.category,
+        "item": detailDomain + "/category/" + post.category
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": detailCleanTitle
+      }
+    ]
+  };
+
+    ; __append("\\n<script type=\\"application/ld+json\\">\\n")
+    ; __append( JSON.stringify(primarySchema) )
+    ; __append("\\n</script>\\n\\n<!-- Schema.org JSON-LD BreadcrumbList -->\\n<script type=\\"application/ld+json\\">\\n")
+    ; __append( JSON.stringify(breadcrumbSchema) )
+    ; __append("\\n</script>\\n\\n")
     ;  const activeDetailLayout = (typeof settings !== 'undefined' && settings.post_detail_layout === 'blog_2col') ? 'blog_2col' : 'classic'; 
     ; __append("\\n\\n")
     ;  if (typeof isDraftPreview !== 'undefined' && isDraftPreview) { 
@@ -83570,7 +83783,9 @@ var require_templateEngine = __commonJS({
       ? (settings.site_domain.startsWith('http') ? settings.site_domain.replace(/\\/$/, '') : 'https://' + settings.site_domain.replace(/\\/$/, ''))
       : 'https://odishaaspirants.com';
     const pagePath = (typeof currentPath !== 'undefined' && currentPath !== '/') ? currentPath : '';
-    const canonicalUrl = typeof fullUrl !== 'undefined' ? fullUrl : (siteBase + pagePath);
+    const resolvedCanonicalUrl = (typeof canonicalUrl !== 'undefined' && canonicalUrl)
+      ? canonicalUrl
+      : ((typeof fullUrl !== 'undefined' && fullUrl) ? fullUrl : (siteBase + pagePath));
     const logoAbsolute = (typeof post !== 'undefined' && post && post.thumbnail && post.thumbnail.trim())
       ? (post.thumbnail.trim().startsWith('http') ? post.thumbnail.trim() : siteBase + post.thumbnail.trim())
       : ((typeof settings !== 'undefined' && settings.site_logo) 
@@ -83581,19 +83796,27 @@ var require_templateEngine = __commonJS({
       : ((typeof settings !== 'undefined' && settings.meta_description) 
           ? settings.meta_description 
           : 'Odisha Aspirants (odishaaspirants.com) provides fastest live updates for Government Jobs 2026, Latest Online Forms, Admit Card, Answer Key, Syllabus & Results across UPSC, SSC, Railways, State Police & Banking.');
+    const activeMetaKeywords = (typeof metaKeywords !== 'undefined' && metaKeywords)
+      ? metaKeywords
+      : ((typeof settings !== 'undefined' && settings.meta_keywords)
+          ? settings.meta_keywords
+          : 'Odisha Aspirants, odishaaspirants, odishaaspirants.com, Odisha Govt Jobs 2026, Latest Online Form, Admit Card, OPSC, OSSC, OSSSC, Odisha Police, Railway Recruitment');
+    const rawAdsenseVal = (typeof settings !== 'undefined' && settings.adsense_client_id) ? String(settings.adsense_client_id).trim() : '';
+    const adsenseMatch = rawAdsenseVal.match(/(?:ca-)?(pub-\\d{10,20})/i);
+    const activeAdsenseClient = adsenseMatch ? ('ca-' + adsenseMatch[1].toLowerCase()) : '';
   
     ; __append("\\n  <!-- Primary Meta Tags -->\\n  <meta name=\\"title\\" content=\\"")
     ; __append(escapeFn( typeof title !== 'undefined' ? title : ((typeof settings !== 'undefined' && settings.site_title) ? settings.site_title + ' : Latest Govt Jobs & Results 2026' : 'Odisha Aspirants : Latest Govt Jobs & Results 2026') ))
     ; __append("\\">\\n  <meta name=\\"description\\" content=\\"")
     ; __append(escapeFn( activeMetaDesc ))
     ; __append("\\">\\n  <meta name=\\"keywords\\" content=\\"")
-    ; __append(escapeFn( (typeof settings !== 'undefined' && settings.meta_keywords) ? settings.meta_keywords : 'Odisha Aspirants, odishaaspirants, odishaaspirants.com, Odisha Govt Jobs 2026, Latest Online Form, Admit Card, OPSC, OSSC, OSSSC, Odisha Police, Railway Recruitment' ))
+    ; __append(escapeFn( activeMetaKeywords ))
     ; __append("\\">\\n  <meta name=\\"author\\" content=\\"")
     ; __append(escapeFn( (typeof author !== 'undefined' && author && author.name) ? author.name : ((typeof settings !== 'undefined' && settings.site_title) ? settings.site_title : 'Odisha Aspirants') ))
     ; __append("\\">\\n  <meta name=\\"robots\\" content=\\"")
     ; __append(escapeFn( (typeof metaRobots !== 'undefined' && metaRobots) ? metaRobots : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' ))
     ; __append("\\">\\n  <link rel=\\"canonical\\" href=\\"")
-    ; __append(escapeFn( canonicalUrl ))
+    ; __append(escapeFn( resolvedCanonicalUrl ))
     ; __append("\\">\\n  <link rel=\\"alternate\\" type=\\"application/rss+xml\\" title=\\"")
     ; __append(escapeFn( (typeof settings !== 'undefined' && settings.site_title) ? settings.site_title : 'Odisha Aspirants' ))
     ; __append(" RSS Feed\\" href=\\"/feed\\">\\n  ")
@@ -83603,15 +83826,15 @@ var require_templateEngine = __commonJS({
     ; __append("\\">\\n  ")
     ;  } 
     ; __append("\\n  ")
-    ;  if (typeof settings !== 'undefined' && settings.adsense_client_id) { 
+    ;  if (activeAdsenseClient) { 
     ; __append("\\n  <!-- Google AdSense Account Verification for Instant Approval -->\\n  <meta name=\\"google-adsense-account\\" content=\\"")
-    ; __append(escapeFn( settings.adsense_client_id ))
+    ; __append(escapeFn( activeAdsenseClient ))
     ; __append("\\">\\n  ")
     ;  } 
     ; __append("\\n\\n  <!-- Open Graph / Facebook Meta Tags -->\\n  <meta property=\\"og:type\\" content=\\"")
     ; __append(escapeFn( typeof post !== 'undefined' ? 'article' : 'website' ))
     ; __append("\\">\\n  <meta property=\\"og:url\\" content=\\"")
-    ; __append(escapeFn( canonicalUrl ))
+    ; __append(escapeFn( resolvedCanonicalUrl ))
     ; __append("\\">\\n  <meta property=\\"og:title\\" content=\\"")
     ; __append(escapeFn( typeof title !== 'undefined' ? title : 'Odisha Aspirants : Latest Govt Jobs & Results 2026' ))
     ; __append("\\">\\n  <meta property=\\"og:description\\" content=\\"")
@@ -83621,7 +83844,7 @@ var require_templateEngine = __commonJS({
     ; __append("\\">\\n  <meta property=\\"og:site_name\\" content=\\"")
     ; __append(escapeFn( (typeof settings !== 'undefined' && settings.site_title) ? settings.site_title : 'Odisha Aspirants' ))
     ; __append("\\">\\n  <meta property=\\"og:locale\\" content=\\"en_IN\\">\\n\\n  <!-- Twitter Meta Tags -->\\n  <meta name=\\"twitter:card\\" content=\\"summary_large_image\\">\\n  <meta name=\\"twitter:site\\" content=\\"@odishaaspirants\\">\\n  <meta name=\\"twitter:url\\" content=\\"")
-    ; __append(escapeFn( canonicalUrl ))
+    ; __append(escapeFn( resolvedCanonicalUrl ))
     ; __append("\\">\\n  <meta name=\\"twitter:title\\" content=\\"")
     ; __append(escapeFn( typeof title !== 'undefined' ? title : 'Odisha Aspirants : Latest Govt Jobs & Results 2026' ))
     ; __append("\\">\\n  <meta name=\\"twitter:description\\" content=\\"")
@@ -83647,13 +83870,20 @@ var require_templateEngine = __commonJS({
     ; __append(escapeFn( activeFavicon ))
     ; __append("\\">\\n  ")
     ;  } 
-    ; __append("\\n\\n  <!-- Stylesheet -->\\n  <link rel=\\"stylesheet\\" href=\\"/css/style.css?v=20261211d\\">\\n\\n  <!-- JSON-LD Schema.org Structured Data: WebSite -->\\n  <script type=\\"application/ld+json\\">\\n  {\\n    \\"@context\\": \\"https://schema.org\\",\\n    \\"@type\\": \\"WebSite\\",\\n    \\"name\\": \\"")
-    ; __append(escapeFn( (typeof settings !== 'undefined' && settings.site_title) ? settings.site_title : 'Odisha Aspirants' ))
-    ; __append("\\",\\n    \\"alternateName\\": [\\"OdishaAspirants\\", \\"Odisha Aspirants Official\\", \\"Odisha Aspirants Official\\"],\\n    \\"url\\": \\"")
-    ; __append(escapeFn( siteBase ))
-    ; __append("\\",\\n    \\"potentialAction\\": {\\n      \\"@type\\": \\"SearchAction\\",\\n      \\"target\\": \\"")
-    ; __append(escapeFn( siteBase ))
-    ; __append("/search?q={search_term_string}\\",\\n      \\"query-input\\": \\"required name=search_term_string\\"\\n    }\\n  }\\n  </script>\\n\\n  <!-- JSON-LD Schema.org Structured Data: Organization -->\\n  <script type=\\"application/ld+json\\">\\n  ")
+    ; __append("\\n\\n  <!-- Stylesheet -->\\n  <link rel=\\"stylesheet\\" href=\\"/css/style.css?v=20261211d\\">\\n\\n  <!-- JSON-LD Schema.org Structured Data: WebSite -->\\n  <script type=\\"application/ld+json\\">\\n  ")
+    ; __append( JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": (typeof settings !== 'undefined' && settings.site_title) ? settings.site_title : 'Odisha Aspirants',
+    "alternateName": ["OdishaAspirants", "Odisha Aspirants Official"],
+    "url": siteBase,
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": siteBase + "/search?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }) )
+    ; __append("\\n  </script>\\n\\n  <!-- JSON-LD Schema.org Structured Data: Organization -->\\n  <script type=\\"application/ld+json\\">\\n  ")
     ; 
     const socialLinks = [];
     if (typeof settings !== 'undefined') {
@@ -83664,22 +83894,27 @@ var require_templateEngine = __commonJS({
       if (settings.instagram_url) socialLinks.push(settings.instagram_url);
       if (settings.facebook_url) socialLinks.push(settings.facebook_url);
     }
+    const orgSchema = {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": (typeof settings !== 'undefined' && settings.site_title) ? settings.site_title : 'Odisha Aspirants',
+      "url": siteBase,
+      "logo": logoAbsolute,
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": (typeof settings !== 'undefined' && settings.contact_email) ? settings.contact_email : 'contact@odishaaspirants.com',
+        "contactType": "Customer Support",
+        "areaServed": "IN",
+        "availableLanguage": ["en", "hi"]
+      }
+    };
+    if (socialLinks.length > 0) {
+      orgSchema.sameAs = socialLinks;
+    }
   
-    ; __append("\\n  {\\n    \\"@context\\": \\"https://schema.org\\",\\n    \\"@type\\": \\"Organization\\",\\n    \\"name\\": \\"")
-    ; __append(escapeFn( (typeof settings !== 'undefined' && settings.site_title) ? settings.site_title : 'Odisha Aspirants' ))
-    ; __append("\\",\\n    \\"url\\": \\"")
-    ; __append(escapeFn( siteBase ))
-    ; __append("\\",\\n    \\"logo\\": \\"")
-    ; __append(escapeFn( logoAbsolute ))
-    ; __append("\\",\\n    \\"contactPoint\\": {\\n      \\"@type\\": \\"ContactPoint\\",\\n      \\"email\\": \\"")
-    ; __append(escapeFn( (typeof settings !== 'undefined' && settings.contact_email) ? settings.contact_email : 'contact@odishaaspirants.com' ))
-    ; __append("\\",\\n      \\"contactType\\": \\"Customer Support\\",\\n      \\"areaServed\\": \\"IN\\",\\n      \\"availableLanguage\\": [\\"en\\", \\"hi\\"]\\n    }")
-    ;  if (socialLinks.length > 0) { 
-    ; __append(",\\n    \\"sameAs\\": ")
-    ; __append( JSON.stringify(socialLinks) )
-    ; __append("\\n    ")
-    ;  } 
-    ; __append("\\n  }\\n  </script>\\n\\n  ")
+    ; __append("\\n  ")
+    ; __append( JSON.stringify(orgSchema) )
+    ; __append("\\n  </script>\\n\\n  ")
     ; 
     const rawGaId = (typeof settings !== 'undefined' && settings.google_analytics_id) ? String(settings.google_analytics_id).trim() : '';
     const gaMatch = rawGaId.match(/\\b(G|GT|UA|AW)-[A-Z0-9-]+\\b/i);
@@ -83696,9 +83931,9 @@ var require_templateEngine = __commonJS({
     ; __append("');\\n  </script>\\n  ")
     ;  } 
     ; __append("\\n\\n  ")
-    ;  if (typeof settings !== 'undefined' && settings.adsense_client_id) { 
+    ;  if (activeAdsenseClient) { 
     ; __append("\\n  <!-- Google AdSense Script -->\\n  <script async src=\\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=")
-    ; __append(escapeFn( settings.adsense_client_id ))
+    ; __append(escapeFn( activeAdsenseClient ))
     ; __append("\\" crossorigin=\\"anonymous\\"></script>\\n  ")
     ;  } 
     ; __append("\\n\\n  ")
@@ -83789,7 +84024,9 @@ var require_templateEngine = __commonJS({
       ? (settings.site_domain.startsWith('http') ? settings.site_domain.replace(/\\/$/, '') : 'https://' + settings.site_domain.replace(/\\/$/, ''))
       : 'https://odishaaspirants.com';
     const pagePath = (typeof currentPath !== 'undefined' && currentPath !== '/') ? currentPath : '';
-    const canonicalUrl = typeof fullUrl !== 'undefined' ? fullUrl : (siteBase + pagePath);
+    const resolvedCanonicalUrl = (typeof canonicalUrl !== 'undefined' && canonicalUrl)
+      ? canonicalUrl
+      : ((typeof fullUrl !== 'undefined' && fullUrl) ? fullUrl : (siteBase + pagePath));
     const logoAbsolute = (typeof post !== 'undefined' && post && post.thumbnail && post.thumbnail.trim())
       ? (post.thumbnail.trim().startsWith('http') ? post.thumbnail.trim() : siteBase + post.thumbnail.trim())
       : ((typeof settings !== 'undefined' && settings.site_logo) 
@@ -83800,19 +84037,27 @@ var require_templateEngine = __commonJS({
       : ((typeof settings !== 'undefined' && settings.meta_description) 
           ? settings.meta_description 
           : 'Odisha Aspirants (odishaaspirants.com) provides fastest live updates for Government Jobs 2026, Latest Online Forms, Admit Card, Answer Key, Syllabus & Results across UPSC, SSC, Railways, State Police & Banking.');
+    const activeMetaKeywords = (typeof metaKeywords !== 'undefined' && metaKeywords)
+      ? metaKeywords
+      : ((typeof settings !== 'undefined' && settings.meta_keywords)
+          ? settings.meta_keywords
+          : 'Odisha Aspirants, odishaaspirants, odishaaspirants.com, Odisha Govt Jobs 2026, Latest Online Form, Admit Card, OPSC, OSSC, OSSSC, Odisha Police, Railway Recruitment');
+    const rawAdsenseVal = (typeof settings !== 'undefined' && settings.adsense_client_id) ? String(settings.adsense_client_id).trim() : '';
+    const adsenseMatch = rawAdsenseVal.match(/(?:ca-)?(pub-\\d{10,20})/i);
+    const activeAdsenseClient = adsenseMatch ? ('ca-' + adsenseMatch[1].toLowerCase()) : '';
   
     ; __append("\\n  <!-- Primary Meta Tags -->\\n  <meta name=\\"title\\" content=\\"")
     ; __append(escapeFn( typeof title !== 'undefined' ? title : ((typeof settings !== 'undefined' && settings.site_title) ? settings.site_title + ' : Latest Govt Jobs & Results 2026' : 'Odisha Aspirants : Latest Govt Jobs & Results 2026') ))
     ; __append("\\">\\n  <meta name=\\"description\\" content=\\"")
     ; __append(escapeFn( activeMetaDesc ))
     ; __append("\\">\\n  <meta name=\\"keywords\\" content=\\"")
-    ; __append(escapeFn( (typeof settings !== 'undefined' && settings.meta_keywords) ? settings.meta_keywords : 'Odisha Aspirants, odishaaspirants, odishaaspirants.com, Odisha Govt Jobs 2026, Latest Online Form, Admit Card, OPSC, OSSC, OSSSC, Odisha Police, Railway Recruitment' ))
+    ; __append(escapeFn( activeMetaKeywords ))
     ; __append("\\">\\n  <meta name=\\"author\\" content=\\"")
     ; __append(escapeFn( (typeof author !== 'undefined' && author && author.name) ? author.name : ((typeof settings !== 'undefined' && settings.site_title) ? settings.site_title : 'Odisha Aspirants') ))
     ; __append("\\">\\n  <meta name=\\"robots\\" content=\\"")
     ; __append(escapeFn( (typeof metaRobots !== 'undefined' && metaRobots) ? metaRobots : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' ))
     ; __append("\\">\\n  <link rel=\\"canonical\\" href=\\"")
-    ; __append(escapeFn( canonicalUrl ))
+    ; __append(escapeFn( resolvedCanonicalUrl ))
     ; __append("\\">\\n  <link rel=\\"alternate\\" type=\\"application/rss+xml\\" title=\\"")
     ; __append(escapeFn( (typeof settings !== 'undefined' && settings.site_title) ? settings.site_title : 'Odisha Aspirants' ))
     ; __append(" RSS Feed\\" href=\\"/feed\\">\\n  ")
@@ -83822,15 +84067,15 @@ var require_templateEngine = __commonJS({
     ; __append("\\">\\n  ")
     ;  } 
     ; __append("\\n  ")
-    ;  if (typeof settings !== 'undefined' && settings.adsense_client_id) { 
+    ;  if (activeAdsenseClient) { 
     ; __append("\\n  <!-- Google AdSense Account Verification for Instant Approval -->\\n  <meta name=\\"google-adsense-account\\" content=\\"")
-    ; __append(escapeFn( settings.adsense_client_id ))
+    ; __append(escapeFn( activeAdsenseClient ))
     ; __append("\\">\\n  ")
     ;  } 
     ; __append("\\n\\n  <!-- Open Graph / Facebook Meta Tags -->\\n  <meta property=\\"og:type\\" content=\\"")
     ; __append(escapeFn( typeof post !== 'undefined' ? 'article' : 'website' ))
     ; __append("\\">\\n  <meta property=\\"og:url\\" content=\\"")
-    ; __append(escapeFn( canonicalUrl ))
+    ; __append(escapeFn( resolvedCanonicalUrl ))
     ; __append("\\">\\n  <meta property=\\"og:title\\" content=\\"")
     ; __append(escapeFn( typeof title !== 'undefined' ? title : 'Odisha Aspirants : Latest Govt Jobs & Results 2026' ))
     ; __append("\\">\\n  <meta property=\\"og:description\\" content=\\"")
@@ -83840,7 +84085,7 @@ var require_templateEngine = __commonJS({
     ; __append("\\">\\n  <meta property=\\"og:site_name\\" content=\\"")
     ; __append(escapeFn( (typeof settings !== 'undefined' && settings.site_title) ? settings.site_title : 'Odisha Aspirants' ))
     ; __append("\\">\\n  <meta property=\\"og:locale\\" content=\\"en_IN\\">\\n\\n  <!-- Twitter Meta Tags -->\\n  <meta name=\\"twitter:card\\" content=\\"summary_large_image\\">\\n  <meta name=\\"twitter:site\\" content=\\"@odishaaspirants\\">\\n  <meta name=\\"twitter:url\\" content=\\"")
-    ; __append(escapeFn( canonicalUrl ))
+    ; __append(escapeFn( resolvedCanonicalUrl ))
     ; __append("\\">\\n  <meta name=\\"twitter:title\\" content=\\"")
     ; __append(escapeFn( typeof title !== 'undefined' ? title : 'Odisha Aspirants : Latest Govt Jobs & Results 2026' ))
     ; __append("\\">\\n  <meta name=\\"twitter:description\\" content=\\"")
@@ -83866,13 +84111,20 @@ var require_templateEngine = __commonJS({
     ; __append(escapeFn( activeFavicon ))
     ; __append("\\">\\n  ")
     ;  } 
-    ; __append("\\n\\n  <!-- Stylesheet -->\\n  <link rel=\\"stylesheet\\" href=\\"/css/style.css?v=20261211d\\">\\n\\n  <!-- JSON-LD Schema.org Structured Data: WebSite -->\\n  <script type=\\"application/ld+json\\">\\n  {\\n    \\"@context\\": \\"https://schema.org\\",\\n    \\"@type\\": \\"WebSite\\",\\n    \\"name\\": \\"")
-    ; __append(escapeFn( (typeof settings !== 'undefined' && settings.site_title) ? settings.site_title : 'Odisha Aspirants' ))
-    ; __append("\\",\\n    \\"alternateName\\": [\\"OdishaAspirants\\", \\"Odisha Aspirants Official\\", \\"Odisha Aspirants Official\\"],\\n    \\"url\\": \\"")
-    ; __append(escapeFn( siteBase ))
-    ; __append("\\",\\n    \\"potentialAction\\": {\\n      \\"@type\\": \\"SearchAction\\",\\n      \\"target\\": \\"")
-    ; __append(escapeFn( siteBase ))
-    ; __append("/search?q={search_term_string}\\",\\n      \\"query-input\\": \\"required name=search_term_string\\"\\n    }\\n  }\\n  </script>\\n\\n  <!-- JSON-LD Schema.org Structured Data: Organization -->\\n  <script type=\\"application/ld+json\\">\\n  ")
+    ; __append("\\n\\n  <!-- Stylesheet -->\\n  <link rel=\\"stylesheet\\" href=\\"/css/style.css?v=20261211d\\">\\n\\n  <!-- JSON-LD Schema.org Structured Data: WebSite -->\\n  <script type=\\"application/ld+json\\">\\n  ")
+    ; __append( JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": (typeof settings !== 'undefined' && settings.site_title) ? settings.site_title : 'Odisha Aspirants',
+    "alternateName": ["OdishaAspirants", "Odisha Aspirants Official"],
+    "url": siteBase,
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": siteBase + "/search?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }) )
+    ; __append("\\n  </script>\\n\\n  <!-- JSON-LD Schema.org Structured Data: Organization -->\\n  <script type=\\"application/ld+json\\">\\n  ")
     ; 
     const socialLinks = [];
     if (typeof settings !== 'undefined') {
@@ -83883,22 +84135,27 @@ var require_templateEngine = __commonJS({
       if (settings.instagram_url) socialLinks.push(settings.instagram_url);
       if (settings.facebook_url) socialLinks.push(settings.facebook_url);
     }
+    const orgSchema = {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": (typeof settings !== 'undefined' && settings.site_title) ? settings.site_title : 'Odisha Aspirants',
+      "url": siteBase,
+      "logo": logoAbsolute,
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": (typeof settings !== 'undefined' && settings.contact_email) ? settings.contact_email : 'contact@odishaaspirants.com',
+        "contactType": "Customer Support",
+        "areaServed": "IN",
+        "availableLanguage": ["en", "hi"]
+      }
+    };
+    if (socialLinks.length > 0) {
+      orgSchema.sameAs = socialLinks;
+    }
   
-    ; __append("\\n  {\\n    \\"@context\\": \\"https://schema.org\\",\\n    \\"@type\\": \\"Organization\\",\\n    \\"name\\": \\"")
-    ; __append(escapeFn( (typeof settings !== 'undefined' && settings.site_title) ? settings.site_title : 'Odisha Aspirants' ))
-    ; __append("\\",\\n    \\"url\\": \\"")
-    ; __append(escapeFn( siteBase ))
-    ; __append("\\",\\n    \\"logo\\": \\"")
-    ; __append(escapeFn( logoAbsolute ))
-    ; __append("\\",\\n    \\"contactPoint\\": {\\n      \\"@type\\": \\"ContactPoint\\",\\n      \\"email\\": \\"")
-    ; __append(escapeFn( (typeof settings !== 'undefined' && settings.contact_email) ? settings.contact_email : 'contact@odishaaspirants.com' ))
-    ; __append("\\",\\n      \\"contactType\\": \\"Customer Support\\",\\n      \\"areaServed\\": \\"IN\\",\\n      \\"availableLanguage\\": [\\"en\\", \\"hi\\"]\\n    }")
-    ;  if (socialLinks.length > 0) { 
-    ; __append(",\\n    \\"sameAs\\": ")
-    ; __append( JSON.stringify(socialLinks) )
-    ; __append("\\n    ")
-    ;  } 
-    ; __append("\\n  }\\n  </script>\\n\\n  ")
+    ; __append("\\n  ")
+    ; __append( JSON.stringify(orgSchema) )
+    ; __append("\\n  </script>\\n\\n  ")
     ; 
     const rawGaId = (typeof settings !== 'undefined' && settings.google_analytics_id) ? String(settings.google_analytics_id).trim() : '';
     const gaMatch = rawGaId.match(/\\b(G|GT|UA|AW)-[A-Z0-9-]+\\b/i);
@@ -83915,9 +84172,9 @@ var require_templateEngine = __commonJS({
     ; __append("');\\n  </script>\\n  ")
     ;  } 
     ; __append("\\n\\n  ")
-    ;  if (typeof settings !== 'undefined' && settings.adsense_client_id) { 
+    ;  if (activeAdsenseClient) { 
     ; __append("\\n  <!-- Google AdSense Script -->\\n  <script async src=\\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=")
-    ; __append(escapeFn( settings.adsense_client_id ))
+    ; __append(escapeFn( activeAdsenseClient ))
     ; __append("\\" crossorigin=\\"anonymous\\"></script>\\n  ")
     ;  } 
     ; __append("\\n\\n  ")
@@ -84394,6 +84651,7 @@ var require_server = __commonJS({
       res.status(404);
       res.render("pages/error", {
         title: "404 - Page Not Found | Odisha Aspirants",
+        metaRobots: "noindex, nofollow",
         message: "The page you are looking for does not exist on Odisha Aspirants."
       }, (renderErr, html) => {
         if (renderErr) {
@@ -84407,6 +84665,7 @@ var require_server = __commonJS({
       res.status(500);
       res.render("pages/error", {
         title: "500 - Server Error | Odisha Aspirants",
+        metaRobots: "noindex, nofollow",
         message: err.message || "An internal error occurred. Please try again later."
       }, (renderErr, html) => {
         if (renderErr) {
@@ -84579,8 +84838,8 @@ var worker_default = {
           }
         }
       }
-      const isSeoPublicFile = url.pathname === "/robots.txt" || url.pathname === "/sitemap.xml";
-      const isAsset = (!isSetupSubdomain || !isSeoPublicFile) && (/\.[a-zA-Z0-9]+$/.test(url.pathname) || url.pathname.startsWith("/css/") || url.pathname.startsWith("/js/") || url.pathname.startsWith("/images/") || isSeoPublicFile || url.pathname === "/manifest.json" || url.pathname === "/favicon.ico" || url.pathname === "/favicon.svg");
+      const isSeoDynamicFile = url.pathname === "/robots.txt" || url.pathname === "/sitemap.xml" || url.pathname === "/ads.txt";
+      const isAsset = !isSeoDynamicFile && (/\.[a-zA-Z0-9]+$/.test(url.pathname) || url.pathname.startsWith("/css/") || url.pathname.startsWith("/js/") || url.pathname.startsWith("/images/") || url.pathname === "/manifest.json" || url.pathname === "/favicon.ico" || url.pathname === "/favicon.svg");
       if (isAsset && env2 && env2.ASSETS) {
         try {
           const assetRes = await env2.ASSETS.fetch(request);

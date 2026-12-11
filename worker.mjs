@@ -147,14 +147,13 @@ export default {
       }
 
       // 2. Check if this request can be served as a static asset via env.ASSETS (Pages / Workers Assets)
-      // On setup.odishaaspirants.com, never serve public static robots.txt or sitemap.xml from ASSETS
-      const isSeoPublicFile = url.pathname === '/robots.txt' || url.pathname === '/sitemap.xml';
-      const isAsset = (!isSetupSubdomain || !isSeoPublicFile) && (
+      // Dynamic SEO/AdSense files (/robots.txt, /sitemap.xml, /ads.txt) are always served by Express + Edge Cache
+      const isSeoDynamicFile = url.pathname === '/robots.txt' || url.pathname === '/sitemap.xml' || url.pathname === '/ads.txt';
+      const isAsset = !isSeoDynamicFile && (
                       /\.[a-zA-Z0-9]+$/.test(url.pathname) ||
                       url.pathname.startsWith('/css/') ||
                       url.pathname.startsWith('/js/') ||
                       url.pathname.startsWith('/images/') ||
-                      isSeoPublicFile ||
                       url.pathname === '/manifest.json' ||
                       url.pathname === '/favicon.ico' ||
                       url.pathname === '/favicon.svg');

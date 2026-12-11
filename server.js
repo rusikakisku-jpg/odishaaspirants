@@ -161,6 +161,7 @@ app.use((req, res) => {
   res.status(404);
   res.render('pages/error', {
     title: '404 - Page Not Found | Odisha Aspirants',
+    metaRobots: 'noindex, nofollow',
     message: 'The page you are looking for does not exist on Odisha Aspirants.'
   }, (renderErr, html) => {
     if (renderErr) {
@@ -176,6 +177,7 @@ app.use((err, req, res, next) => {
   res.status(500);
   res.render('pages/error', {
     title: '500 - Server Error | Odisha Aspirants',
+    metaRobots: 'noindex, nofollow',
     message: err.message || 'An internal error occurred. Please try again later.'
   }, (renderErr, html) => {
     if (renderErr) {

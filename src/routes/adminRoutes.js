@@ -1059,6 +1059,13 @@ router.post('/settings/save', upload.fields([
       rawSettings.google_analytics_id = gaMatch ? gaMatch[0].toUpperCase() : gaTrim.replace(/[<>"'\s]/g, '');
     }
 
+    // Sanitize Google AdSense Publisher ID (accepts ca-pub-XXXX, pub-XXXX, or full AdSense script snippet)
+    if (typeof rawSettings.adsense_client_id === 'string') {
+      const adsTrim = rawSettings.adsense_client_id.trim();
+      const pubMatch = adsTrim.match(/(?:ca-)?(pub-\d{10,20})/i);
+      rawSettings.adsense_client_id = pubMatch ? `ca-${pubMatch[1].toLowerCase()}` : adsTrim.replace(/[<>"'\s]/g, '');
+    }
+
     // Default fallback if contact_email is cleared
     if (typeof rawSettings.contact_email === 'string' && !rawSettings.contact_email.trim()) {
       rawSettings.contact_email = 'contact@odishaaspirants.com';
