@@ -28619,36 +28619,36 @@ var require_d1Client = __commonJS({
               await nativeD1.prepare("ALTER TABLE posts ADD COLUMN thumbnail TEXT").run();
             } catch (colErr) {
             }
-          }
-          try {
-            await nativeD1.prepare(`
-          INSERT OR IGNORE INTO post_categories (post_id, category, display_title, bumped_at)
-          SELECT id, category, title, COALESCE(created_at, CURRENT_TIMESTAMP)
-          FROM posts WHERE category IS NOT NULL AND category != ''
-        `).run();
-          } catch (pcErr) {
-          }
-          try {
-            const skipSeedRow = await nativeD1.prepare("SELECT value FROM settings WHERE key = 'skip_auto_seed'").first().catch(() => null);
-            if (!skipSeedRow || skipSeedRow.value !== "1") {
-              const countRow = await nativeD1.prepare("SELECT COUNT(*) as count FROM marquees").first();
-              if (!countRow || countRow.count === 0) {
-                console.log("\u{1F331} Seeding initial Cloudflare D1 database records...");
-                const seedDatabase = require_seed();
-                await seedDatabase();
-                console.log("\u{1F389} Cloudflare D1 initial seeding complete!");
-              }
+            try {
+              await nativeD1.prepare(`
+            INSERT OR IGNORE INTO post_categories (post_id, category, display_title, bumped_at)
+            SELECT id, category, title, COALESCE(created_at, CURRENT_TIMESTAMP)
+            FROM posts WHERE category IS NOT NULL AND category != ''
+          `).run();
+            } catch (pcErr) {
             }
-          } catch (seedCheckErr) {
-            console.warn("D1 auto-seed notice:", seedCheckErr.message);
-          }
-          try {
-            await nativeD1.prepare(`
-          INSERT OR IGNORE INTO post_categories (post_id, category, display_title, bumped_at)
-          SELECT id, category, title, COALESCE(created_at, CURRENT_TIMESTAMP)
-          FROM posts WHERE category IS NOT NULL AND category != ''
-        `).run();
-          } catch (pcSyncErr) {
+            try {
+              const skipSeedRow = await nativeD1.prepare("SELECT value FROM settings WHERE key = 'skip_auto_seed'").first().catch(() => null);
+              if (!skipSeedRow || skipSeedRow.value !== "1") {
+                const countRow = await nativeD1.prepare("SELECT COUNT(*) as count FROM marquees").first();
+                if (!countRow || countRow.count === 0) {
+                  console.log("\u{1F331} Seeding initial Cloudflare D1 database records...");
+                  const seedDatabase = require_seed();
+                  await seedDatabase();
+                  console.log("\u{1F389} Cloudflare D1 initial seeding complete!");
+                }
+              }
+            } catch (seedCheckErr) {
+              console.warn("D1 auto-seed notice:", seedCheckErr.message);
+            }
+            try {
+              await nativeD1.prepare(`
+            INSERT OR IGNORE INTO post_categories (post_id, category, display_title, bumped_at)
+            SELECT id, category, title, COALESCE(created_at, CURRENT_TIMESTAMP)
+            FROM posts WHERE category IS NOT NULL AND category != ''
+          `).run();
+            } catch (pcSyncErr) {
+            }
           }
         } catch (err) {
           console.warn("\u26A0\uFE0F Warning during native D1 schema check:", err.message);
@@ -29181,7 +29181,9 @@ var require_postCategoryManager = __commonJS({
     }
     async function fetchCategoryPosts(categorySlug, limit = 15, offset = 0) {
       return await d1.prepare(`
-    SELECT p.*, COALESCE(NULLIF(pc.display_title, ''), p.title) AS title, pc.bumped_at
+    SELECT p.id, p.slug, p.category, p.department, p.post_date, p.last_date,
+           p.is_featured, p.status, p.created_at,
+           COALESCE(NULLIF(pc.display_title, ''), p.title) AS title, pc.bumped_at
     FROM post_categories pc
     INNER JOIN posts p ON p.id = pc.post_id
     WHERE pc.category = ? AND p.status = 'active'
@@ -29606,6 +29608,7 @@ var require_webRoutes = __commonJS({
           });
         }
         const isDraftPreview = post.status !== "active";
+        let bgViewPromise = null;
         if (isDraftPreview) {
           const allowedPreview = await canPreviewPost(req, post);
           if (!allowedPreview) {
@@ -29617,7 +29620,12 @@ var require_webRoutes = __commonJS({
           res.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
           res.set("X-Robots-Tag", "noindex, nofollow, noarchive");
         } else {
-          await recordPostView(post.id, req);
+          bgViewPromise = recordPostView(post.id, req).catch(() => {
+          });
+          if (globalThis.__CF_CTX__ && typeof globalThis.__CF_CTX__.waitUntil === "function") {
+            globalThis.__CF_CTX__.waitUntil(bgViewPromise);
+            bgViewPromise = null;
+          }
         }
         const [relatedPosts, authorRow, recentPosts, popularPosts, categoryCounts] = await Promise.all([
           fetchRelatedCategoryPosts(post.category, post.id, 8),
@@ -29628,7 +29636,8 @@ var require_webRoutes = __commonJS({
           d1.prepare(
             "SELECT id, title, slug, category, post_date, views, created_at FROM posts WHERE status = 'active' ORDER BY views DESC, id DESC LIMIT 5"
           ).all(),
-          fetchAllCategoryCounts()
+          fetchAllCategoryCounts(),
+          bgViewPromise || Promise.resolve()
         ]);
         const importantDates = safeJsonParse(post.important_dates, []);
         const applicationFee = safeJsonParse(post.application_fee, []);
@@ -29834,6 +29843,7 @@ Sitemap: ${host}/sitemap.xml
     });
     router.get("/about-us", async (req, res, next) => {
       try {
+        res.set("Cache-Control", "public, max-age=300, s-maxage=600, stale-while-revalidate=1800");
         const teamMembers = await d1.prepare("SELECT * FROM authors WHERE is_active = 1 ORDER BY id ASC LIMIT 10").all();
         res.render("pages/about", {
           title: "About Us, Mission & Editorial Standards - Odisha Aspirants | Trusted Sarkari Portal",
@@ -29846,6 +29856,7 @@ Sitemap: ${host}/sitemap.xml
     });
     router.get("/about", (req, res) => res.redirect(301, "/about-us"));
     router.get("/faq", (req, res) => {
+      res.set("Cache-Control", "public, max-age=300, s-maxage=600, stale-while-revalidate=1800");
       res.render("pages/faq", {
         title: "Frequently Asked Questions (FAQ) - Odisha Aspirants | Candidate Helpdesk",
         metaDescription: "Find clear answers to frequently asked questions about Government Jobs 2026 notifications, online application process, admit cards, exam results, and verification at Odisha Aspirants."
@@ -29853,6 +29864,7 @@ Sitemap: ${host}/sitemap.xml
     });
     router.get("/faqs", (req, res) => res.redirect(301, "/faq"));
     router.get("/contact-us", (req, res) => {
+      res.set("Cache-Control", "public, max-age=300, s-maxage=600, stale-while-revalidate=1800");
       res.render("pages/contact", {
         title: "Contact Us & Candidate Helpdesk - Odisha Aspirants",
         pageTitle: "Contact Us",
@@ -29861,12 +29873,14 @@ Sitemap: ${host}/sitemap.xml
     });
     router.get("/contact", (req, res) => res.redirect(301, "/contact-us"));
     router.get("/privacy-policy", (req, res) => {
+      res.set("Cache-Control", "public, max-age=300, s-maxage=600, stale-while-revalidate=1800");
       res.render("pages/privacy-policy", {
         title: "Privacy Policy - Odisha Aspirants | Candidate Data Protection",
         metaDescription: "Official Privacy Policy of Odisha Aspirants explaining data collection, cookies, Google AdSense compliance, and candidate privacy."
       });
     });
     router.get("/terms-conditions", (req, res) => {
+      res.set("Cache-Control", "public, max-age=300, s-maxage=600, stale-while-revalidate=1800");
       res.render("pages/terms", {
         title: "Terms and Conditions of Use - Odisha Aspirants",
         metaDescription: "Review the official Terms and Conditions governing the use of Odisha Aspirants public educational information portal and services."
@@ -29874,6 +29888,7 @@ Sitemap: ${host}/sitemap.xml
     });
     router.get("/terms", (req, res) => res.redirect(301, "/terms-conditions"));
     router.get("/disclaimer", (req, res) => {
+      res.set("Cache-Control", "public, max-age=300, s-maxage=600, stale-while-revalidate=1800");
       res.render("pages/disclaimer", {
         title: "Disclaimer Policy - Odisha Aspirants Official Recruitment Notice",
         metaDescription: "Official Disclaimer Policy of Odisha Aspirants regarding government exam updates, third-party official links, and candidate advisory."
@@ -83478,7 +83493,7 @@ var require_templateEngine = __commonJS({
       
     ; __append("\\n      <p style=\\"margin-top: 8px;\\">\\n        ")
     ; __append(escapeFn( copyText ))
-    ; __append("\\n      </p>\\n      <p style=\\"font-size: 11.5px; color: #888; margin-top: 5px;\\">\\n        Disclaimer: Odisha Aspirants (odishaaspirants.com) is an independent public information service portal. We are not affiliated with any government agency or department. All information is sourced directly from official government examination notifications.\\n      </p>\\n    </div>\\n  </div>\\n</footer>\\n</div><!-- /pageContentWrapper -->\\n\\n<!-- Global Toast Notification -->\\n<div id=\\"toast\\" class=\\"toast-msg\\">Link copied to clipboard!</div>\\n\\n<script src=\\"/js/main.js?v=20261126b\\"></script>\\n\\n")
+    ; __append("\\n      </p>\\n      <p style=\\"font-size: 11.5px; color: #888; margin-top: 5px;\\">\\n        Disclaimer: Odisha Aspirants (odishaaspirants.com) is an independent public information service portal. We are not affiliated with any government agency or department. All information is sourced directly from official government examination notifications.\\n      </p>\\n    </div>\\n  </div>\\n</footer>\\n</div><!-- /pageContentWrapper -->\\n\\n<!-- Global Toast Notification -->\\n<div id=\\"toast\\" class=\\"toast-msg\\">Link copied to clipboard!</div>\\n\\n<script src=\\"/js/main.js?v=20261211d\\" defer></script>\\n\\n")
     ;  if (typeof settings !== 'undefined' && settings.footer_custom_code) { 
     ; __append("\\n  <!-- Webmaster Custom Footer Code -->\\n  ")
     ; __append( settings.footer_custom_code )
@@ -83534,7 +83549,7 @@ var require_templateEngine = __commonJS({
       
     ; __append("\\n      <p style=\\"margin-top: 8px;\\">\\n        ")
     ; __append(escapeFn( copyText ))
-    ; __append("\\n      </p>\\n      <p style=\\"font-size: 11.5px; color: #888; margin-top: 5px;\\">\\n        Disclaimer: Odisha Aspirants (odishaaspirants.com) is an independent public information service portal. We are not affiliated with any government agency or department. All information is sourced directly from official government examination notifications.\\n      </p>\\n    </div>\\n  </div>\\n</footer>\\n</div><!-- /pageContentWrapper -->\\n\\n<!-- Global Toast Notification -->\\n<div id=\\"toast\\" class=\\"toast-msg\\">Link copied to clipboard!</div>\\n\\n<script src=\\"/js/main.js?v=20261126b\\"></script>\\n\\n")
+    ; __append("\\n      </p>\\n      <p style=\\"font-size: 11.5px; color: #888; margin-top: 5px;\\">\\n        Disclaimer: Odisha Aspirants (odishaaspirants.com) is an independent public information service portal. We are not affiliated with any government agency or department. All information is sourced directly from official government examination notifications.\\n      </p>\\n    </div>\\n  </div>\\n</footer>\\n</div><!-- /pageContentWrapper -->\\n\\n<!-- Global Toast Notification -->\\n<div id=\\"toast\\" class=\\"toast-msg\\">Link copied to clipboard!</div>\\n\\n<script src=\\"/js/main.js?v=20261211d\\" defer></script>\\n\\n")
     ;  if (typeof settings !== 'undefined' && settings.footer_custom_code) { 
     ; __append("\\n  <!-- Webmaster Custom Footer Code -->\\n  ")
     ; __append( settings.footer_custom_code )
@@ -83632,17 +83647,7 @@ var require_templateEngine = __commonJS({
     ; __append(escapeFn( activeFavicon ))
     ; __append("\\">\\n  ")
     ;  } 
-    ; __append("\\n\\n  <!-- Stylesheet -->\\n  <link rel=\\"stylesheet\\" href=\\"/css/style.css?v=20261211c\\">\\n\\n  <!-- High-Speed Menu Prefetching for Instant Navigation -->\\n  ")
-    ;  ['latest-jobs', 'result', 'admit-card', 'answer-key', 'syllabus'].forEach(catSlug => { 
-    ; __append("\\n    ")
-    ;  if (typeof visibleCategories === 'undefined' || visibleCategories[catSlug] !== false) { 
-    ; __append("\\n  <link rel=\\"prefetch\\" href=\\"/category/")
-    ; __append(escapeFn( catSlug ))
-    ; __append("\\">\\n    ")
-    ;  } 
-    ; __append("\\n  ")
-    ;  }); 
-    ; __append("\\n\\n  <!-- JSON-LD Schema.org Structured Data: WebSite -->\\n  <script type=\\"application/ld+json\\">\\n  {\\n    \\"@context\\": \\"https://schema.org\\",\\n    \\"@type\\": \\"WebSite\\",\\n    \\"name\\": \\"")
+    ; __append("\\n\\n  <!-- Stylesheet -->\\n  <link rel=\\"stylesheet\\" href=\\"/css/style.css?v=20261211d\\">\\n\\n  <!-- JSON-LD Schema.org Structured Data: WebSite -->\\n  <script type=\\"application/ld+json\\">\\n  {\\n    \\"@context\\": \\"https://schema.org\\",\\n    \\"@type\\": \\"WebSite\\",\\n    \\"name\\": \\"")
     ; __append(escapeFn( (typeof settings !== 'undefined' && settings.site_title) ? settings.site_title : 'Odisha Aspirants' ))
     ; __append("\\",\\n    \\"alternateName\\": [\\"OdishaAspirants\\", \\"Odisha Aspirants Official\\", \\"Odisha Aspirants Official\\"],\\n    \\"url\\": \\"")
     ; __append(escapeFn( siteBase ))
@@ -83861,17 +83866,7 @@ var require_templateEngine = __commonJS({
     ; __append(escapeFn( activeFavicon ))
     ; __append("\\">\\n  ")
     ;  } 
-    ; __append("\\n\\n  <!-- Stylesheet -->\\n  <link rel=\\"stylesheet\\" href=\\"/css/style.css?v=20261211c\\">\\n\\n  <!-- High-Speed Menu Prefetching for Instant Navigation -->\\n  ")
-    ;  ['latest-jobs', 'result', 'admit-card', 'answer-key', 'syllabus'].forEach(catSlug => { 
-    ; __append("\\n    ")
-    ;  if (typeof visibleCategories === 'undefined' || visibleCategories[catSlug] !== false) { 
-    ; __append("\\n  <link rel=\\"prefetch\\" href=\\"/category/")
-    ; __append(escapeFn( catSlug ))
-    ; __append("\\">\\n    ")
-    ;  } 
-    ; __append("\\n  ")
-    ;  }); 
-    ; __append("\\n\\n  <!-- JSON-LD Schema.org Structured Data: WebSite -->\\n  <script type=\\"application/ld+json\\">\\n  {\\n    \\"@context\\": \\"https://schema.org\\",\\n    \\"@type\\": \\"WebSite\\",\\n    \\"name\\": \\"")
+    ; __append("\\n\\n  <!-- Stylesheet -->\\n  <link rel=\\"stylesheet\\" href=\\"/css/style.css?v=20261211d\\">\\n\\n  <!-- JSON-LD Schema.org Structured Data: WebSite -->\\n  <script type=\\"application/ld+json\\">\\n  {\\n    \\"@context\\": \\"https://schema.org\\",\\n    \\"@type\\": \\"WebSite\\",\\n    \\"name\\": \\"")
     ; __append(escapeFn( (typeof settings !== 'undefined' && settings.site_title) ? settings.site_title : 'Odisha Aspirants' ))
     ; __append("\\",\\n    \\"alternateName\\": [\\"OdishaAspirants\\", \\"Odisha Aspirants Official\\", \\"Odisha Aspirants Official\\"],\\n    \\"url\\": \\"")
     ; __append(escapeFn( siteBase ))
@@ -84556,6 +84551,7 @@ var worker_default = {
   async fetch(request, env2, ctx) {
     try {
       globalThis.__CF_ENV__ = env2;
+      globalThis.__CF_CTX__ = ctx;
       globalThis.__CF_PAGES__ = true;
       if (env2) {
         if (env2.DB) globalThis.DB = env2.DB;
@@ -84611,7 +84607,34 @@ var worker_default = {
         } catch (e) {
         }
       }
-      return await handleExpressRequest(app, request);
+      const isEdgeCacheablePath = !isSetupSubdomain && request.method === "GET" && !url.searchParams.has("preview") && !url.pathname.startsWith("/admin") && !url.pathname.startsWith("/author-portal") && !url.pathname.startsWith("/editor-portal") && !url.pathname.startsWith("/api") && !url.pathname.startsWith("/post/") && !url.pathname.startsWith("/search");
+      let edgeCache = null;
+      let edgeCacheKey = null;
+      if (isEdgeCacheablePath && typeof caches !== "undefined" && caches.default) {
+        try {
+          edgeCache = caches.default;
+          edgeCacheKey = new Request(url.toString(), { method: "GET" });
+          const cachedRes = await edgeCache.match(edgeCacheKey);
+          if (cachedRes) {
+            return cachedRes;
+          }
+        } catch (cacheLookupErr) {
+          edgeCache = null;
+        }
+      }
+      const response = await handleExpressRequest(app, request);
+      if (edgeCache && edgeCacheKey && response && response.status === 200) {
+        const cc = response.headers.get("cache-control") || "";
+        if (cc.includes("public") && cc.includes("s-maxage=")) {
+          try {
+            if (ctx && typeof ctx.waitUntil === "function") {
+              ctx.waitUntil(edgeCache.put(edgeCacheKey, response.clone()));
+            }
+          } catch (cachePutErr) {
+          }
+        }
+      }
+      return response;
     } catch (err) {
       console.error("Worker fetch exception:", err);
       return new Response(

@@ -216,6 +216,7 @@ router.get('/post/:slug', async (req, res, next) => {
     }
 
     const isDraftPreview = post.status !== 'active';
+    let bgViewPromise = null;
     if (isDraftPreview) {
       const allowedPreview = await canPreviewPost(req, post);
       if (!allowedPreview) {
@@ -227,8 +228,12 @@ router.get('/post/:slug', async (req, res, next) => {
       res.set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
       res.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
     } else {
-      // Record lifetime + daily post views only for published posts
-      await recordPostView(post.id, req);
+      // Record lifetime + daily post views without blocking page rendering
+      bgViewPromise = recordPostView(post.id, req).catch(() => {});
+      if (globalThis.__CF_CTX__ && typeof globalThis.__CF_CTX__.waitUntil === 'function') {
+        globalThis.__CF_CTX__.waitUntil(bgViewPromise);
+        bgViewPromise = null;
+      }
     }
 
     // Fetch related posts, author, recent posts, popular posts, and category counts concurrently
@@ -241,7 +246,8 @@ router.get('/post/:slug', async (req, res, next) => {
       d1.prepare(
         "SELECT id, title, slug, category, post_date, views, created_at FROM posts WHERE status = 'active' ORDER BY views DESC, id DESC LIMIT 5"
       ).all(),
-      fetchAllCategoryCounts()
+      fetchAllCategoryCounts(),
+      bgViewPromise || Promise.resolve()
     ]);
 
     // Parse JSON fields
@@ -477,6 +483,7 @@ router.get(['/author/login', '/authors/login', '/editor/login'], (req, res) => {
 // About Us & Editorial Standards (Google E-E-A-T Core Page)
 router.get('/about-us', async (req, res, next) => {
   try {
+    res.set('Cache-Control', 'public, max-age=300, s-maxage=600, stale-while-revalidate=1800');
     const teamMembers = await d1.prepare('SELECT * FROM authors WHERE is_active = 1 ORDER BY id ASC LIMIT 10').all();
     res.render('pages/about', {
       title: 'About Us, Mission & Editorial Standards - Odisha Aspirants | Trusted Sarkari Portal',
@@ -491,6 +498,7 @@ router.get('/about', (req, res) => res.redirect(301, '/about-us'));
 
 // Dedicated FAQ Page
 router.get('/faq', (req, res) => {
+  res.set('Cache-Control', 'public, max-age=300, s-maxage=600, stale-while-revalidate=1800');
   res.render('pages/faq', {
     title: 'Frequently Asked Questions (FAQ) - Odisha Aspirants | Candidate Helpdesk',
     metaDescription: 'Find clear answers to frequently asked questions about Government Jobs 2026 notifications, online application process, admit cards, exam results, and verification at Odisha Aspirants.'
@@ -500,6 +508,7 @@ router.get('/faqs', (req, res) => res.redirect(301, '/faq'));
 
 // Dedicated Contact Page
 router.get('/contact-us', (req, res) => {
+  res.set('Cache-Control', 'public, max-age=300, s-maxage=600, stale-while-revalidate=1800');
   res.render('pages/contact', {
     title: 'Contact Us & Candidate Helpdesk - Odisha Aspirants',
     pageTitle: 'Contact Us',
@@ -510,6 +519,7 @@ router.get('/contact', (req, res) => res.redirect(301, '/contact-us'));
 
 // Dedicated Privacy Policy Page
 router.get('/privacy-policy', (req, res) => {
+  res.set('Cache-Control', 'public, max-age=300, s-maxage=600, stale-while-revalidate=1800');
   res.render('pages/privacy-policy', {
     title: 'Privacy Policy - Odisha Aspirants | Candidate Data Protection',
     metaDescription: 'Official Privacy Policy of Odisha Aspirants explaining data collection, cookies, Google AdSense compliance, and candidate privacy.'
@@ -518,6 +528,7 @@ router.get('/privacy-policy', (req, res) => {
 
 // Dedicated Terms & Conditions Page
 router.get('/terms-conditions', (req, res) => {
+  res.set('Cache-Control', 'public, max-age=300, s-maxage=600, stale-while-revalidate=1800');
   res.render('pages/terms', {
     title: 'Terms and Conditions of Use - Odisha Aspirants',
     metaDescription: 'Review the official Terms and Conditions governing the use of Odisha Aspirants public educational information portal and services.'
@@ -527,6 +538,7 @@ router.get('/terms', (req, res) => res.redirect(301, '/terms-conditions'));
 
 // Dedicated Disclaimer Policy Page
 router.get('/disclaimer', (req, res) => {
+  res.set('Cache-Control', 'public, max-age=300, s-maxage=600, stale-while-revalidate=1800');
   res.render('pages/disclaimer', {
     title: 'Disclaimer Policy - Odisha Aspirants Official Recruitment Notice',
     metaDescription: 'Official Disclaimer Policy of Odisha Aspirants regarding government exam updates, third-party official links, and candidate advisory.'
