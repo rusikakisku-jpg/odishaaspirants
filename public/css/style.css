@@ -1538,8 +1538,51 @@ a:hover, a:focus {
   }
 
   .content-grid-3 {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 12px 0 18px 0;
+  }
+
+  .content-grid-3 .sarkari-box {
+    min-width: 0;
+    max-width: 100%;
+    border-width: 1.5px;
+  }
+
+  .content-grid-3 .sarkari-box-header {
+    font-size: 13.5px;
+    padding: 7px 6px;
+    line-height: 1.25;
+  }
+
+  .content-grid-3 .sarkari-box-list {
+    padding: 6px 8px;
+  }
+
+  .content-grid-3 .sarkari-box-list li,
+  .content-grid-3 .sarkari-box-list li:hover {
+    padding: 6px 2px;
+    font-size: 12px;
+    line-height: 1.35;
+    gap: 4px;
+  }
+
+  .content-grid-3 .sarkari-box-list li > div {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .content-grid-3 .sarkari-box-list a {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  .content-grid-3 .sarkari-box-footer {
+    padding: 6px 8px;
+  }
+
+  .content-grid-3 .sarkari-box-footer a {
+    font-size: 11.5px;
   }
 
   .sarkari-box-list li {

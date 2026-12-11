@@ -83632,7 +83632,7 @@ var require_templateEngine = __commonJS({
     ; __append(escapeFn( activeFavicon ))
     ; __append("\\">\\n  ")
     ;  } 
-    ; __append("\\n\\n  <!-- Stylesheet -->\\n  <link rel=\\"stylesheet\\" href=\\"/css/style.css?v=20261211b\\">\\n\\n  <!-- High-Speed Menu Prefetching for Instant Navigation -->\\n  ")
+    ; __append("\\n\\n  <!-- Stylesheet -->\\n  <link rel=\\"stylesheet\\" href=\\"/css/style.css?v=20261211c\\">\\n\\n  <!-- High-Speed Menu Prefetching for Instant Navigation -->\\n  ")
     ;  ['latest-jobs', 'result', 'admit-card', 'answer-key', 'syllabus'].forEach(catSlug => { 
     ; __append("\\n    ")
     ;  if (typeof visibleCategories === 'undefined' || visibleCategories[catSlug] !== false) { 
@@ -83861,7 +83861,7 @@ var require_templateEngine = __commonJS({
     ; __append(escapeFn( activeFavicon ))
     ; __append("\\">\\n  ")
     ;  } 
-    ; __append("\\n\\n  <!-- Stylesheet -->\\n  <link rel=\\"stylesheet\\" href=\\"/css/style.css?v=20261211b\\">\\n\\n  <!-- High-Speed Menu Prefetching for Instant Navigation -->\\n  ")
+    ; __append("\\n\\n  <!-- Stylesheet -->\\n  <link rel=\\"stylesheet\\" href=\\"/css/style.css?v=20261211c\\">\\n\\n  <!-- High-Speed Menu Prefetching for Instant Navigation -->\\n  ")
     ;  ['latest-jobs', 'result', 'admit-card', 'answer-key', 'syllabus'].forEach(catSlug => { 
     ; __append("\\n    ")
     ;  if (typeof visibleCategories === 'undefined' || visibleCategories[catSlug] !== false) { 
