@@ -81260,7 +81260,7 @@ var require_templateEngine = __commonJS({
     ;  } 
     ; __append("\\n\\n")
     ;  if (activeDetailLayout === 'blog_2col') { 
-    ; __append("\\n<!-- ============================================================\\n     MODE 2: MODERN 2-COLUMN EDITORIAL BLOG LAYOUT (CBTRank Style)\\n     ============================================================ -->\\n<main class=\\"gez-blog-page-main\\">\\n  <div class=\\"gez-blog-main-container\\">\\n    <div class=\\"gez-blog-layout\\">\\n\\n      <!-- Left Main Article Area -->\\n      <div class=\\"gez-blog-content-area\\">\\n        <article class=\\"gez-article-wrap\\">\\n          <!-- Breadcrumb -->\\n          <div class=\\"detail-breadcrumb\\" style=\\"margin-bottom: 12px;\\">\\n            <a href=\\"/\\">Home</a> \xBB\\n            <a href=\\"/category/")
+    ; __append("\\n<!-- ============================================================\\n     MODE 2: MODERN 2-COLUMN EDITORIAL BLOG LAYOUT (CBTRank Style)\\n     ============================================================ -->\\n<main class=\\"gez-blog-page-main\\">\\n  <div class=\\"gez-blog-main-container\\">\\n    <div class=\\"gez-blog-layout\\">\\n\\n      <!-- Left Main Article Area -->\\n      <div class=\\"gez-blog-content-area\\">\\n        <!--email_off-->\\n        <article class=\\"gez-article-wrap\\">\\n          <!-- Breadcrumb -->\\n          <div class=\\"detail-breadcrumb\\" style=\\"margin-bottom: 12px;\\">\\n            <a href=\\"/\\">Home</a> \xBB\\n            <a href=\\"/category/")
     ; __append(escapeFn( post.category ))
     ; __append("\\">")
     ; __append(escapeFn( catInfo.name ))
@@ -81316,7 +81316,7 @@ var require_templateEngine = __commonJS({
     ;  }) 
     ; __append("\\n              </ul>\\n            </div>\\n          ")
     ;  } 
-    ; __append("\\n        </article>\\n      </div>\\n\\n      <!-- Right Sidebar (320px) -->\\n      <aside class=\\"gez-blog-sidebar\\">\\n        <!-- Search Widget -->\\n        <div class=\\"gez-widget\\">\\n          <h3 class=\\"gez-widget-title\\">Search</h3>\\n          <form action=\\"/search\\" method=\\"GET\\" class=\\"gez-sidebar-search-form\\">\\n            <input\\n              type=\\"search\\"\\n              name=\\"q\\"\\n              class=\\"gez-sidebar-search-input\\"\\n              placeholder=\\"Search jobs, admit card, results...\\"\\n              required\\n            >\\n            <button type=\\"submit\\" class=\\"gez-sidebar-search-btn\\" aria-label=\\"Submit Search\\">\\n              <svg width=\\"16\\" height=\\"16\\" viewBox=\\"0 0 24 24\\" fill=\\"none\\" stroke=\\"#fff\\" stroke-width=\\"2.2\\" stroke-linecap=\\"round\\" stroke-linejoin=\\"round\\" aria-hidden=\\"true\\">\\n                <circle cx=\\"11\\" cy=\\"11\\" r=\\"8\\"/>\\n                <line x1=\\"21\\" y1=\\"21\\" x2=\\"16.65\\" y2=\\"16.65\\"/>\\n              </svg>\\n            </button>\\n          </form>\\n        </div>\\n\\n        <!-- Recent Posts Widget -->\\n        ")
+    ; __append("\\n        </article>\\n        <!--/email_off-->\\n      </div>\\n\\n      <!-- Right Sidebar (320px) -->\\n      <aside class=\\"gez-blog-sidebar\\">\\n        <!-- Search Widget -->\\n        <div class=\\"gez-widget\\">\\n          <h3 class=\\"gez-widget-title\\">Search</h3>\\n          <form action=\\"/search\\" method=\\"GET\\" class=\\"gez-sidebar-search-form\\">\\n            <input\\n              type=\\"search\\"\\n              name=\\"q\\"\\n              class=\\"gez-sidebar-search-input\\"\\n              placeholder=\\"Search jobs, admit card, results...\\"\\n              required\\n            >\\n            <button type=\\"submit\\" class=\\"gez-sidebar-search-btn\\" aria-label=\\"Submit Search\\">\\n              <svg width=\\"16\\" height=\\"16\\" viewBox=\\"0 0 24 24\\" fill=\\"none\\" stroke=\\"#fff\\" stroke-width=\\"2.2\\" stroke-linecap=\\"round\\" stroke-linejoin=\\"round\\" aria-hidden=\\"true\\">\\n                <circle cx=\\"11\\" cy=\\"11\\" r=\\"8\\"/>\\n                <line x1=\\"21\\" y1=\\"21\\" x2=\\"16.65\\" y2=\\"16.65\\"/>\\n              </svg>\\n            </button>\\n          </form>\\n        </div>\\n\\n        <!-- Recent Posts Widget -->\\n        ")
     ;  if (typeof recentPosts !== 'undefined' && recentPosts && recentPosts.length > 0) { 
     ; __append("\\n        <div class=\\"gez-widget\\">\\n          <h3 class=\\"gez-widget-title\\">Recent Posts</h3>\\n          <ul class=\\"gez-sidebar-posts-list\\">\\n            ")
     ;  recentPosts.forEach(p => { 
@@ -81354,7 +81354,7 @@ var require_templateEngine = __commonJS({
     ;  }) 
     ; __append("\\n          </ul>\\n        </div>\\n      </aside>\\n\\n    </div>\\n  </div>\\n</main>\\n\\n")
     ;  } else { 
-    ; __append("\\n<!-- ============================================================\\n     MODE 1: CLASSIC SARKARI SINGLE-COLUMN LAYOUT (Default)\\n     ============================================================ -->\\n<main class=\\"container detail-page-container\\">\\n  <article class=\\"post-detail-wrapper\\">\\n    <!-- Breadcrumb -->\\n    <div class=\\"detail-breadcrumb\\">\\n      <a href=\\"/\\">Home</a> \xBB \\n      <a href=\\"/category/")
+    ; __append("\\n<!-- ============================================================\\n     MODE 1: CLASSIC SARKARI SINGLE-COLUMN LAYOUT (Default)\\n     ============================================================ -->\\n<main class=\\"container detail-page-container\\">\\n  <!--email_off-->\\n  <article class=\\"post-detail-wrapper\\">\\n    <!-- Breadcrumb -->\\n    <div class=\\"detail-breadcrumb\\">\\n      <a href=\\"/\\">Home</a> \xBB \\n      <a href=\\"/category/")
     ; __append(escapeFn( post.category ))
     ; __append("\\">")
     ; __append(escapeFn( catInfo.name ))
@@ -81392,7 +81392,7 @@ var require_templateEngine = __commonJS({
     ;  }) 
     ; __append("\\n        </ul>\\n      </div>\\n    ")
     ;  } 
-    ; __append("\\n  </article>\\n</main>\\n")
+    ; __append("\\n  </article>\\n  <!--/email_off-->\\n</main>\\n")
     ;  } 
     ; __append("\\n\\n")
     ; __append( include('../partials/footer') )
@@ -81474,7 +81474,7 @@ var require_templateEngine = __commonJS({
     ;  } 
     ; __append("\\n\\n")
     ;  if (activeDetailLayout === 'blog_2col') { 
-    ; __append("\\n<!-- ============================================================\\n     MODE 2: MODERN 2-COLUMN EDITORIAL BLOG LAYOUT (CBTRank Style)\\n     ============================================================ -->\\n<main class=\\"gez-blog-page-main\\">\\n  <div class=\\"gez-blog-main-container\\">\\n    <div class=\\"gez-blog-layout\\">\\n\\n      <!-- Left Main Article Area -->\\n      <div class=\\"gez-blog-content-area\\">\\n        <article class=\\"gez-article-wrap\\">\\n          <!-- Breadcrumb -->\\n          <div class=\\"detail-breadcrumb\\" style=\\"margin-bottom: 12px;\\">\\n            <a href=\\"/\\">Home</a> \xBB\\n            <a href=\\"/category/")
+    ; __append("\\n<!-- ============================================================\\n     MODE 2: MODERN 2-COLUMN EDITORIAL BLOG LAYOUT (CBTRank Style)\\n     ============================================================ -->\\n<main class=\\"gez-blog-page-main\\">\\n  <div class=\\"gez-blog-main-container\\">\\n    <div class=\\"gez-blog-layout\\">\\n\\n      <!-- Left Main Article Area -->\\n      <div class=\\"gez-blog-content-area\\">\\n        <!--email_off-->\\n        <article class=\\"gez-article-wrap\\">\\n          <!-- Breadcrumb -->\\n          <div class=\\"detail-breadcrumb\\" style=\\"margin-bottom: 12px;\\">\\n            <a href=\\"/\\">Home</a> \xBB\\n            <a href=\\"/category/")
     ; __append(escapeFn( post.category ))
     ; __append("\\">")
     ; __append(escapeFn( catInfo.name ))
@@ -81530,7 +81530,7 @@ var require_templateEngine = __commonJS({
     ;  }) 
     ; __append("\\n              </ul>\\n            </div>\\n          ")
     ;  } 
-    ; __append("\\n        </article>\\n      </div>\\n\\n      <!-- Right Sidebar (320px) -->\\n      <aside class=\\"gez-blog-sidebar\\">\\n        <!-- Search Widget -->\\n        <div class=\\"gez-widget\\">\\n          <h3 class=\\"gez-widget-title\\">Search</h3>\\n          <form action=\\"/search\\" method=\\"GET\\" class=\\"gez-sidebar-search-form\\">\\n            <input\\n              type=\\"search\\"\\n              name=\\"q\\"\\n              class=\\"gez-sidebar-search-input\\"\\n              placeholder=\\"Search jobs, admit card, results...\\"\\n              required\\n            >\\n            <button type=\\"submit\\" class=\\"gez-sidebar-search-btn\\" aria-label=\\"Submit Search\\">\\n              <svg width=\\"16\\" height=\\"16\\" viewBox=\\"0 0 24 24\\" fill=\\"none\\" stroke=\\"#fff\\" stroke-width=\\"2.2\\" stroke-linecap=\\"round\\" stroke-linejoin=\\"round\\" aria-hidden=\\"true\\">\\n                <circle cx=\\"11\\" cy=\\"11\\" r=\\"8\\"/>\\n                <line x1=\\"21\\" y1=\\"21\\" x2=\\"16.65\\" y2=\\"16.65\\"/>\\n              </svg>\\n            </button>\\n          </form>\\n        </div>\\n\\n        <!-- Recent Posts Widget -->\\n        ")
+    ; __append("\\n        </article>\\n        <!--/email_off-->\\n      </div>\\n\\n      <!-- Right Sidebar (320px) -->\\n      <aside class=\\"gez-blog-sidebar\\">\\n        <!-- Search Widget -->\\n        <div class=\\"gez-widget\\">\\n          <h3 class=\\"gez-widget-title\\">Search</h3>\\n          <form action=\\"/search\\" method=\\"GET\\" class=\\"gez-sidebar-search-form\\">\\n            <input\\n              type=\\"search\\"\\n              name=\\"q\\"\\n              class=\\"gez-sidebar-search-input\\"\\n              placeholder=\\"Search jobs, admit card, results...\\"\\n              required\\n            >\\n            <button type=\\"submit\\" class=\\"gez-sidebar-search-btn\\" aria-label=\\"Submit Search\\">\\n              <svg width=\\"16\\" height=\\"16\\" viewBox=\\"0 0 24 24\\" fill=\\"none\\" stroke=\\"#fff\\" stroke-width=\\"2.2\\" stroke-linecap=\\"round\\" stroke-linejoin=\\"round\\" aria-hidden=\\"true\\">\\n                <circle cx=\\"11\\" cy=\\"11\\" r=\\"8\\"/>\\n                <line x1=\\"21\\" y1=\\"21\\" x2=\\"16.65\\" y2=\\"16.65\\"/>\\n              </svg>\\n            </button>\\n          </form>\\n        </div>\\n\\n        <!-- Recent Posts Widget -->\\n        ")
     ;  if (typeof recentPosts !== 'undefined' && recentPosts && recentPosts.length > 0) { 
     ; __append("\\n        <div class=\\"gez-widget\\">\\n          <h3 class=\\"gez-widget-title\\">Recent Posts</h3>\\n          <ul class=\\"gez-sidebar-posts-list\\">\\n            ")
     ;  recentPosts.forEach(p => { 
@@ -81568,7 +81568,7 @@ var require_templateEngine = __commonJS({
     ;  }) 
     ; __append("\\n          </ul>\\n        </div>\\n      </aside>\\n\\n    </div>\\n  </div>\\n</main>\\n\\n")
     ;  } else { 
-    ; __append("\\n<!-- ============================================================\\n     MODE 1: CLASSIC SARKARI SINGLE-COLUMN LAYOUT (Default)\\n     ============================================================ -->\\n<main class=\\"container detail-page-container\\">\\n  <article class=\\"post-detail-wrapper\\">\\n    <!-- Breadcrumb -->\\n    <div class=\\"detail-breadcrumb\\">\\n      <a href=\\"/\\">Home</a> \xBB \\n      <a href=\\"/category/")
+    ; __append("\\n<!-- ============================================================\\n     MODE 1: CLASSIC SARKARI SINGLE-COLUMN LAYOUT (Default)\\n     ============================================================ -->\\n<main class=\\"container detail-page-container\\">\\n  <!--email_off-->\\n  <article class=\\"post-detail-wrapper\\">\\n    <!-- Breadcrumb -->\\n    <div class=\\"detail-breadcrumb\\">\\n      <a href=\\"/\\">Home</a> \xBB \\n      <a href=\\"/category/")
     ; __append(escapeFn( post.category ))
     ; __append("\\">")
     ; __append(escapeFn( catInfo.name ))
@@ -81606,7 +81606,7 @@ var require_templateEngine = __commonJS({
     ;  }) 
     ; __append("\\n        </ul>\\n      </div>\\n    ")
     ;  } 
-    ; __append("\\n  </article>\\n</main>\\n")
+    ; __append("\\n  </article>\\n  <!--/email_off-->\\n</main>\\n")
     ;  } 
     ; __append("\\n\\n")
     ; __append( include('../partials/footer') )
